@@ -15,16 +15,13 @@ package ai.cleanlist.client.model;
 
 import java.util.Objects;
 import java.util.Locale;
-import ai.cleanlist.client.model.ValidationError;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,42 +48,34 @@ import java.util.Locale;
 import ai.cleanlist.client.JSON;
 
 /**
- * HTTPValidationError
+ * CreateFolderRequest
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.17.0")
-public class HTTPValidationError {
-  public static final String SERIALIZED_NAME_DETAIL = "detail";
-  @SerializedName(SERIALIZED_NAME_DETAIL)
-  @javax.annotation.Nullable
-  private List<ValidationError> detail = new ArrayList<>();
+public class CreateFolderRequest {
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nonnull
+  private String name;
 
-  public HTTPValidationError() {
+  public CreateFolderRequest() {
   }
 
-  public HTTPValidationError detail(@javax.annotation.Nullable List<ValidationError> detail) {
-    this.detail = detail;
-    return this;
-  }
-
-  public HTTPValidationError addDetailItem(ValidationError detailItem) {
-    if (this.detail == null) {
-      this.detail = new ArrayList<>();
-    }
-    this.detail.add(detailItem);
+  public CreateFolderRequest name(@javax.annotation.Nonnull String name) {
+    this.name = name;
     return this;
   }
 
   /**
-   * Get detail
-   * @return detail
+   * Folder name (1–255 chars, trimmed). Create is idempotent on this name: an exact same-name folder you already own (case-insensitive) is returned with &#x60;reused: true&#x60; instead of a duplicate.
+   * @return name
    */
-  @javax.annotation.Nullable
-  public List<ValidationError> getDetail() {
-    return detail;
+  @javax.annotation.Nonnull
+  public String getName() {
+    return name;
   }
 
-  public void setDetail(@javax.annotation.Nullable List<ValidationError> detail) {
-    this.detail = detail;
+  public void setName(@javax.annotation.Nonnull String name) {
+    this.name = name;
   }
 
 
@@ -99,20 +88,20 @@ public class HTTPValidationError {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    HTTPValidationError htTPValidationError = (HTTPValidationError) o;
-    return Objects.equals(this.detail, htTPValidationError.detail);
+    CreateFolderRequest createFolderRequest = (CreateFolderRequest) o;
+    return Objects.equals(this.name, createFolderRequest.name);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(detail);
+    return Objects.hash(name);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class HTTPValidationError {\n");
-    sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
+    sb.append("class CreateFolderRequest {\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -134,46 +123,42 @@ public class HTTPValidationError {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("detail"));
+    openapiFields = new HashSet<String>(Arrays.asList("name"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to HTTPValidationError
+   * @throws IOException if the JSON Element is invalid with respect to CreateFolderRequest
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!HTTPValidationError.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(Locale.ROOT, "The required field(s) %s in HTTPValidationError is not found in the empty JSON string", HTTPValidationError.openapiRequiredFields.toString()));
+        if (!CreateFolderRequest.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(Locale.ROOT, "The required field(s) %s in CreateFolderRequest is not found in the empty JSON string", CreateFolderRequest.openapiRequiredFields.toString()));
         }
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!HTTPValidationError.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format(Locale.ROOT, "The field `%s` in the JSON string is not defined in the `HTTPValidationError` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        if (!CreateFolderRequest.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(Locale.ROOT, "The field `%s` in the JSON string is not defined in the `CreateFolderRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        }
+      }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : CreateFolderRequest.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (jsonObj.get("detail") != null && !jsonObj.get("detail").isJsonNull()) {
-        JsonArray jsonArraydetail = jsonObj.getAsJsonArray("detail");
-        if (jsonArraydetail != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("detail").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `detail` to be an array in the JSON string but got `%s`", jsonObj.get("detail").toString()));
-          }
-
-          // validate the optional field `detail` (array)
-          for (int i = 0; i < jsonArraydetail.size(); i++) {
-            ValidationError.validateJsonElement(jsonArraydetail.get(i));
-          };
-        }
+      if (!jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
   }
 
@@ -181,22 +166,22 @@ public class HTTPValidationError {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!HTTPValidationError.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'HTTPValidationError' and its subtypes
+       if (!CreateFolderRequest.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'CreateFolderRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<HTTPValidationError> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(HTTPValidationError.class));
+       final TypeAdapter<CreateFolderRequest> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(CreateFolderRequest.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<HTTPValidationError>() {
+       return (TypeAdapter<T>) new TypeAdapter<CreateFolderRequest>() {
            @Override
-           public void write(JsonWriter out, HTTPValidationError value) throws IOException {
+           public void write(JsonWriter out, CreateFolderRequest value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public HTTPValidationError read(JsonReader in) throws IOException {
+           public CreateFolderRequest read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -207,18 +192,18 @@ public class HTTPValidationError {
   }
 
   /**
-   * Create an instance of HTTPValidationError given an JSON string
+   * Create an instance of CreateFolderRequest given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of HTTPValidationError
-   * @throws IOException if the JSON string is invalid with respect to HTTPValidationError
+   * @return An instance of CreateFolderRequest
+   * @throws IOException if the JSON string is invalid with respect to CreateFolderRequest
    */
-  public static HTTPValidationError fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, HTTPValidationError.class);
+  public static CreateFolderRequest fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, CreateFolderRequest.class);
   }
 
   /**
-   * Convert an instance of HTTPValidationError to an JSON string
+   * Convert an instance of CreateFolderRequest to an JSON string
    *
    * @return JSON string
    */

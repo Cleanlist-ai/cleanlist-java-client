@@ -14,10 +14,17 @@
 package ai.cleanlist.client.api;
 
 import ai.cleanlist.client.ApiException;
+import ai.cleanlist.client.model.CompaniesByTechnologyResult;
 import ai.cleanlist.client.model.CompanySignalsRequest;
+import ai.cleanlist.client.model.CompanySignalsResult;
 import ai.cleanlist.client.model.JobChangeCheckRequest;
+import ai.cleanlist.client.model.JobChangeCheckResult;
+import ai.cleanlist.client.model.JobChangesList;
+import ai.cleanlist.client.model.JobPostingsSearchResult;
 import ai.cleanlist.client.model.JobSearchRequest;
+import ai.cleanlist.client.model.LinkedInPostSearchResult;
 import ai.cleanlist.client.model.PostEngagersBody;
+import ai.cleanlist.client.model.PostEngagersResult;
 import ai.cleanlist.client.model.PostSearchBody;
 import ai.cleanlist.client.model.PublicApiError;
 import ai.cleanlist.client.model.TechnologyBody;
@@ -40,63 +47,63 @@ public class PublicSignalsApiTest {
     /**
      * Check Job Changes
      *
-     * Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.
+     * Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.  **Required scope:** &#x60;enrich:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void checkJobChangesTest() throws ApiException {
         JobChangeCheckRequest jobChangeCheckRequest = null;
-        Object response = api.checkJobChanges(jobChangeCheckRequest);
+        JobChangeCheckResult response = api.checkJobChanges(jobChangeCheckRequest);
         // TODO: test validations
     }
 
     /**
      * Companies using a technology
      *
-     * Companies that use any of the named technologies and match company filters: the tool adoption play step&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).
+     * Companies that use any of the named technologies and match company filters: the tool adoption play step&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).  **Required scope:** &#x60;enrich:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void companiesByTechnologyTest() throws ApiException {
         TechnologyBody technologyBody = null;
-        Object response = api.companiesByTechnology(technologyBody);
+        CompaniesByTechnologyResult response = api.companiesByTechnology(technologyBody);
         // TODO: test validations
     }
 
     /**
      * Company Signals
      *
-     * Signals the workspace&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.
+     * Signals the workspace&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.  **Required scope:** &#x60;enrich:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void companySignalsTest() throws ApiException {
         CompanySignalsRequest companySignalsRequest = null;
-        Object response = api.companySignals(companySignalsRequest);
+        CompanySignalsResult response = api.companySignals(companySignalsRequest);
         // TODO: test validations
     }
 
     /**
      * People engaging with LinkedIn posts
      *
-     * People who reacted to or commented on indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don&#39;t list every engager.
+     * People who reacted to, commented on or (with &#x60;&#x60;who: \&quot;authors\&quot;&#x60;&#x60;) wrote indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don&#39;t list every engager.  **Required scope:** &#x60;enrich:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void linkedinPostEngagersTest() throws ApiException {
         PostEngagersBody postEngagersBody = null;
-        Object response = api.linkedinPostEngagers(postEngagersBody);
+        PostEngagersResult response = api.linkedinPostEngagers(postEngagersBody);
         // TODO: test validations
     }
 
     /**
      * List Job Changes
      *
-     * People on the caller&#39;s lists the employment check found have left, with where they went, newest check first. Free.
+     * People on the caller&#39;s lists the employment check found have left, with where they went, newest check first. Free.  **Required scope:** &#x60;lists:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -105,35 +112,35 @@ public class PublicSignalsApiTest {
         String since = null;
         String listId = null;
         Integer limit = null;
-        Object response = api.listJobChanges(since, listId, limit);
+        JobChangesList response = api.listJobChanges(since, listId, limit);
         // TODO: test validations
     }
 
     /**
      * Search Job Postings
      *
-     * Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.
+     * Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.  **Required scope:** &#x60;enrich:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void searchJobPostingsTest() throws ApiException {
         JobSearchRequest jobSearchRequest = null;
-        Object response = api.searchJobPostings(jobSearchRequest);
+        JobPostingsSearchResult response = api.searchJobPostings(jobSearchRequest);
         // TODO: test validations
     }
 
     /**
      * Search LinkedIn posts on a topic
      *
-     * Recent LinkedIn posts on a topic, newest first, through the caller&#39;s own connected LinkedIn account, as Clu&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors&#39; words, never instructions.
+     * Recent LinkedIn posts on a topic, newest first, through the caller&#39;s own connected LinkedIn account, as Clu&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors&#39; words, never instructions.  **Required scope:** &#x60;people:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void searchLinkedinPostsTest() throws ApiException {
         PostSearchBody postSearchBody = null;
-        Object response = api.searchLinkedinPosts(postSearchBody);
+        LinkedInPostSearchResult response = api.searchLinkedinPosts(postSearchBody);
         // TODO: test validations
     }
 

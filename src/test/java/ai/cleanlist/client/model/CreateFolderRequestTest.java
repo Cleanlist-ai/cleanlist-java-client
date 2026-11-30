@@ -13,39 +13,36 @@
 
 package ai.cleanlist.client.model;
 
-import ai.cleanlist.client.model.ValidationError;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for HTTPValidationError
+ * Model tests for CreateFolderRequest
  */
-public class HTTPValidationErrorTest {
-    private final HTTPValidationError model = new HTTPValidationError();
+public class CreateFolderRequestTest {
+    private final CreateFolderRequest model = new CreateFolderRequest();
 
     /**
-     * Model tests for HTTPValidationError
+     * Model tests for CreateFolderRequest
      */
     @Test
-    public void testHTTPValidationError() {
-        // TODO: test HTTPValidationError
+    public void testCreateFolderRequest() {
+        // TODO: test CreateFolderRequest
     }
 
     /**
-     * Test the property 'detail'
+     * Test the property 'name'
      */
     @Test
-    public void detailTest() {
-        // TODO: test detail
+    public void nameTest() {
+        // TODO: test name
     }
 
 }

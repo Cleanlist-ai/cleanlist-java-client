@@ -128,7 +128,7 @@ public class ApiKeyInfo {
   }
 
   /**
-   * Non-secret leading segment of the key, used for at-a-glance identification. Cleanlist keys are &#x60;clapi_&#x60;.
+   * Non-secret leading segment of the key, used for at-a-glance identification. CluGTM keys are &#x60;clapi_&#x60;.
    * @return keyPrefix
    */
   @javax.annotation.Nonnull

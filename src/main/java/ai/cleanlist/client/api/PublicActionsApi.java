@@ -79,7 +79,7 @@ public class PublicActionsApi {
 
     /**
      * Build call for callAction
-     * @param name  (required)
+     * @param name The action&#39;s name, from GET /actions. (required)
      * @param actionCall  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -95,7 +95,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -164,8 +164,8 @@ public class PublicActionsApi {
 
     /**
      * Call an action
-     * 
-     * @param name  (required)
+     * Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send &#x60;commit: true&#x60; to confirm in the same call, under the same rules).
+     * @param name The action&#39;s name, from GET /actions. (required)
      * @param actionCall  (required)
      * @return ActionResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,7 +180,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -192,8 +192,8 @@ public class PublicActionsApi {
 
     /**
      * Call an action
-     * 
-     * @param name  (required)
+     * Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send &#x60;commit: true&#x60; to confirm in the same call, under the same rules).
+     * @param name The action&#39;s name, from GET /actions. (required)
      * @param actionCall  (required)
      * @return ApiResponse&lt;ActionResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -208,7 +208,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -221,8 +221,8 @@ public class PublicActionsApi {
 
     /**
      * Call an action (asynchronously)
-     * 
-     * @param name  (required)
+     * Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send &#x60;commit: true&#x60; to confirm in the same call, under the same rules).
+     * @param name The action&#39;s name, from GET /actions. (required)
      * @param actionCall  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -238,7 +238,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -267,7 +267,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -345,7 +345,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -372,7 +372,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -401,7 +401,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -428,7 +428,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -486,7 +486,7 @@ public class PublicActionsApi {
 
     /**
      * List actions
-     * 
+     * The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
      * @return Manifest
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -499,7 +499,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -512,7 +512,7 @@ public class PublicActionsApi {
 
     /**
      * List actions
-     * 
+     * The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
      * @return ApiResponse&lt;Manifest&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -525,7 +525,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -539,7 +539,7 @@ public class PublicActionsApi {
 
     /**
      * List actions (asynchronously)
-     * 
+     * The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -553,7 +553,7 @@ public class PublicActionsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>

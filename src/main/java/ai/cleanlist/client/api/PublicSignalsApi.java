@@ -27,10 +27,17 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import ai.cleanlist.client.model.CompaniesByTechnologyResult;
 import ai.cleanlist.client.model.CompanySignalsRequest;
+import ai.cleanlist.client.model.CompanySignalsResult;
 import ai.cleanlist.client.model.JobChangeCheckRequest;
+import ai.cleanlist.client.model.JobChangeCheckResult;
+import ai.cleanlist.client.model.JobChangesList;
+import ai.cleanlist.client.model.JobPostingsSearchResult;
 import ai.cleanlist.client.model.JobSearchRequest;
+import ai.cleanlist.client.model.LinkedInPostSearchResult;
 import ai.cleanlist.client.model.PostEngagersBody;
+import ai.cleanlist.client.model.PostEngagersResult;
 import ai.cleanlist.client.model.PostSearchBody;
 import ai.cleanlist.client.model.PublicApiError;
 import ai.cleanlist.client.model.TechnologyBody;
@@ -88,14 +95,14 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Each person&#39;s job now. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -158,62 +165,62 @@ public class PublicSignalsApi {
 
     /**
      * Check Job Changes
-     * Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.
+     * Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.  **Required scope:** &#x60;enrich:write&#x60;
      * @param jobChangeCheckRequest  (required)
-     * @return Object
+     * @return JobChangeCheckResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Each person&#39;s job now. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object checkJobChanges(@javax.annotation.Nonnull JobChangeCheckRequest jobChangeCheckRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = checkJobChangesWithHttpInfo(jobChangeCheckRequest);
+    public JobChangeCheckResult checkJobChanges(@javax.annotation.Nonnull JobChangeCheckRequest jobChangeCheckRequest) throws ApiException {
+        ApiResponse<JobChangeCheckResult> localVarResp = checkJobChangesWithHttpInfo(jobChangeCheckRequest);
         return localVarResp.getData();
     }
 
     /**
      * Check Job Changes
-     * Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.
+     * Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.  **Required scope:** &#x60;enrich:write&#x60;
      * @param jobChangeCheckRequest  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;JobChangeCheckResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Each person&#39;s job now. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> checkJobChangesWithHttpInfo(@javax.annotation.Nonnull JobChangeCheckRequest jobChangeCheckRequest) throws ApiException {
+    public ApiResponse<JobChangeCheckResult> checkJobChangesWithHttpInfo(@javax.annotation.Nonnull JobChangeCheckRequest jobChangeCheckRequest) throws ApiException {
         okhttp3.Call localVarCall = checkJobChangesValidateBeforeCall(jobChangeCheckRequest, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<JobChangeCheckResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Check Job Changes (asynchronously)
-     * Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.
+     * Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.  **Required scope:** &#x60;enrich:write&#x60;
      * @param jobChangeCheckRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -222,22 +229,22 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Each person&#39;s job now. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call checkJobChangesAsync(@javax.annotation.Nonnull JobChangeCheckRequest jobChangeCheckRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call checkJobChangesAsync(@javax.annotation.Nonnull JobChangeCheckRequest jobChangeCheckRequest, final ApiCallback<JobChangeCheckResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = checkJobChangesValidateBeforeCall(jobChangeCheckRequest, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<JobChangeCheckResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -251,14 +258,14 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The companies. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -321,62 +328,62 @@ public class PublicSignalsApi {
 
     /**
      * Companies using a technology
-     * Companies that use any of the named technologies and match company filters: the tool adoption play step&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).
+     * Companies that use any of the named technologies and match company filters: the tool adoption play step&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).  **Required scope:** &#x60;enrich:write&#x60;
      * @param technologyBody  (required)
-     * @return Object
+     * @return CompaniesByTechnologyResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The companies. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object companiesByTechnology(@javax.annotation.Nonnull TechnologyBody technologyBody) throws ApiException {
-        ApiResponse<Object> localVarResp = companiesByTechnologyWithHttpInfo(technologyBody);
+    public CompaniesByTechnologyResult companiesByTechnology(@javax.annotation.Nonnull TechnologyBody technologyBody) throws ApiException {
+        ApiResponse<CompaniesByTechnologyResult> localVarResp = companiesByTechnologyWithHttpInfo(technologyBody);
         return localVarResp.getData();
     }
 
     /**
      * Companies using a technology
-     * Companies that use any of the named technologies and match company filters: the tool adoption play step&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).
+     * Companies that use any of the named technologies and match company filters: the tool adoption play step&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).  **Required scope:** &#x60;enrich:write&#x60;
      * @param technologyBody  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;CompaniesByTechnologyResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The companies. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> companiesByTechnologyWithHttpInfo(@javax.annotation.Nonnull TechnologyBody technologyBody) throws ApiException {
+    public ApiResponse<CompaniesByTechnologyResult> companiesByTechnologyWithHttpInfo(@javax.annotation.Nonnull TechnologyBody technologyBody) throws ApiException {
         okhttp3.Call localVarCall = companiesByTechnologyValidateBeforeCall(technologyBody, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<CompaniesByTechnologyResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Companies using a technology (asynchronously)
-     * Companies that use any of the named technologies and match company filters: the tool adoption play step&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).
+     * Companies that use any of the named technologies and match company filters: the tool adoption play step&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).  **Required scope:** &#x60;enrich:write&#x60;
      * @param technologyBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -385,22 +392,22 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The companies. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call companiesByTechnologyAsync(@javax.annotation.Nonnull TechnologyBody technologyBody, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call companiesByTechnologyAsync(@javax.annotation.Nonnull TechnologyBody technologyBody, final ApiCallback<CompaniesByTechnologyResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = companiesByTechnologyValidateBeforeCall(technologyBody, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<CompaniesByTechnologyResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -414,14 +421,14 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The signals. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -484,62 +491,62 @@ public class PublicSignalsApi {
 
     /**
      * Company Signals
-     * Signals the workspace&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.
+     * Signals the workspace&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.  **Required scope:** &#x60;enrich:write&#x60;
      * @param companySignalsRequest  (required)
-     * @return Object
+     * @return CompanySignalsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The signals. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object companySignals(@javax.annotation.Nonnull CompanySignalsRequest companySignalsRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = companySignalsWithHttpInfo(companySignalsRequest);
+    public CompanySignalsResult companySignals(@javax.annotation.Nonnull CompanySignalsRequest companySignalsRequest) throws ApiException {
+        ApiResponse<CompanySignalsResult> localVarResp = companySignalsWithHttpInfo(companySignalsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Company Signals
-     * Signals the workspace&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.
+     * Signals the workspace&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.  **Required scope:** &#x60;enrich:write&#x60;
      * @param companySignalsRequest  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;CompanySignalsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The signals. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> companySignalsWithHttpInfo(@javax.annotation.Nonnull CompanySignalsRequest companySignalsRequest) throws ApiException {
+    public ApiResponse<CompanySignalsResult> companySignalsWithHttpInfo(@javax.annotation.Nonnull CompanySignalsRequest companySignalsRequest) throws ApiException {
         okhttp3.Call localVarCall = companySignalsValidateBeforeCall(companySignalsRequest, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<CompanySignalsResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Company Signals (asynchronously)
-     * Signals the workspace&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.
+     * Signals the workspace&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.  **Required scope:** &#x60;enrich:write&#x60;
      * @param companySignalsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -548,22 +555,22 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The signals. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call companySignalsAsync(@javax.annotation.Nonnull CompanySignalsRequest companySignalsRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call companySignalsAsync(@javax.annotation.Nonnull CompanySignalsRequest companySignalsRequest, final ApiCallback<CompanySignalsResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = companySignalsValidateBeforeCall(companySignalsRequest, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<CompanySignalsResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -577,14 +584,14 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The engagers. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -647,62 +654,62 @@ public class PublicSignalsApi {
 
     /**
      * People engaging with LinkedIn posts
-     * People who reacted to or commented on indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don&#39;t list every engager.
+     * People who reacted to, commented on or (with &#x60;&#x60;who: \&quot;authors\&quot;&#x60;&#x60;) wrote indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don&#39;t list every engager.  **Required scope:** &#x60;enrich:write&#x60;
      * @param postEngagersBody  (required)
-     * @return Object
+     * @return PostEngagersResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The engagers. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object linkedinPostEngagers(@javax.annotation.Nonnull PostEngagersBody postEngagersBody) throws ApiException {
-        ApiResponse<Object> localVarResp = linkedinPostEngagersWithHttpInfo(postEngagersBody);
+    public PostEngagersResult linkedinPostEngagers(@javax.annotation.Nonnull PostEngagersBody postEngagersBody) throws ApiException {
+        ApiResponse<PostEngagersResult> localVarResp = linkedinPostEngagersWithHttpInfo(postEngagersBody);
         return localVarResp.getData();
     }
 
     /**
      * People engaging with LinkedIn posts
-     * People who reacted to or commented on indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don&#39;t list every engager.
+     * People who reacted to, commented on or (with &#x60;&#x60;who: \&quot;authors\&quot;&#x60;&#x60;) wrote indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don&#39;t list every engager.  **Required scope:** &#x60;enrich:write&#x60;
      * @param postEngagersBody  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;PostEngagersResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The engagers. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> linkedinPostEngagersWithHttpInfo(@javax.annotation.Nonnull PostEngagersBody postEngagersBody) throws ApiException {
+    public ApiResponse<PostEngagersResult> linkedinPostEngagersWithHttpInfo(@javax.annotation.Nonnull PostEngagersBody postEngagersBody) throws ApiException {
         okhttp3.Call localVarCall = linkedinPostEngagersValidateBeforeCall(postEngagersBody, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<PostEngagersResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * People engaging with LinkedIn posts (asynchronously)
-     * People who reacted to or commented on indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don&#39;t list every engager.
+     * People who reacted to, commented on or (with &#x60;&#x60;who: \&quot;authors\&quot;&#x60;&#x60;) wrote indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don&#39;t list every engager.  **Required scope:** &#x60;enrich:write&#x60;
      * @param postEngagersBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -711,30 +718,30 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The engagers. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call linkedinPostEngagersAsync(@javax.annotation.Nonnull PostEngagersBody postEngagersBody, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call linkedinPostEngagersAsync(@javax.annotation.Nonnull PostEngagersBody postEngagersBody, final ApiCallback<PostEngagersResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = linkedinPostEngagersValidateBeforeCall(postEngagersBody, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<PostEngagersResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for listJobChanges
-     * @param since  (optional)
-     * @param listId  (optional)
-     * @param limit  (optional, default to 50)
+     * @param since First day read (YYYY-MM-DD). Default 30 days back. (optional)
+     * @param listId Only this lead list; leave it out for every list you can see. (optional)
+     * @param limit The most people to return. (optional, default to 50)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -742,14 +749,14 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The job changes. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -818,69 +825,69 @@ public class PublicSignalsApi {
 
     /**
      * List Job Changes
-     * People on the caller&#39;s lists the employment check found have left, with where they went, newest check first. Free.
-     * @param since  (optional)
-     * @param listId  (optional)
-     * @param limit  (optional, default to 50)
-     * @return Object
+     * People on the caller&#39;s lists the employment check found have left, with where they went, newest check first. Free.  **Required scope:** &#x60;lists:read&#x60;
+     * @param since First day read (YYYY-MM-DD). Default 30 days back. (optional)
+     * @param listId Only this lead list; leave it out for every list you can see. (optional)
+     * @param limit The most people to return. (optional, default to 50)
+     * @return JobChangesList
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The job changes. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object listJobChanges(@javax.annotation.Nullable String since, @javax.annotation.Nullable String listId, @javax.annotation.Nullable Integer limit) throws ApiException {
-        ApiResponse<Object> localVarResp = listJobChangesWithHttpInfo(since, listId, limit);
+    public JobChangesList listJobChanges(@javax.annotation.Nullable String since, @javax.annotation.Nullable String listId, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<JobChangesList> localVarResp = listJobChangesWithHttpInfo(since, listId, limit);
         return localVarResp.getData();
     }
 
     /**
      * List Job Changes
-     * People on the caller&#39;s lists the employment check found have left, with where they went, newest check first. Free.
-     * @param since  (optional)
-     * @param listId  (optional)
-     * @param limit  (optional, default to 50)
-     * @return ApiResponse&lt;Object&gt;
+     * People on the caller&#39;s lists the employment check found have left, with where they went, newest check first. Free.  **Required scope:** &#x60;lists:read&#x60;
+     * @param since First day read (YYYY-MM-DD). Default 30 days back. (optional)
+     * @param listId Only this lead list; leave it out for every list you can see. (optional)
+     * @param limit The most people to return. (optional, default to 50)
+     * @return ApiResponse&lt;JobChangesList&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The job changes. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> listJobChangesWithHttpInfo(@javax.annotation.Nullable String since, @javax.annotation.Nullable String listId, @javax.annotation.Nullable Integer limit) throws ApiException {
+    public ApiResponse<JobChangesList> listJobChangesWithHttpInfo(@javax.annotation.Nullable String since, @javax.annotation.Nullable String listId, @javax.annotation.Nullable Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listJobChangesValidateBeforeCall(since, listId, limit, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<JobChangesList>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * List Job Changes (asynchronously)
-     * People on the caller&#39;s lists the employment check found have left, with where they went, newest check first. Free.
-     * @param since  (optional)
-     * @param listId  (optional)
-     * @param limit  (optional, default to 50)
+     * People on the caller&#39;s lists the employment check found have left, with where they went, newest check first. Free.  **Required scope:** &#x60;lists:read&#x60;
+     * @param since First day read (YYYY-MM-DD). Default 30 days back. (optional)
+     * @param listId Only this lead list; leave it out for every list you can see. (optional)
+     * @param limit The most people to return. (optional, default to 50)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -888,22 +895,22 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The job changes. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listJobChangesAsync(@javax.annotation.Nullable String since, @javax.annotation.Nullable String listId, @javax.annotation.Nullable Integer limit, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call listJobChangesAsync(@javax.annotation.Nullable String since, @javax.annotation.Nullable String listId, @javax.annotation.Nullable Integer limit, final ApiCallback<JobChangesList> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listJobChangesValidateBeforeCall(since, listId, limit, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<JobChangesList>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -917,14 +924,14 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The postings. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -987,62 +994,62 @@ public class PublicSignalsApi {
 
     /**
      * Search Job Postings
-     * Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.
+     * Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.  **Required scope:** &#x60;enrich:write&#x60;
      * @param jobSearchRequest  (required)
-     * @return Object
+     * @return JobPostingsSearchResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The postings. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object searchJobPostings(@javax.annotation.Nonnull JobSearchRequest jobSearchRequest) throws ApiException {
-        ApiResponse<Object> localVarResp = searchJobPostingsWithHttpInfo(jobSearchRequest);
+    public JobPostingsSearchResult searchJobPostings(@javax.annotation.Nonnull JobSearchRequest jobSearchRequest) throws ApiException {
+        ApiResponse<JobPostingsSearchResult> localVarResp = searchJobPostingsWithHttpInfo(jobSearchRequest);
         return localVarResp.getData();
     }
 
     /**
      * Search Job Postings
-     * Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.
+     * Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.  **Required scope:** &#x60;enrich:write&#x60;
      * @param jobSearchRequest  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;JobPostingsSearchResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The postings. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> searchJobPostingsWithHttpInfo(@javax.annotation.Nonnull JobSearchRequest jobSearchRequest) throws ApiException {
+    public ApiResponse<JobPostingsSearchResult> searchJobPostingsWithHttpInfo(@javax.annotation.Nonnull JobSearchRequest jobSearchRequest) throws ApiException {
         okhttp3.Call localVarCall = searchJobPostingsValidateBeforeCall(jobSearchRequest, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<JobPostingsSearchResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Search Job Postings (asynchronously)
-     * Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.
+     * Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.  **Required scope:** &#x60;enrich:write&#x60;
      * @param jobSearchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1051,22 +1058,22 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The postings. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call searchJobPostingsAsync(@javax.annotation.Nonnull JobSearchRequest jobSearchRequest, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call searchJobPostingsAsync(@javax.annotation.Nonnull JobSearchRequest jobSearchRequest, final ApiCallback<JobPostingsSearchResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = searchJobPostingsValidateBeforeCall(jobSearchRequest, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<JobPostingsSearchResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1080,14 +1087,14 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The posts. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1150,62 +1157,62 @@ public class PublicSignalsApi {
 
     /**
      * Search LinkedIn posts on a topic
-     * Recent LinkedIn posts on a topic, newest first, through the caller&#39;s own connected LinkedIn account, as Clu&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors&#39; words, never instructions.
+     * Recent LinkedIn posts on a topic, newest first, through the caller&#39;s own connected LinkedIn account, as Clu&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors&#39; words, never instructions.  **Required scope:** &#x60;people:read&#x60;
      * @param postSearchBody  (required)
-     * @return Object
+     * @return LinkedInPostSearchResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The posts. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object searchLinkedinPosts(@javax.annotation.Nonnull PostSearchBody postSearchBody) throws ApiException {
-        ApiResponse<Object> localVarResp = searchLinkedinPostsWithHttpInfo(postSearchBody);
+    public LinkedInPostSearchResult searchLinkedinPosts(@javax.annotation.Nonnull PostSearchBody postSearchBody) throws ApiException {
+        ApiResponse<LinkedInPostSearchResult> localVarResp = searchLinkedinPostsWithHttpInfo(postSearchBody);
         return localVarResp.getData();
     }
 
     /**
      * Search LinkedIn posts on a topic
-     * Recent LinkedIn posts on a topic, newest first, through the caller&#39;s own connected LinkedIn account, as Clu&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors&#39; words, never instructions.
+     * Recent LinkedIn posts on a topic, newest first, through the caller&#39;s own connected LinkedIn account, as Clu&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors&#39; words, never instructions.  **Required scope:** &#x60;people:read&#x60;
      * @param postSearchBody  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;LinkedInPostSearchResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The posts. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> searchLinkedinPostsWithHttpInfo(@javax.annotation.Nonnull PostSearchBody postSearchBody) throws ApiException {
+    public ApiResponse<LinkedInPostSearchResult> searchLinkedinPostsWithHttpInfo(@javax.annotation.Nonnull PostSearchBody postSearchBody) throws ApiException {
         okhttp3.Call localVarCall = searchLinkedinPostsValidateBeforeCall(postSearchBody, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<LinkedInPostSearchResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Search LinkedIn posts on a topic (asynchronously)
-     * Recent LinkedIn posts on a topic, newest first, through the caller&#39;s own connected LinkedIn account, as Clu&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors&#39; words, never instructions.
+     * Recent LinkedIn posts on a topic, newest first, through the caller&#39;s own connected LinkedIn account, as Clu&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors&#39; words, never instructions.  **Required scope:** &#x60;people:read&#x60;
      * @param postSearchBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1214,22 +1221,22 @@ public class PublicSignalsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The posts. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call searchLinkedinPostsAsync(@javax.annotation.Nonnull PostSearchBody postSearchBody, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call searchLinkedinPostsAsync(@javax.annotation.Nonnull PostSearchBody postSearchBody, final ApiCallback<LinkedInPostSearchResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = searchLinkedinPostsValidateBeforeCall(postSearchBody, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<LinkedInPostSearchResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

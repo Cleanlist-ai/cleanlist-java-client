@@ -78,8 +78,8 @@ public class PublicPlaysApi {
 
     /**
      * Build call for getPlayEvent
-     * @param playbookId  (required)
-     * @param eventId  (required)
+     * @param playbookId The play&#39;s id, from GET /plays. (required)
+     * @param eventId The event id a play run returned. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -94,7 +94,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -163,9 +163,9 @@ public class PublicPlaysApi {
 
     /**
      * Get Play Event
-     * A record a play run admitted: whether a run took it yet, and which.
-     * @param playbookId  (required)
-     * @param eventId  (required)
+     * A record a play run admitted: whether a run took it yet, and which.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param playbookId The play&#39;s id, from GET /plays. (required)
+     * @param eventId The event id a play run returned. (required)
      * @return PlayEventDto
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -179,7 +179,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -191,9 +191,9 @@ public class PublicPlaysApi {
 
     /**
      * Get Play Event
-     * A record a play run admitted: whether a run took it yet, and which.
-     * @param playbookId  (required)
-     * @param eventId  (required)
+     * A record a play run admitted: whether a run took it yet, and which.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param playbookId The play&#39;s id, from GET /plays. (required)
+     * @param eventId The event id a play run returned. (required)
      * @return ApiResponse&lt;PlayEventDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -207,7 +207,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -220,9 +220,9 @@ public class PublicPlaysApi {
 
     /**
      * Get Play Event (asynchronously)
-     * A record a play run admitted: whether a run took it yet, and which.
-     * @param playbookId  (required)
-     * @param eventId  (required)
+     * A record a play run admitted: whether a run took it yet, and which.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param playbookId The play&#39;s id, from GET /plays. (required)
+     * @param eventId The event id a play run returned. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -237,7 +237,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -264,7 +264,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -322,7 +322,7 @@ public class PublicPlaysApi {
 
     /**
      * List Plays
-     * This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+     * This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** &#x60;smart_agents:read&#x60;
      * @return List&lt;PlayDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -335,7 +335,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -348,7 +348,7 @@ public class PublicPlaysApi {
 
     /**
      * List Plays
-     * This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+     * This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** &#x60;smart_agents:read&#x60;
      * @return ApiResponse&lt;List&lt;PlayDto&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -361,7 +361,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -375,7 +375,7 @@ public class PublicPlaysApi {
 
     /**
      * List Plays (asynchronously)
-     * This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+     * This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** &#x60;smart_agents:read&#x60;
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -389,7 +389,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -404,9 +404,9 @@ public class PublicPlaysApi {
     }
     /**
      * Build call for runPlay
-     * @param playbookId  (required)
+     * @param playbookId The play&#39;s id, from GET /plays. (required)
      * @param runPlayBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -421,7 +421,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -495,10 +495,10 @@ public class PublicPlaysApi {
 
     /**
      * Run Play
-     * Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.
-     * @param playbookId  (required)
+     * Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param playbookId The play&#39;s id, from GET /plays. (required)
      * @param runPlayBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @return ResponseRunPlayApiV2PlaysPlaybookIdRunsPost
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -512,7 +512,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -524,10 +524,10 @@ public class PublicPlaysApi {
 
     /**
      * Run Play
-     * Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.
-     * @param playbookId  (required)
+     * Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param playbookId The play&#39;s id, from GET /plays. (required)
      * @param runPlayBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @return ApiResponse&lt;ResponseRunPlayApiV2PlaysPlaybookIdRunsPost&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -541,7 +541,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -554,10 +554,10 @@ public class PublicPlaysApi {
 
     /**
      * Run Play (asynchronously)
-     * Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.
-     * @param playbookId  (required)
+     * Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param playbookId The play&#39;s id, from GET /plays. (required)
      * @param runPlayBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -572,7 +572,7 @@ public class PublicPlaysApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>

@@ -38,7 +38,7 @@ public class PublicPlaysApiTest {
     /**
      * Get Play Event
      *
-     * A record a play run admitted: whether a run took it yet, and which.
+     * A record a play run admitted: whether a run took it yet, and which.  **Required scope:** &#x60;smart_agents:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -53,7 +53,7 @@ public class PublicPlaysApiTest {
     /**
      * List Plays
      *
-     * This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+     * This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** &#x60;smart_agents:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -66,7 +66,7 @@ public class PublicPlaysApiTest {
     /**
      * Run Play
      *
-     * Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.
+     * Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.  **Required scope:** &#x60;smart_agents:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */

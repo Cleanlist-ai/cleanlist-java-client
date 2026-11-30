@@ -13,55 +13,72 @@
 
 package ai.cleanlist.client.model;
 
-import ai.cleanlist.client.model.ValidationErrorLocInner;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for ValidationError
+ * Model tests for CompanySignalsResult
  */
-public class ValidationErrorTest {
-    private final ValidationError model = new ValidationError();
+public class CompanySignalsResultTest {
+    private final CompanySignalsResult model = new CompanySignalsResult();
 
     /**
-     * Model tests for ValidationError
+     * Model tests for CompanySignalsResult
      */
     @Test
-    public void testValidationError() {
-        // TODO: test ValidationError
+    public void testCompanySignalsResult() {
+        // TODO: test CompanySignalsResult
     }
 
     /**
-     * Test the property 'loc'
+     * Test the property 'since'
      */
     @Test
-    public void locTest() {
-        // TODO: test loc
+    public void sinceTest() {
+        // TODO: test since
     }
 
     /**
-     * Test the property 'msg'
+     * Test the property 'signals'
      */
     @Test
-    public void msgTest() {
-        // TODO: test msg
+    public void signalsTest() {
+        // TODO: test signals
     }
 
     /**
-     * Test the property 'type'
+     * Test the property 'count'
      */
     @Test
-    public void typeTest() {
-        // TODO: test type
+    public void countTest() {
+        // TODO: test count
+    }
+
+    /**
+     * Test the property 'credits'
+     */
+    @Test
+    public void creditsTest() {
+        // TODO: test credits
+    }
+
+    /**
+     * Test the property 'note'
+     */
+    @Test
+    public void noteTest() {
+        // TODO: test note
     }
 
 }

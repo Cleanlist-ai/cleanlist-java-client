@@ -60,6 +60,63 @@ public class PostEngagersBody {
   @javax.annotation.Nonnull
   private Object people;
 
+  /**
+   * \&quot;engagers\&quot;: the people who reacted or commented. \&quot;authors\&quot;: the people who wrote the posts.
+   */
+  @JsonAdapter(WhoEnum.Adapter.class)
+  public enum WhoEnum {
+    ENGAGERS("engagers"),
+    
+    AUTHORS("authors");
+
+    private String value;
+
+    WhoEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static WhoEnum fromValue(String value) {
+      for (WhoEnum b : WhoEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<WhoEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final WhoEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public WhoEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return WhoEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      WhoEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_WHO = "who";
+  @SerializedName(SERIALIZED_NAME_WHO)
+  @javax.annotation.Nullable
+  private WhoEnum who = WhoEnum.ENGAGERS;
+
   public static final String SERIALIZED_NAME_AUTHOR_URLS = "author_urls";
   @SerializedName(SERIALIZED_NAME_AUTHOR_URLS)
   @javax.annotation.Nullable
@@ -104,6 +161,25 @@ public class PostEngagersBody {
 
   public void setPeople(@javax.annotation.Nonnull Object people) {
     this.people = people;
+  }
+
+
+  public PostEngagersBody who(@javax.annotation.Nullable WhoEnum who) {
+    this.who = who;
+    return this;
+  }
+
+  /**
+   * \&quot;engagers\&quot;: the people who reacted or commented. \&quot;authors\&quot;: the people who wrote the posts.
+   * @return who
+   */
+  @javax.annotation.Nullable
+  public WhoEnum getWho() {
+    return who;
+  }
+
+  public void setWho(@javax.annotation.Nullable WhoEnum who) {
+    this.who = who;
   }
 
 
@@ -277,6 +353,7 @@ public class PostEngagersBody {
     }
     PostEngagersBody postEngagersBody = (PostEngagersBody) o;
     return Objects.equals(this.people, postEngagersBody.people) &&
+        Objects.equals(this.who, postEngagersBody.who) &&
         Objects.equals(this.authorUrls, postEngagersBody.authorUrls) &&
         Objects.equals(this.textPhrases, postEngagersBody.textPhrases) &&
         Objects.equals(this.postedWithinDays, postEngagersBody.postedWithinDays) &&
@@ -291,7 +368,7 @@ public class PostEngagersBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(people, authorUrls, textPhrases, postedWithinDays, limit, quoteId, additionalProperties);
+    return Objects.hash(people, who, authorUrls, textPhrases, postedWithinDays, limit, quoteId, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -306,6 +383,7 @@ public class PostEngagersBody {
     StringBuilder sb = new StringBuilder();
     sb.append("class PostEngagersBody {\n");
     sb.append("    people: ").append(toIndentedString(people)).append("\n");
+    sb.append("    who: ").append(toIndentedString(who)).append("\n");
     sb.append("    authorUrls: ").append(toIndentedString(authorUrls)).append("\n");
     sb.append("    textPhrases: ").append(toIndentedString(textPhrases)).append("\n");
     sb.append("    postedWithinDays: ").append(toIndentedString(postedWithinDays)).append("\n");
@@ -333,7 +411,7 @@ public class PostEngagersBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("people", "author_urls", "text_phrases", "posted_within_days", "limit", "quote_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("people", "who", "author_urls", "text_phrases", "posted_within_days", "limit", "quote_id"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("people"));
@@ -359,6 +437,13 @@ public class PostEngagersBody {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("who") != null && !jsonObj.get("who").isJsonNull()) && !jsonObj.get("who").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `who` to be a primitive type in the JSON string but got `%s`", jsonObj.get("who").toString()));
+      }
+      // validate the optional field `who`
+      if (jsonObj.get("who") != null && !jsonObj.get("who").isJsonNull()) {
+        WhoEnum.validateJsonElement(jsonObj.get("who"));
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("author_urls") != null && !jsonObj.get("author_urls").isJsonNull() && !jsonObj.get("author_urls").isJsonArray()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `author_urls` to be an array in the JSON string but got `%s`", jsonObj.get("author_urls").toString()));

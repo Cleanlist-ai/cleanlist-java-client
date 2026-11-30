@@ -16,7 +16,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Buying Committee
 
-The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** &#x60;people:read&#x60;
 
 ### Example
 ```java
@@ -82,7 +82,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -92,7 +92,7 @@ public class Example {
 
 List Meetings
 
-Synced calls newest first (default: the last 30 days).
+Synced calls newest first (default: the last 30 days).  **Required scope:** &#x60;crm:read&#x60;
 
 ### Example
 ```java
@@ -114,10 +114,10 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicAccountsDataApi apiInstance = new PublicAccountsDataApi(defaultClient);
-    String since = "since_example"; // String | 
-    String accountDomain = "accountDomain_example"; // String | 
-    String personEmail = "personEmail_example"; // String | 
-    Integer limit = 25; // Integer | 
+    String since = "since_example"; // String | An ISO time or a day; default 30 days ago.
+    String accountDomain = "accountDomain_example"; // String | Only calls with this account's domain.
+    String personEmail = "personEmail_example"; // String | Only calls this person attended.
+    Integer limit = 25; // Integer | Most calls to return.
     try {
       Object result = apiInstance.listMeetings(since, accountDomain, personEmail, limit);
       System.out.println(result);
@@ -136,10 +136,10 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **since** | **String**|  | [optional] |
-| **accountDomain** | **String**|  | [optional] |
-| **personEmail** | **String**|  | [optional] |
-| **limit** | **Integer**|  | [optional] [default to 25] |
+| **since** | **String**| An ISO time or a day; default 30 days ago. | [optional] |
+| **accountDomain** | **String**| Only calls with this account&#39;s domain. | [optional] |
+| **personEmail** | **String**| Only calls this person attended. | [optional] |
+| **limit** | **Integer**| Most calls to return. | [optional] [default to 25] |
 
 ### Return type
 
@@ -164,7 +164,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -174,7 +174,7 @@ public class Example {
 
 Org Structure
 
-A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
+A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** &#x60;people:read&#x60;
 
 ### Example
 ```java
@@ -196,7 +196,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicAccountsDataApi apiInstance = new PublicAccountsDataApi(defaultClient);
-    String company = "company_example"; // String | 
+    String company = "company_example"; // String | The company's name or domain.
     try {
       Object result = apiInstance.orgStructure(company);
       System.out.println(result);
@@ -215,7 +215,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **company** | **String**|  | |
+| **company** | **String**| The company&#39;s name or domain. | |
 
 ### Return type
 
@@ -240,7 +240,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -250,7 +250,7 @@ public class Example {
 
 Read Meeting
 
-One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).
+One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).  **Required scope:** &#x60;crm:read&#x60;
 
 ### Example
 ```java
@@ -272,8 +272,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicAccountsDataApi apiInstance = new PublicAccountsDataApi(defaultClient);
-    String meetingId = "meetingId_example"; // String | 
-    Boolean transcript = false; // Boolean | 
+    String meetingId = "meetingId_example"; // String | The call's id, from GET /meetings.
+    Boolean transcript = false; // Boolean | Include the transcript (Fireflies and Fathom calls).
     try {
       Object result = apiInstance.readMeeting(meetingId, transcript);
       System.out.println(result);
@@ -292,8 +292,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **meetingId** | **String**|  | |
-| **transcript** | **Boolean**|  | [optional] [default to false] |
+| **meetingId** | **String**| The call&#39;s id, from GET /meetings. | |
+| **transcript** | **Boolean**| Include the transcript (Fireflies and Fathom calls). | [optional] [default to false] |
 
 ### Return type
 
@@ -318,7 +318,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

@@ -87,6 +87,14 @@ public class LeadRowTest {
     }
 
     /**
+     * Test the property 'phoneType'
+     */
+    @Test
+    public void phoneTypeTest() {
+        // TODO: test phoneType
+    }
+
+    /**
      * Test the property 'title'
      */
     @Test

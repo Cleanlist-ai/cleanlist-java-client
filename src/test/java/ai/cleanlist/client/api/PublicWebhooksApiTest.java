@@ -19,6 +19,7 @@ import ai.cleanlist.client.model.CreatedWebhook;
 import ai.cleanlist.client.model.DeletedWebhook;
 import ai.cleanlist.client.model.PublicApiError;
 import java.util.UUID;
+import ai.cleanlist.client.model.WebhookDelivery;
 import ai.cleanlist.client.model.WebhooksResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -39,7 +40,7 @@ public class PublicWebhooksApiTest {
     /**
      * Subscribe a URL to events
      *
-     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery&#39;s &#x60;Cleanlist-Signature&#x60; header (&#x60;t&#x3D;&lt;unix&gt;,v1&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;t&gt;.&lt;raw body&gt;\&quot;&gt;&#x60;) with it.
+     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery&#39;s &#x60;Cleanlist-Signature&#x60; header (&#x60;t&#x3D;&lt;unix&gt;,v1&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;t&gt;.&lt;raw body&gt;\&quot;&gt;&#x60;) with it.  **Required scope:** &#x60;admin:api_keys&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -53,7 +54,7 @@ public class PublicWebhooksApiTest {
     /**
      * Remove a webhook
      *
-     * Stop sending events to a subscription. Its delivery log stays.
+     * Stop sending events to a subscription. Its delivery log stays.  **Required scope:** &#x60;admin:api_keys&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -67,7 +68,7 @@ public class PublicWebhooksApiTest {
     /**
      * List webhook deliveries
      *
-     * Delivery attempts for a &#x60;workflow_id&#x60;, newest first: the v1 route. For a subscription&#39;s event, pass the event id (&#x60;evt_...&#x60;); the log&#39;s &#x60;webhook_id&#x60; is the subscription&#39;s id.
+     * Delivery attempts for a &#x60;workflow_id&#x60;, newest first: the v1 route. For a subscription&#39;s event, pass the event id (&#x60;evt_...&#x60;); the log&#39;s &#x60;webhook_id&#x60; is the subscription&#39;s id.  **Required scope:** &#x60;admin:api_keys&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -75,14 +76,14 @@ public class PublicWebhooksApiTest {
     public void listWebhookDeliveriesTest() throws ApiException {
         String workflowId = null;
         Integer limit = null;
-        Object response = api.listWebhookDeliveries(workflowId, limit);
+        List<WebhookDelivery> response = api.listWebhookDeliveries(workflowId, limit);
         // TODO: test validations
     }
 
     /**
      * List webhooks
      *
-     * List this organization&#39;s active webhook subscriptions. Secrets are never returned after creation.
+     * List this organization&#39;s active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** &#x60;admin:api_keys&#x60;
      *
      * @throws ApiException if the Api call fails
      */

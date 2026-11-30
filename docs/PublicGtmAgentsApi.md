@@ -21,7 +21,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Create Gtm Agent
 
-A draft agent, off, with no play, owned by the caller, with any settings.
+A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 ```java
@@ -87,7 +87,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -97,7 +97,7 @@ public class Example {
 
 Get Gtm Agent
 
-One agent, with its plays and status.
+One agent, with its plays and status.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 ```java
@@ -119,7 +119,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmAgentsApi apiInstance = new PublicGtmAgentsApi(defaultClient);
-    String agentId = "agentId_example"; // String | 
+    String agentId = "agentId_example"; // String | The GTM agent's id.
     try {
       AgentDto result = apiInstance.getGtmAgent(agentId);
       System.out.println(result);
@@ -138,7 +138,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | **String**|  | |
+| **agentId** | **String**| The GTM agent&#39;s id. | |
 
 ### Return type
 
@@ -163,7 +163,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -173,7 +173,7 @@ public class Example {
 
 Get Gtm Run
 
-One run: its status, counts and per-step stats.
+One run: its status, counts and per-step stats.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 ```java
@@ -195,7 +195,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmAgentsApi apiInstance = new PublicGtmAgentsApi(defaultClient);
-    String runId = "runId_example"; // String | 
+    String runId = "runId_example"; // String | The run's id.
     try {
       RunDetailDto result = apiInstance.getGtmRun(runId);
       System.out.println(result);
@@ -214,7 +214,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **runId** | **String**|  | |
+| **runId** | **String**| The run&#39;s id. | |
 
 ### Return type
 
@@ -239,7 +239,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -249,7 +249,7 @@ public class Example {
 
 List Gtm Agent Runs
 
-The agent&#39;s runs, newest first.
+The agent&#39;s runs, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 ```java
@@ -271,7 +271,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmAgentsApi apiInstance = new PublicGtmAgentsApi(defaultClient);
-    String agentId = "agentId_example"; // String | 
+    String agentId = "agentId_example"; // String | The GTM agent's id.
     try {
       List<RunSummaryDto> result = apiInstance.listGtmAgentRuns(agentId);
       System.out.println(result);
@@ -290,7 +290,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | **String**|  | |
+| **agentId** | **String**| The GTM agent&#39;s id. | |
 
 ### Return type
 
@@ -315,7 +315,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -325,7 +325,7 @@ public class Example {
 
 List Gtm Agents
 
-This organization&#39;s agents, newest first.
+This organization&#39;s agents, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 ```java
@@ -386,7 +386,7 @@ This endpoint does not need any parameter.
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 | **422** | Request failed validation. |  -  |
@@ -397,7 +397,7 @@ This endpoint does not need any parameter.
 
 List Gtm Run Records
 
-A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.
+A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 ```java
@@ -419,11 +419,11 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmAgentsApi apiInstance = new PublicGtmAgentsApi(defaultClient);
-    String runId = "runId_example"; // String | 
-    String nodeId = "nodeId_example"; // String | 
-    String status = "status_example"; // String | 
-    String cursor = "cursor_example"; // String | 
-    Integer limit = 100; // Integer | 
+    String runId = "runId_example"; // String | The run's id.
+    String nodeId = "nodeId_example"; // String | Only records at this step of the play.
+    String status = "status_example"; // String | Only records in this status.
+    String cursor = "cursor_example"; // String | next_cursor from the previous page.
+    Integer limit = 100; // Integer | Records per page, 1-500.
     String include = "outputs"; // String | `outputs` adds each record's step outputs.
     try {
       RecordsPageDto result = apiInstance.listGtmRunRecords(runId, nodeId, status, cursor, limit, include);
@@ -443,11 +443,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **runId** | **String**|  | |
-| **nodeId** | **String**|  | [optional] |
-| **status** | **String**|  | [optional] |
-| **cursor** | **String**|  | [optional] |
-| **limit** | **Integer**|  | [optional] [default to 100] |
+| **runId** | **String**| The run&#39;s id. | |
+| **nodeId** | **String**| Only records at this step of the play. | [optional] |
+| **status** | **String**| Only records in this status. | [optional] |
+| **cursor** | **String**| next_cursor from the previous page. | [optional] |
+| **limit** | **Integer**| Records per page, 1-500. | [optional] [default to 100] |
 | **include** | **String**| &#x60;outputs&#x60; adds each record&#39;s step outputs. | [optional] [enum: outputs] |
 
 ### Return type
@@ -473,7 +473,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -483,7 +483,7 @@ public class Example {
 
 Patch Gtm Agent
 
-Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.
+Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 ```java
@@ -505,7 +505,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmAgentsApi apiInstance = new PublicGtmAgentsApi(defaultClient);
-    String agentId = "agentId_example"; // String | 
+    String agentId = "agentId_example"; // String | The GTM agent's id.
     PatchGtmAgentBody patchGtmAgentBody = new PatchGtmAgentBody(); // PatchGtmAgentBody | 
     try {
       AgentDto result = apiInstance.patchGtmAgent(agentId, patchGtmAgentBody);
@@ -525,7 +525,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | **String**|  | |
+| **agentId** | **String**| The GTM agent&#39;s id. | |
 | **patchGtmAgentBody** | [**PatchGtmAgentBody**](PatchGtmAgentBody.md)|  | |
 
 ### Return type
@@ -551,7 +551,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -561,7 +561,7 @@ public class Example {
 
 Run Gtm Agent
 
-Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.
+Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 ```java
@@ -583,9 +583,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmAgentsApi apiInstance = new PublicGtmAgentsApi(defaultClient);
-    String agentId = "agentId_example"; // String | 
+    String agentId = "agentId_example"; // String | The GTM agent's id.
     RunGtmAgentBody runGtmAgentBody = new RunGtmAgentBody(); // RunGtmAgentBody | 
-    String xConfirmChannel = "xConfirmChannel_example"; // String | 
+    String xConfirmChannel = "xConfirmChannel_example"; // String | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
     try {
       ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost result = apiInstance.runGtmAgent(agentId, runGtmAgentBody, xConfirmChannel);
       System.out.println(result);
@@ -604,9 +604,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | **String**|  | |
+| **agentId** | **String**| The GTM agent&#39;s id. | |
 | **runGtmAgentBody** | [**RunGtmAgentBody**](RunGtmAgentBody.md)|  | |
-| **xConfirmChannel** | **String**|  | [optional] |
+| **xConfirmChannel** | **String**| Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [optional] |
 
 ### Return type
 
@@ -631,7 +631,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -641,7 +641,7 @@ public class Example {
 
 Set Gtm Agent Status
 
-Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).
+Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 ```java
@@ -663,9 +663,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmAgentsApi apiInstance = new PublicGtmAgentsApi(defaultClient);
-    String agentId = "agentId_example"; // String | 
+    String agentId = "agentId_example"; // String | The GTM agent's id.
     GtmAgentStatusBody gtmAgentStatusBody = new GtmAgentStatusBody(); // GtmAgentStatusBody | 
-    String xConfirmChannel = "xConfirmChannel_example"; // String | 
+    String xConfirmChannel = "xConfirmChannel_example"; // String | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
     try {
       ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost result = apiInstance.setGtmAgentStatus(agentId, gtmAgentStatusBody, xConfirmChannel);
       System.out.println(result);
@@ -684,9 +684,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | **String**|  | |
+| **agentId** | **String**| The GTM agent&#39;s id. | |
 | **gtmAgentStatusBody** | [**GtmAgentStatusBody**](GtmAgentStatusBody.md)|  | |
-| **xConfirmChannel** | **String**|  | [optional] |
+| **xConfirmChannel** | **String**| Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [optional] |
 
 ### Return type
 
@@ -711,7 +711,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

@@ -103,6 +103,14 @@ public class SingleEnrichmentResultReadTest {
     }
 
     /**
+     * Test the property 'phoneType'
+     */
+    @Test
+    public void phoneTypeTest() {
+        // TODO: test phoneType
+    }
+
+    /**
      * Test the property 'linkedinUrl'
      */
     @Test

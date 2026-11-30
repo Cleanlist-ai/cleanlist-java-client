@@ -16,6 +16,8 @@ package ai.cleanlist.client.api;
 import ai.cleanlist.client.ApiException;
 import ai.cleanlist.client.model.PublicApiError;
 import ai.cleanlist.client.model.ReplyBody;
+import ai.cleanlist.client.model.Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost;
+import ai.cleanlist.client.model.Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch;
 import java.util.UUID;
 import ai.cleanlist.client.model.UpdateThreadBody;
 import org.junit.jupiter.api.Disabled;
@@ -37,7 +39,7 @@ public class PublicInboxApiTest {
     /**
      * List Inbox Threads
      *
-     * Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).
+     * Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).  **Required scope:** &#x60;sequences:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -55,6 +57,8 @@ public class PublicInboxApiTest {
     /**
      * Read Inbox Thread
      *
+     * One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** &#x60;sequences:read&#x60;
+     *
      * @throws ApiException if the Api call fails
      */
     @Test
@@ -67,7 +71,7 @@ public class PublicInboxApiTest {
     /**
      * Reply In Inbox Thread
      *
-     * Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.
+     * Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.  **Required scope:** &#x60;sequences:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -75,14 +79,14 @@ public class PublicInboxApiTest {
     public void replyInInboxThreadTest() throws ApiException {
         UUID threadId = null;
         ReplyBody replyBody = null;
-        Object response = api.replyInInboxThread(threadId, replyBody);
+        Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost response = api.replyInInboxThread(threadId, replyBody);
         // TODO: test validations
     }
 
     /**
      * Update Inbox Thread
      *
-     * &#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.
+     * &#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.  **Required scope:** &#x60;tasks:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -90,7 +94,7 @@ public class PublicInboxApiTest {
     public void updateInboxThreadTest() throws ApiException {
         UUID threadId = null;
         UpdateThreadBody updateThreadBody = null;
-        Object response = api.updateInboxThread(threadId, updateThreadBody);
+        Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch response = api.updateInboxThread(threadId, updateThreadBody);
         // TODO: test validations
     }
 

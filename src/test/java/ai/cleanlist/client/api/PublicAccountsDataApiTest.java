@@ -35,7 +35,7 @@ public class PublicAccountsDataApiTest {
     /**
      * Buying Committee
      *
-     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** &#x60;people:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -49,7 +49,7 @@ public class PublicAccountsDataApiTest {
     /**
      * List Meetings
      *
-     * Synced calls newest first (default: the last 30 days).
+     * Synced calls newest first (default: the last 30 days).  **Required scope:** &#x60;crm:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -66,7 +66,7 @@ public class PublicAccountsDataApiTest {
     /**
      * Org Structure
      *
-     * A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
+     * A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** &#x60;people:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -80,7 +80,7 @@ public class PublicAccountsDataApiTest {
     /**
      * Read Meeting
      *
-     * One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).
+     * One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).  **Required scope:** &#x60;crm:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */

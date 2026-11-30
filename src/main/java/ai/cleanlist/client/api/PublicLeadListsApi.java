@@ -89,7 +89,7 @@ public class PublicLeadListsApi {
 
     /**
      * Build call for addLeadsToList
-     * @param listId  (required)
+     * @param listId The lead list&#39;s id. (required)
      * @param body  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -105,7 +105,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -174,8 +174,8 @@ public class PublicLeadListsApi {
 
     /**
      * Add leads to a list
-     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (&#x60;lead_ids&#x60;): add already-materialized leads by UUID. Mode B (&#x60;task_id&#x60; [+ &#x60;entity_ids&#x60;]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can&#39;t go through Mode A).  The body is an exclusive &#x60;oneOf&#x60; union (&#x60;AddByLeadIds | AddByCohort&#x60;): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \&quot;Add to list\&quot; is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional &#x60;idempotency_key&#x60; so a retried add inserts exactly once. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (&#x60;lead_ids&#x60;): add already-materialized leads by UUID. Mode B (&#x60;task_id&#x60; [+ &#x60;entity_ids&#x60;]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can&#39;t go through Mode A).  The body is an exclusive &#x60;oneOf&#x60; union (&#x60;AddByLeadIds | AddByCohort&#x60;): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \&quot;Add to list\&quot; is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional &#x60;idempotency_key&#x60; so a retried add inserts exactly once. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param body  (required)
      * @return AddLeadsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -190,7 +190,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -202,8 +202,8 @@ public class PublicLeadListsApi {
 
     /**
      * Add leads to a list
-     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (&#x60;lead_ids&#x60;): add already-materialized leads by UUID. Mode B (&#x60;task_id&#x60; [+ &#x60;entity_ids&#x60;]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can&#39;t go through Mode A).  The body is an exclusive &#x60;oneOf&#x60; union (&#x60;AddByLeadIds | AddByCohort&#x60;): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \&quot;Add to list\&quot; is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional &#x60;idempotency_key&#x60; so a retried add inserts exactly once. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (&#x60;lead_ids&#x60;): add already-materialized leads by UUID. Mode B (&#x60;task_id&#x60; [+ &#x60;entity_ids&#x60;]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can&#39;t go through Mode A).  The body is an exclusive &#x60;oneOf&#x60; union (&#x60;AddByLeadIds | AddByCohort&#x60;): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \&quot;Add to list\&quot; is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional &#x60;idempotency_key&#x60; so a retried add inserts exactly once. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param body  (required)
      * @return ApiResponse&lt;AddLeadsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -218,7 +218,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -231,8 +231,8 @@ public class PublicLeadListsApi {
 
     /**
      * Add leads to a list (asynchronously)
-     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (&#x60;lead_ids&#x60;): add already-materialized leads by UUID. Mode B (&#x60;task_id&#x60; [+ &#x60;entity_ids&#x60;]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can&#39;t go through Mode A).  The body is an exclusive &#x60;oneOf&#x60; union (&#x60;AddByLeadIds | AddByCohort&#x60;): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \&quot;Add to list\&quot; is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional &#x60;idempotency_key&#x60; so a retried add inserts exactly once. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (&#x60;lead_ids&#x60;): add already-materialized leads by UUID. Mode B (&#x60;task_id&#x60; [+ &#x60;entity_ids&#x60;]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can&#39;t go through Mode A).  The body is an exclusive &#x60;oneOf&#x60; union (&#x60;AddByLeadIds | AddByCohort&#x60;): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \&quot;Add to list\&quot; is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional &#x60;idempotency_key&#x60; so a retried add inserts exactly once. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param body  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -248,7 +248,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -278,7 +278,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -341,7 +341,7 @@ public class PublicLeadListsApi {
 
     /**
      * Create a lead list
-     * Create a private LeadList in the caller&#39;s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \&quot;make a list\&quot; request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + &#x60;reused: true&#x60;. Strictly caller-scoped: a user never reuses a teammate&#39;s org-visible list, and match is exact name only, so \&quot;Q3 Leads\&quot; never reuses \&quot;Q3 Leads List\&quot;.  Requires the &#x60;lists:write&#x60; scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 &#x60;list_cap_reached&#x60;). Pass an optional &#x60;folder_id&#x60; you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Create a private LeadList in the caller&#39;s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \&quot;make a list\&quot; request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + &#x60;reused: true&#x60;. Strictly caller-scoped: a user never reuses a teammate&#39;s org-visible list, and match is exact name only, so \&quot;Q3 Leads\&quot; never reuses \&quot;Q3 Leads List\&quot;.  Requires the &#x60;lists:write&#x60; scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 &#x60;list_cap_reached&#x60;). Pass an optional &#x60;folder_id&#x60; you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
      * @param createListRequest  (required)
      * @return ListDetailResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -357,7 +357,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -369,7 +369,7 @@ public class PublicLeadListsApi {
 
     /**
      * Create a lead list
-     * Create a private LeadList in the caller&#39;s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \&quot;make a list\&quot; request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + &#x60;reused: true&#x60;. Strictly caller-scoped: a user never reuses a teammate&#39;s org-visible list, and match is exact name only, so \&quot;Q3 Leads\&quot; never reuses \&quot;Q3 Leads List\&quot;.  Requires the &#x60;lists:write&#x60; scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 &#x60;list_cap_reached&#x60;). Pass an optional &#x60;folder_id&#x60; you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Create a private LeadList in the caller&#39;s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \&quot;make a list\&quot; request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + &#x60;reused: true&#x60;. Strictly caller-scoped: a user never reuses a teammate&#39;s org-visible list, and match is exact name only, so \&quot;Q3 Leads\&quot; never reuses \&quot;Q3 Leads List\&quot;.  Requires the &#x60;lists:write&#x60; scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 &#x60;list_cap_reached&#x60;). Pass an optional &#x60;folder_id&#x60; you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
      * @param createListRequest  (required)
      * @return ApiResponse&lt;ListDetailResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -385,7 +385,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -398,7 +398,7 @@ public class PublicLeadListsApi {
 
     /**
      * Create a lead list (asynchronously)
-     * Create a private LeadList in the caller&#39;s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \&quot;make a list\&quot; request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + &#x60;reused: true&#x60;. Strictly caller-scoped: a user never reuses a teammate&#39;s org-visible list, and match is exact name only, so \&quot;Q3 Leads\&quot; never reuses \&quot;Q3 Leads List\&quot;.  Requires the &#x60;lists:write&#x60; scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 &#x60;list_cap_reached&#x60;). Pass an optional &#x60;folder_id&#x60; you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Create a private LeadList in the caller&#39;s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \&quot;make a list\&quot; request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + &#x60;reused: true&#x60;. Strictly caller-scoped: a user never reuses a teammate&#39;s org-visible list, and match is exact name only, so \&quot;Q3 Leads\&quot; never reuses \&quot;Q3 Leads List\&quot;.  Requires the &#x60;lists:write&#x60; scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 &#x60;list_cap_reached&#x60;). Pass an optional &#x60;folder_id&#x60; you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
      * @param createListRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -415,7 +415,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -429,7 +429,7 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for csvImport
-     * @param listId  (required)
+     * @param listId The lead list&#39;s id. (required)
      * @param csvImportRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -445,7 +445,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -514,8 +514,8 @@ public class PublicLeadListsApi {
 
     /**
      * Import leads from CSV
-     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: &#x60;lists:write&#x60; always; &#x60;enrich:write&#x60; additionally when        &#x60;dispatch_enrichment&#x3D;True&#x60; (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via &#x60;parse_csv_to_rawpeople&#x60;.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off &#x60;start_selection_enrichment&#x60; on it. The workflow&#39;s per-Lead        &#x60;insert_lead_to_list&#x60; activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under &#x60;idempotency_key&#x60; (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow&#39;s &#x60;persist_enrichment_result&#x60; then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in &#x60;csv_content_base64&#x60; (≤10 MB / 20,000 rows) with a &#x60;column_mapping&#x60; from canonical field to CSV header. Requires the &#x60;lists:write&#x60; scope, plus &#x60;enrich:write&#x60; when &#x60;dispatch_enrichment&#x3D;true&#x60; (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an &#x60;idempotency_key&#x60; to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
-     * @param listId  (required)
+     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: &#x60;lists:write&#x60; always; &#x60;enrich:write&#x60; additionally when        &#x60;dispatch_enrichment&#x3D;True&#x60; (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via &#x60;parse_csv_to_rawpeople&#x60;.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off &#x60;start_selection_enrichment&#x60; on it. The workflow&#39;s per-Lead        &#x60;insert_lead_to_list&#x60; activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under &#x60;idempotency_key&#x60; (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow&#39;s &#x60;persist_enrichment_result&#x60; then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in &#x60;csv_content_base64&#x60; (≤10 MB / 20,000 rows) with a &#x60;column_mapping&#x60; from canonical field to CSV header. Requires the &#x60;lists:write&#x60; scope, plus &#x60;enrich:write&#x60; when &#x60;dispatch_enrichment&#x3D;true&#x60; (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an &#x60;idempotency_key&#x60; to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param csvImportRequest  (required)
      * @return CsvImportResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -530,7 +530,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -542,8 +542,8 @@ public class PublicLeadListsApi {
 
     /**
      * Import leads from CSV
-     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: &#x60;lists:write&#x60; always; &#x60;enrich:write&#x60; additionally when        &#x60;dispatch_enrichment&#x3D;True&#x60; (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via &#x60;parse_csv_to_rawpeople&#x60;.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off &#x60;start_selection_enrichment&#x60; on it. The workflow&#39;s per-Lead        &#x60;insert_lead_to_list&#x60; activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under &#x60;idempotency_key&#x60; (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow&#39;s &#x60;persist_enrichment_result&#x60; then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in &#x60;csv_content_base64&#x60; (≤10 MB / 20,000 rows) with a &#x60;column_mapping&#x60; from canonical field to CSV header. Requires the &#x60;lists:write&#x60; scope, plus &#x60;enrich:write&#x60; when &#x60;dispatch_enrichment&#x3D;true&#x60; (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an &#x60;idempotency_key&#x60; to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
-     * @param listId  (required)
+     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: &#x60;lists:write&#x60; always; &#x60;enrich:write&#x60; additionally when        &#x60;dispatch_enrichment&#x3D;True&#x60; (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via &#x60;parse_csv_to_rawpeople&#x60;.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off &#x60;start_selection_enrichment&#x60; on it. The workflow&#39;s per-Lead        &#x60;insert_lead_to_list&#x60; activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under &#x60;idempotency_key&#x60; (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow&#39;s &#x60;persist_enrichment_result&#x60; then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in &#x60;csv_content_base64&#x60; (≤10 MB / 20,000 rows) with a &#x60;column_mapping&#x60; from canonical field to CSV header. Requires the &#x60;lists:write&#x60; scope, plus &#x60;enrich:write&#x60; when &#x60;dispatch_enrichment&#x3D;true&#x60; (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an &#x60;idempotency_key&#x60; to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param csvImportRequest  (required)
      * @return ApiResponse&lt;CsvImportResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -558,7 +558,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -571,8 +571,8 @@ public class PublicLeadListsApi {
 
     /**
      * Import leads from CSV (asynchronously)
-     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: &#x60;lists:write&#x60; always; &#x60;enrich:write&#x60; additionally when        &#x60;dispatch_enrichment&#x3D;True&#x60; (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via &#x60;parse_csv_to_rawpeople&#x60;.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off &#x60;start_selection_enrichment&#x60; on it. The workflow&#39;s per-Lead        &#x60;insert_lead_to_list&#x60; activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under &#x60;idempotency_key&#x60; (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow&#39;s &#x60;persist_enrichment_result&#x60; then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in &#x60;csv_content_base64&#x60; (≤10 MB / 20,000 rows) with a &#x60;column_mapping&#x60; from canonical field to CSV header. Requires the &#x60;lists:write&#x60; scope, plus &#x60;enrich:write&#x60; when &#x60;dispatch_enrichment&#x3D;true&#x60; (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an &#x60;idempotency_key&#x60; to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
-     * @param listId  (required)
+     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: &#x60;lists:write&#x60; always; &#x60;enrich:write&#x60; additionally when        &#x60;dispatch_enrichment&#x3D;True&#x60; (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via &#x60;parse_csv_to_rawpeople&#x60;.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off &#x60;start_selection_enrichment&#x60; on it. The workflow&#39;s per-Lead        &#x60;insert_lead_to_list&#x60; activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under &#x60;idempotency_key&#x60; (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow&#39;s &#x60;persist_enrichment_result&#x60; then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in &#x60;csv_content_base64&#x60; (≤10 MB / 20,000 rows) with a &#x60;column_mapping&#x60; from canonical field to CSV header. Requires the &#x60;lists:write&#x60; scope, plus &#x60;enrich:write&#x60; when &#x60;dispatch_enrichment&#x3D;true&#x60; (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an &#x60;idempotency_key&#x60; to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param csvImportRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -588,7 +588,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -602,7 +602,7 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for deleteList
-     * @param listId  (required)
+     * @param listId The lead list&#39;s id. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -617,7 +617,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -680,8 +680,8 @@ public class PublicLeadListsApi {
 
     /**
      * Delete a lead list
-     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal&#39;s delete does: a caller who can only view the list gets 403 &#x60;list_not_editable&#x60;, and a protected list 403 &#x60;list_protected&#x60;. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal&#39;s delete does: a caller who can only view the list gets 403 &#x60;list_not_editable&#x60;, and a protected list 403 &#x60;list_protected&#x60;. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:delete&#x60;, &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @return DeleteListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -695,7 +695,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -707,8 +707,8 @@ public class PublicLeadListsApi {
 
     /**
      * Delete a lead list
-     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal&#39;s delete does: a caller who can only view the list gets 403 &#x60;list_not_editable&#x60;, and a protected list 403 &#x60;list_protected&#x60;. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal&#39;s delete does: a caller who can only view the list gets 403 &#x60;list_not_editable&#x60;, and a protected list 403 &#x60;list_protected&#x60;. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:delete&#x60;, &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @return ApiResponse&lt;DeleteListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -722,7 +722,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -735,8 +735,8 @@ public class PublicLeadListsApi {
 
     /**
      * Delete a lead list (asynchronously)
-     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal&#39;s delete does: a caller who can only view the list gets 403 &#x60;list_not_editable&#x60;, and a protected list 403 &#x60;list_protected&#x60;. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal&#39;s delete does: a caller who can only view the list gets 403 &#x60;list_not_editable&#x60;, and a protected list 403 &#x60;list_protected&#x60;. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:delete&#x60;, &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -751,7 +751,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -765,7 +765,7 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for findPeople
-     * @param listId  (required)
+     * @param listId The lead list&#39;s id. (required)
      * @param findPeopleRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -781,7 +781,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -850,8 +850,8 @@ public class PublicLeadListsApi {
 
     /**
      * Find people at companies already in a list and import them (async)
-     * Start an async job that finds people at the given companies (which must already belong to &#x60;&#x60;list_id&#x60;&#x60;) and imports them into that list. Take the &#x60;&#x60;company_ids&#x60;&#x60; from the &#x60;&#x60;company_id&#x60;&#x60; field of the list&#39;s lead rows (GET /lead-lists/{list_id}/leads).  Returns a &#x60;&#x60;workflow_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. Discovery is free; imports bill the standard per-new-lead cost.
-     * @param listId  (required)
+     * Start an async job that finds people at the given companies (which must already belong to &#x60;&#x60;list_id&#x60;&#x60;) and imports them into that list. Take the &#x60;&#x60;company_ids&#x60;&#x60; from the &#x60;&#x60;company_id&#x60;&#x60; field of the list&#39;s lead rows (GET /lead-lists/{list_id}/leads).  Returns a &#x60;&#x60;workflow_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param findPeopleRequest  (required)
      * @return FindPeopleResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -866,7 +866,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -878,8 +878,8 @@ public class PublicLeadListsApi {
 
     /**
      * Find people at companies already in a list and import them (async)
-     * Start an async job that finds people at the given companies (which must already belong to &#x60;&#x60;list_id&#x60;&#x60;) and imports them into that list. Take the &#x60;&#x60;company_ids&#x60;&#x60; from the &#x60;&#x60;company_id&#x60;&#x60; field of the list&#39;s lead rows (GET /lead-lists/{list_id}/leads).  Returns a &#x60;&#x60;workflow_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. Discovery is free; imports bill the standard per-new-lead cost.
-     * @param listId  (required)
+     * Start an async job that finds people at the given companies (which must already belong to &#x60;&#x60;list_id&#x60;&#x60;) and imports them into that list. Take the &#x60;&#x60;company_ids&#x60;&#x60; from the &#x60;&#x60;company_id&#x60;&#x60; field of the list&#39;s lead rows (GET /lead-lists/{list_id}/leads).  Returns a &#x60;&#x60;workflow_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param findPeopleRequest  (required)
      * @return ApiResponse&lt;FindPeopleResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -894,7 +894,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -907,8 +907,8 @@ public class PublicLeadListsApi {
 
     /**
      * Find people at companies already in a list and import them (async) (asynchronously)
-     * Start an async job that finds people at the given companies (which must already belong to &#x60;&#x60;list_id&#x60;&#x60;) and imports them into that list. Take the &#x60;&#x60;company_ids&#x60;&#x60; from the &#x60;&#x60;company_id&#x60;&#x60; field of the list&#39;s lead rows (GET /lead-lists/{list_id}/leads).  Returns a &#x60;&#x60;workflow_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. Discovery is free; imports bill the standard per-new-lead cost.
-     * @param listId  (required)
+     * Start an async job that finds people at the given companies (which must already belong to &#x60;&#x60;list_id&#x60;&#x60;) and imports them into that list. Take the &#x60;&#x60;company_ids&#x60;&#x60; from the &#x60;&#x60;company_id&#x60;&#x60; field of the list&#39;s lead rows (GET /lead-lists/{list_id}/leads).  Returns a &#x60;&#x60;workflow_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param findPeopleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -924,7 +924,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -938,8 +938,8 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for findPeopleStatus
-     * @param listId  (required)
-     * @param workflowId  (required)
+     * @param listId The lead list&#39;s id. (required)
+     * @param workflowId workflow_id from POST /lead-lists/{list_id}/find-people. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -954,7 +954,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1023,9 +1023,9 @@ public class PublicLeadListsApi {
 
     /**
      * Poll a find-people job
-     * Poll a find-people job started by &#x60;&#x60;POST /lead-lists/{list_id}/find-people&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60; / &#x60;&#x60;cancelled&#x60;&#x60;). Cross-tenant workflow ids fail closed as 404. &#x60;&#x60;list_id&#x60;&#x60; is for path nesting; the lookup is by &#x60;&#x60;workflow_id&#x60;&#x60; + org.
-     * @param listId  (required)
-     * @param workflowId  (required)
+     * Poll a find-people job started by &#x60;&#x60;POST /lead-lists/{list_id}/find-people&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60; / &#x60;&#x60;cancelled&#x60;&#x60;). Cross-tenant workflow ids fail closed as 404. &#x60;&#x60;list_id&#x60;&#x60; is for path nesting; the lookup is by &#x60;&#x60;workflow_id&#x60;&#x60; + org.  **Required scope:** &#x60;people:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
+     * @param workflowId workflow_id from POST /lead-lists/{list_id}/find-people. (required)
      * @return FindPeopleStatusResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1039,7 +1039,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1051,9 +1051,9 @@ public class PublicLeadListsApi {
 
     /**
      * Poll a find-people job
-     * Poll a find-people job started by &#x60;&#x60;POST /lead-lists/{list_id}/find-people&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60; / &#x60;&#x60;cancelled&#x60;&#x60;). Cross-tenant workflow ids fail closed as 404. &#x60;&#x60;list_id&#x60;&#x60; is for path nesting; the lookup is by &#x60;&#x60;workflow_id&#x60;&#x60; + org.
-     * @param listId  (required)
-     * @param workflowId  (required)
+     * Poll a find-people job started by &#x60;&#x60;POST /lead-lists/{list_id}/find-people&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60; / &#x60;&#x60;cancelled&#x60;&#x60;). Cross-tenant workflow ids fail closed as 404. &#x60;&#x60;list_id&#x60;&#x60; is for path nesting; the lookup is by &#x60;&#x60;workflow_id&#x60;&#x60; + org.  **Required scope:** &#x60;people:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
+     * @param workflowId workflow_id from POST /lead-lists/{list_id}/find-people. (required)
      * @return ApiResponse&lt;FindPeopleStatusResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1067,7 +1067,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1080,9 +1080,9 @@ public class PublicLeadListsApi {
 
     /**
      * Poll a find-people job (asynchronously)
-     * Poll a find-people job started by &#x60;&#x60;POST /lead-lists/{list_id}/find-people&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60; / &#x60;&#x60;cancelled&#x60;&#x60;). Cross-tenant workflow ids fail closed as 404. &#x60;&#x60;list_id&#x60;&#x60; is for path nesting; the lookup is by &#x60;&#x60;workflow_id&#x60;&#x60; + org.
-     * @param listId  (required)
-     * @param workflowId  (required)
+     * Poll a find-people job started by &#x60;&#x60;POST /lead-lists/{list_id}/find-people&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60; / &#x60;&#x60;cancelled&#x60;&#x60;). Cross-tenant workflow ids fail closed as 404. &#x60;&#x60;list_id&#x60;&#x60; is for path nesting; the lookup is by &#x60;&#x60;workflow_id&#x60;&#x60; + org.  **Required scope:** &#x60;people:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
+     * @param workflowId workflow_id from POST /lead-lists/{list_id}/find-people. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1097,7 +1097,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1111,7 +1111,7 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for getList
-     * @param listId  (required)
+     * @param listId The lead list&#39;s id. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1126,7 +1126,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1189,8 +1189,8 @@ public class PublicLeadListsApi {
 
     /**
      * Get a lead list
-     * Return one LeadList accessible to the caller.  &#x60;lead_count&#x60; is derived from a live membership COUNT rather than the denormalized &#x60;prospect_count&#x60; column, so a just-completed add/remove is reflected immediately and any historical counter drift can&#39;t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Return one LeadList accessible to the caller.  &#x60;lead_count&#x60; is derived from a live membership COUNT rather than the denormalized &#x60;prospect_count&#x60; column, so a just-completed add/remove is reflected immediately and any historical counter drift can&#39;t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @return ListDetailResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1204,7 +1204,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1216,8 +1216,8 @@ public class PublicLeadListsApi {
 
     /**
      * Get a lead list
-     * Return one LeadList accessible to the caller.  &#x60;lead_count&#x60; is derived from a live membership COUNT rather than the denormalized &#x60;prospect_count&#x60; column, so a just-completed add/remove is reflected immediately and any historical counter drift can&#39;t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Return one LeadList accessible to the caller.  &#x60;lead_count&#x60; is derived from a live membership COUNT rather than the denormalized &#x60;prospect_count&#x60; column, so a just-completed add/remove is reflected immediately and any historical counter drift can&#39;t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @return ApiResponse&lt;ListDetailResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1231,7 +1231,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1244,8 +1244,8 @@ public class PublicLeadListsApi {
 
     /**
      * Get a lead list (asynchronously)
-     * Return one LeadList accessible to the caller.  &#x60;lead_count&#x60; is derived from a live membership COUNT rather than the denormalized &#x60;prospect_count&#x60; column, so a just-completed add/remove is reflected immediately and any historical counter drift can&#39;t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Return one LeadList accessible to the caller.  &#x60;lead_count&#x60; is derived from a live membership COUNT rather than the denormalized &#x60;prospect_count&#x60; column, so a just-completed add/remove is reflected immediately and any historical counter drift can&#39;t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1260,7 +1260,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1274,11 +1274,11 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for listLeadsInList
-     * @param listId  (required)
-     * @param limit  (optional, default to 100)
-     * @param cursor  (optional)
-     * @param snapshotId  (optional)
-     * @param offset  (optional)
+     * @param listId The lead list&#39;s id. (required)
+     * @param limit Leads per page, 1-500. (optional, default to 100)
+     * @param cursor next_cursor from the previous page. (optional)
+     * @param snapshotId snapshot_id from an earlier page; walk it with offset. (optional)
+     * @param offset Rows to skip in snapshot_id&#39;s frozen order. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1293,7 +1293,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1372,12 +1372,12 @@ public class PublicLeadListsApi {
 
     /**
      * List leads in a list
-     * Paginate leads in a list.  Fields like &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;title&#x60;, &#x60;company&#x60; come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with &#x60;limit&#x60; (1–500, default 100) and the opaque &#x60;cursor&#x60;, or with the response&#39;s &#x60;snapshot_id&#x60; plus an &#x60;offset&#x60;. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 &#x60;snapshot_expired&#x60;. The response also carries a &#x60;task_id&#x60; cohort handle for the page so a follow-up &#x60;add_person_enrichments&#x60; can operate on these leads without re-passing lead_ids. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
-     * @param limit  (optional, default to 100)
-     * @param cursor  (optional)
-     * @param snapshotId  (optional)
-     * @param offset  (optional)
+     * Paginate leads in a list.  Fields like &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;title&#x60;, &#x60;company&#x60; come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with &#x60;limit&#x60; (1–500, default 100) and the opaque &#x60;cursor&#x60;, or with the response&#39;s &#x60;snapshot_id&#x60; plus an &#x60;offset&#x60;. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 &#x60;snapshot_expired&#x60;. The response also carries a &#x60;task_id&#x60; cohort handle for the page so a follow-up &#x60;add_person_enrichments&#x60; can operate on these leads without re-passing lead_ids. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
+     * @param limit Leads per page, 1-500. (optional, default to 100)
+     * @param cursor next_cursor from the previous page. (optional)
+     * @param snapshotId snapshot_id from an earlier page; walk it with offset. (optional)
+     * @param offset Rows to skip in snapshot_id&#39;s frozen order. (optional)
      * @return LeadsPageResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1391,7 +1391,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1403,12 +1403,12 @@ public class PublicLeadListsApi {
 
     /**
      * List leads in a list
-     * Paginate leads in a list.  Fields like &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;title&#x60;, &#x60;company&#x60; come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with &#x60;limit&#x60; (1–500, default 100) and the opaque &#x60;cursor&#x60;, or with the response&#39;s &#x60;snapshot_id&#x60; plus an &#x60;offset&#x60;. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 &#x60;snapshot_expired&#x60;. The response also carries a &#x60;task_id&#x60; cohort handle for the page so a follow-up &#x60;add_person_enrichments&#x60; can operate on these leads without re-passing lead_ids. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
-     * @param limit  (optional, default to 100)
-     * @param cursor  (optional)
-     * @param snapshotId  (optional)
-     * @param offset  (optional)
+     * Paginate leads in a list.  Fields like &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;title&#x60;, &#x60;company&#x60; come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with &#x60;limit&#x60; (1–500, default 100) and the opaque &#x60;cursor&#x60;, or with the response&#39;s &#x60;snapshot_id&#x60; plus an &#x60;offset&#x60;. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 &#x60;snapshot_expired&#x60;. The response also carries a &#x60;task_id&#x60; cohort handle for the page so a follow-up &#x60;add_person_enrichments&#x60; can operate on these leads without re-passing lead_ids. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
+     * @param limit Leads per page, 1-500. (optional, default to 100)
+     * @param cursor next_cursor from the previous page. (optional)
+     * @param snapshotId snapshot_id from an earlier page; walk it with offset. (optional)
+     * @param offset Rows to skip in snapshot_id&#39;s frozen order. (optional)
      * @return ApiResponse&lt;LeadsPageResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1422,7 +1422,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1435,12 +1435,12 @@ public class PublicLeadListsApi {
 
     /**
      * List leads in a list (asynchronously)
-     * Paginate leads in a list.  Fields like &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;title&#x60;, &#x60;company&#x60; come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with &#x60;limit&#x60; (1–500, default 100) and the opaque &#x60;cursor&#x60;, or with the response&#39;s &#x60;snapshot_id&#x60; plus an &#x60;offset&#x60;. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 &#x60;snapshot_expired&#x60;. The response also carries a &#x60;task_id&#x60; cohort handle for the page so a follow-up &#x60;add_person_enrichments&#x60; can operate on these leads without re-passing lead_ids. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
-     * @param limit  (optional, default to 100)
-     * @param cursor  (optional)
-     * @param snapshotId  (optional)
-     * @param offset  (optional)
+     * Paginate leads in a list.  Fields like &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;title&#x60;, &#x60;company&#x60; come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with &#x60;limit&#x60; (1–500, default 100) and the opaque &#x60;cursor&#x60;, or with the response&#39;s &#x60;snapshot_id&#x60; plus an &#x60;offset&#x60;. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 &#x60;snapshot_expired&#x60;. The response also carries a &#x60;task_id&#x60; cohort handle for the page so a follow-up &#x60;add_person_enrichments&#x60; can operate on these leads without re-passing lead_ids. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param listId The lead list&#39;s id. (required)
+     * @param limit Leads per page, 1-500. (optional, default to 100)
+     * @param cursor next_cursor from the previous page. (optional)
+     * @param snapshotId snapshot_id from an earlier page; walk it with offset. (optional)
+     * @param offset Rows to skip in snapshot_id&#39;s frozen order. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1455,7 +1455,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1469,9 +1469,9 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for listLists
-     * @param folderId  (optional)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param folderId Only lists in this folder (see GET /folders). (optional)
+     * @param limit Lists per page, 1-100. (optional, default to 50)
+     * @param cursor next_cursor from the previous page. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1486,7 +1486,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1555,10 +1555,10 @@ public class PublicLeadListsApi {
 
     /**
      * List lead lists
-     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of &#x60;ListSummary&#x60; rows with live lead counts and owner names. Page forward with &#x60;limit&#x60; (1–100, default 50) and the opaque &#x60;cursor&#x60; from the previous response; omit &#x60;cursor&#x60; to start at the top. Pass &#x60;folder_id&#x60; to scope the page to one folder. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param folderId  (optional)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of &#x60;ListSummary&#x60; rows with live lead counts and owner names. Page forward with &#x60;limit&#x60; (1–100, default 50) and the opaque &#x60;cursor&#x60; from the previous response; omit &#x60;cursor&#x60; to start at the top. Pass &#x60;folder_id&#x60; to scope the page to one folder. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param folderId Only lists in this folder (see GET /folders). (optional)
+     * @param limit Lists per page, 1-100. (optional, default to 50)
+     * @param cursor next_cursor from the previous page. (optional)
      * @return ListsPageResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1572,7 +1572,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1584,10 +1584,10 @@ public class PublicLeadListsApi {
 
     /**
      * List lead lists
-     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of &#x60;ListSummary&#x60; rows with live lead counts and owner names. Page forward with &#x60;limit&#x60; (1–100, default 50) and the opaque &#x60;cursor&#x60; from the previous response; omit &#x60;cursor&#x60; to start at the top. Pass &#x60;folder_id&#x60; to scope the page to one folder. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param folderId  (optional)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of &#x60;ListSummary&#x60; rows with live lead counts and owner names. Page forward with &#x60;limit&#x60; (1–100, default 50) and the opaque &#x60;cursor&#x60; from the previous response; omit &#x60;cursor&#x60; to start at the top. Pass &#x60;folder_id&#x60; to scope the page to one folder. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param folderId Only lists in this folder (see GET /folders). (optional)
+     * @param limit Lists per page, 1-100. (optional, default to 50)
+     * @param cursor next_cursor from the previous page. (optional)
      * @return ApiResponse&lt;ListsPageResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1601,7 +1601,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1614,10 +1614,10 @@ public class PublicLeadListsApi {
 
     /**
      * List lead lists (asynchronously)
-     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of &#x60;ListSummary&#x60; rows with live lead counts and owner names. Page forward with &#x60;limit&#x60; (1–100, default 50) and the opaque &#x60;cursor&#x60; from the previous response; omit &#x60;cursor&#x60; to start at the top. Pass &#x60;folder_id&#x60; to scope the page to one folder. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param folderId  (optional)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of &#x60;ListSummary&#x60; rows with live lead counts and owner names. Page forward with &#x60;limit&#x60; (1–100, default 50) and the opaque &#x60;cursor&#x60; from the previous response; omit &#x60;cursor&#x60; to start at the top. Pass &#x60;folder_id&#x60; to scope the page to one folder. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
+     * @param folderId Only lists in this folder (see GET /folders). (optional)
+     * @param limit Lists per page, 1-100. (optional, default to 50)
+     * @param cursor next_cursor from the previous page. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1632,7 +1632,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1646,7 +1646,7 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for removeLeadsFromList
-     * @param listId  (required)
+     * @param listId The lead list&#39;s id. (required)
      * @param removeLeadsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1662,7 +1662,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1731,8 +1731,8 @@ public class PublicLeadListsApi {
 
     /**
      * Remove leads from a list
-     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via &#x60;search_people&#x60;, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via &#x60;search_people&#x60;, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:delete&#x60;, &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param removeLeadsRequest  (required)
      * @return RemoveLeadsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1747,7 +1747,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1759,8 +1759,8 @@ public class PublicLeadListsApi {
 
     /**
      * Remove leads from a list
-     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via &#x60;search_people&#x60;, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via &#x60;search_people&#x60;, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:delete&#x60;, &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param removeLeadsRequest  (required)
      * @return ApiResponse&lt;RemoveLeadsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1775,7 +1775,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1788,8 +1788,8 @@ public class PublicLeadListsApi {
 
     /**
      * Remove leads from a list (asynchronously)
-     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via &#x60;search_people&#x60;, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via &#x60;search_people&#x60;, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:delete&#x60;, &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param removeLeadsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1805,7 +1805,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1819,7 +1819,7 @@ public class PublicLeadListsApi {
     }
     /**
      * Build call for updateList
-     * @param listId  (required)
+     * @param listId The lead list&#39;s id. (required)
      * @param publicLeadListUpdate  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1835,7 +1835,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1904,8 +1904,8 @@ public class PublicLeadListsApi {
 
     /**
      * Update a lead list
-     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A &#x60;null&#x60; &#x60;description&#x60; clears it; a &#x60;null&#x60; &#x60;folder_id&#x60; unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal&#39;s edit path.  At least one of &#x60;name&#x60;, &#x60;description&#x60;, or &#x60;folder_id&#x60; must be present; an empty body is a 422. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A &#x60;null&#x60; &#x60;description&#x60; clears it; a &#x60;null&#x60; &#x60;folder_id&#x60; unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal&#39;s edit path.  At least one of &#x60;name&#x60;, &#x60;description&#x60;, or &#x60;folder_id&#x60; must be present; an empty body is a 422. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param publicLeadListUpdate  (required)
      * @return ListDetailResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1920,7 +1920,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1932,8 +1932,8 @@ public class PublicLeadListsApi {
 
     /**
      * Update a lead list
-     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A &#x60;null&#x60; &#x60;description&#x60; clears it; a &#x60;null&#x60; &#x60;folder_id&#x60; unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal&#39;s edit path.  At least one of &#x60;name&#x60;, &#x60;description&#x60;, or &#x60;folder_id&#x60; must be present; an empty body is a 422. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A &#x60;null&#x60; &#x60;description&#x60; clears it; a &#x60;null&#x60; &#x60;folder_id&#x60; unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal&#39;s edit path.  At least one of &#x60;name&#x60;, &#x60;description&#x60;, or &#x60;folder_id&#x60; must be present; an empty body is a 422. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param publicLeadListUpdate  (required)
      * @return ApiResponse&lt;ListDetailResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1948,7 +1948,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1961,8 +1961,8 @@ public class PublicLeadListsApi {
 
     /**
      * Update a lead list (asynchronously)
-     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A &#x60;null&#x60; &#x60;description&#x60; clears it; a &#x60;null&#x60; &#x60;folder_id&#x60; unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal&#39;s edit path.  At least one of &#x60;name&#x60;, &#x60;description&#x60;, or &#x60;folder_id&#x60; must be present; an empty body is a 422. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
-     * @param listId  (required)
+     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A &#x60;null&#x60; &#x60;description&#x60; clears it; a &#x60;null&#x60; &#x60;folder_id&#x60; unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal&#39;s edit path.  At least one of &#x60;name&#x60;, &#x60;description&#x60;, or &#x60;folder_id&#x60; must be present; an empty body is a 422. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
+     * @param listId The lead list&#39;s id. (required)
      * @param publicLeadListUpdate  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1978,7 +1978,7 @@ public class PublicLeadListsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>

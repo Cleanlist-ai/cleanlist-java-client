@@ -39,6 +39,8 @@ public class PublicActionsApiTest {
     /**
      * Call an action
      *
+     * Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send &#x60;commit: true&#x60; to confirm in the same call, under the same rules).
+     *
      * @throws ApiException if the Api call fails
      */
     @Test
@@ -65,6 +67,8 @@ public class PublicActionsApiTest {
 
     /**
      * List actions
+     *
+     * The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
      *
      * @throws ApiException if the Api call fails
      */

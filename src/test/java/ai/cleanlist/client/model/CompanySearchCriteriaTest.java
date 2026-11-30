@@ -82,6 +82,14 @@ public class CompanySearchCriteriaTest {
     }
 
     /**
+     * Test the property 'technologies'
+     */
+    @Test
+    public void technologiesTest() {
+        // TODO: test technologies
+    }
+
+    /**
      * Test the property 'headcountRanges'
      */
     @Test

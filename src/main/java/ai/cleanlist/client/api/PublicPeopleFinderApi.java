@@ -97,7 +97,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -160,7 +160,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Find people at companies by filter (async discovery)
-     * Start an async \&quot;find people at these companies\&quot; search. FREE — credits are spent at enrichment / save time.  Returns a &#x60;&#x60;task_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /people/find-at-companies/status/{task_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. One job returns one result block; page by re-calling with the returned &#x60;&#x60;cursor&#x60;&#x60;.
+     * Start an async \&quot;find people at these companies\&quot; search. FREE — credits are spent at enrichment / save time.  Returns a &#x60;&#x60;task_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /people/find-at-companies/status/{task_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. One job returns one result block; page by re-calling with the returned &#x60;&#x60;cursor&#x60;&#x60;.  **Required scope:** &#x60;people:read&#x60;
      * @param peopleByCompaniesRequest  (required)
      * @return CompaniesFindStartResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -175,7 +175,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -187,7 +187,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Find people at companies by filter (async discovery)
-     * Start an async \&quot;find people at these companies\&quot; search. FREE — credits are spent at enrichment / save time.  Returns a &#x60;&#x60;task_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /people/find-at-companies/status/{task_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. One job returns one result block; page by re-calling with the returned &#x60;&#x60;cursor&#x60;&#x60;.
+     * Start an async \&quot;find people at these companies\&quot; search. FREE — credits are spent at enrichment / save time.  Returns a &#x60;&#x60;task_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /people/find-at-companies/status/{task_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. One job returns one result block; page by re-calling with the returned &#x60;&#x60;cursor&#x60;&#x60;.  **Required scope:** &#x60;people:read&#x60;
      * @param peopleByCompaniesRequest  (required)
      * @return ApiResponse&lt;CompaniesFindStartResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -202,7 +202,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -215,7 +215,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Find people at companies by filter (async discovery) (asynchronously)
-     * Start an async \&quot;find people at these companies\&quot; search. FREE — credits are spent at enrichment / save time.  Returns a &#x60;&#x60;task_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /people/find-at-companies/status/{task_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. One job returns one result block; page by re-calling with the returned &#x60;&#x60;cursor&#x60;&#x60;.
+     * Start an async \&quot;find people at these companies\&quot; search. FREE — credits are spent at enrichment / save time.  Returns a &#x60;&#x60;task_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /people/find-at-companies/status/{task_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. One job returns one result block; page by re-calling with the returned &#x60;&#x60;cursor&#x60;&#x60;.  **Required scope:** &#x60;people:read&#x60;
      * @param peopleByCompaniesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -231,7 +231,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -245,7 +245,7 @@ public class PublicPeopleFinderApi {
     }
     /**
      * Build call for companiesFindStatus
-     * @param taskId  (required)
+     * @param taskId task_id from POST /people/find-at-companies. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -260,7 +260,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -323,8 +323,8 @@ public class PublicPeopleFinderApi {
 
     /**
      * Poll a find-people-at-companies search
-     * Poll a search started by &#x60;&#x60;POST /people/find-at-companies&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60;). Cross-tenant task ids fail closed as 404.
-     * @param taskId  (required)
+     * Poll a search started by &#x60;&#x60;POST /people/find-at-companies&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60;). Cross-tenant task ids fail closed as 404.  **Required scope:** &#x60;people:read&#x60;
+     * @param taskId task_id from POST /people/find-at-companies. (required)
      * @return CompaniesFindStatusResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -338,7 +338,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -350,8 +350,8 @@ public class PublicPeopleFinderApi {
 
     /**
      * Poll a find-people-at-companies search
-     * Poll a search started by &#x60;&#x60;POST /people/find-at-companies&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60;). Cross-tenant task ids fail closed as 404.
-     * @param taskId  (required)
+     * Poll a search started by &#x60;&#x60;POST /people/find-at-companies&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60;). Cross-tenant task ids fail closed as 404.  **Required scope:** &#x60;people:read&#x60;
+     * @param taskId task_id from POST /people/find-at-companies. (required)
      * @return ApiResponse&lt;CompaniesFindStatusResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -365,7 +365,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -378,8 +378,8 @@ public class PublicPeopleFinderApi {
 
     /**
      * Poll a find-people-at-companies search (asynchronously)
-     * Poll a search started by &#x60;&#x60;POST /people/find-at-companies&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60;). Cross-tenant task ids fail closed as 404.
-     * @param taskId  (required)
+     * Poll a search started by &#x60;&#x60;POST /people/find-at-companies&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60;). Cross-tenant task ids fail closed as 404.  **Required scope:** &#x60;people:read&#x60;
+     * @param taskId task_id from POST /people/find-at-companies. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -394,7 +394,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -423,7 +423,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -486,7 +486,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Compile criteria without running the search
-     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** &#x60;people:read&#x60;
      * @param compileRequest  (required)
      * @return CompileResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -501,7 +501,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -513,7 +513,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Compile criteria without running the search
-     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** &#x60;people:read&#x60;
      * @param compileRequest  (required)
      * @return ApiResponse&lt;CompileResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -528,7 +528,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -541,7 +541,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Compile criteria without running the search (asynchronously)
-     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** &#x60;people:read&#x60;
      * @param compileRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -557,7 +557,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -571,8 +571,8 @@ public class PublicPeopleFinderApi {
     }
     /**
      * Build call for searchFiltersPeople
-     * @param field  (required)
-     * @param query  (optional)
+     * @param field The filter to list accepted values for. (required)
+     * @param query Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -587,7 +587,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -657,9 +657,9 @@ public class PublicPeopleFinderApi {
 
     /**
      * Search Filters People
-     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata&#39;s autocomplete with the friendly field name translated via &#x60;_PEOPLE_AUTOCOMPLETE_FIELD_MAP&#x60;.
-     * @param field  (required)
-     * @param query  (optional)
+     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata&#39;s autocomplete with the friendly field name translated via &#x60;_PEOPLE_AUTOCOMPLETE_FIELD_MAP&#x60;.  **Required scope:** &#x60;people:read&#x60;
+     * @param field The filter to list accepted values for. (required)
+     * @param query Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it. (optional)
      * @return PeopleFiltersResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -673,7 +673,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -685,9 +685,9 @@ public class PublicPeopleFinderApi {
 
     /**
      * Search Filters People
-     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata&#39;s autocomplete with the friendly field name translated via &#x60;_PEOPLE_AUTOCOMPLETE_FIELD_MAP&#x60;.
-     * @param field  (required)
-     * @param query  (optional)
+     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata&#39;s autocomplete with the friendly field name translated via &#x60;_PEOPLE_AUTOCOMPLETE_FIELD_MAP&#x60;.  **Required scope:** &#x60;people:read&#x60;
+     * @param field The filter to list accepted values for. (required)
+     * @param query Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it. (optional)
      * @return ApiResponse&lt;PeopleFiltersResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -701,7 +701,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -714,9 +714,9 @@ public class PublicPeopleFinderApi {
 
     /**
      * Search Filters People (asynchronously)
-     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata&#39;s autocomplete with the friendly field name translated via &#x60;_PEOPLE_AUTOCOMPLETE_FIELD_MAP&#x60;.
-     * @param field  (required)
-     * @param query  (optional)
+     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata&#39;s autocomplete with the friendly field name translated via &#x60;_PEOPLE_AUTOCOMPLETE_FIELD_MAP&#x60;.  **Required scope:** &#x60;people:read&#x60;
+     * @param field The filter to list accepted values for. (required)
+     * @param query Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -731,7 +731,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -760,7 +760,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -823,7 +823,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Search People
-     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller&#39;s actual tier so FREE-tier callers get the 25-row preview cap.
+     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller&#39;s actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** &#x60;people:read&#x60;
      * @param peopleSearchRequest  (required)
      * @return PeopleSearchResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -838,7 +838,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -850,7 +850,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Search People
-     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller&#39;s actual tier so FREE-tier callers get the 25-row preview cap.
+     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller&#39;s actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** &#x60;people:read&#x60;
      * @param peopleSearchRequest  (required)
      * @return ApiResponse&lt;PeopleSearchResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -865,7 +865,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -878,7 +878,7 @@ public class PublicPeopleFinderApi {
 
     /**
      * Search People (asynchronously)
-     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller&#39;s actual tier so FREE-tier callers get the 25-row preview cap.
+     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller&#39;s actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** &#x60;people:read&#x60;
      * @param peopleSearchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -894,7 +894,7 @@ public class PublicPeopleFinderApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
