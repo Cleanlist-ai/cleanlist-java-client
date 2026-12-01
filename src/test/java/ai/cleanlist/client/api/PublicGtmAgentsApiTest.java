@@ -44,7 +44,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * Create Gtm Agent
      *
-     * A draft agent, off, with no play, owned by the caller, with any settings.
+     * A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** &#x60;smart_agents:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -58,7 +58,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * Get Gtm Agent
      *
-     * One agent, with its plays and status.
+     * One agent, with its plays and status.  **Required scope:** &#x60;smart_agents:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -72,7 +72,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * Get Gtm Run
      *
-     * One run: its status, counts and per-step stats.
+     * One run: its status, counts and per-step stats.  **Required scope:** &#x60;smart_agents:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -86,7 +86,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * List Gtm Agent Runs
      *
-     * The agent&#39;s runs, newest first.
+     * The agent&#39;s runs, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -100,7 +100,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * List Gtm Agents
      *
-     * This organization&#39;s agents, newest first.
+     * This organization&#39;s agents, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -113,7 +113,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * List Gtm Run Records
      *
-     * A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.
+     * A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.  **Required scope:** &#x60;smart_agents:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -132,7 +132,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * Patch Gtm Agent
      *
-     * Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.
+     * Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** &#x60;smart_agents:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -147,7 +147,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * Run Gtm Agent
      *
-     * Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.
+     * Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** &#x60;smart_agents:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -163,7 +163,7 @@ public class PublicGtmAgentsApiTest {
     /**
      * Set Gtm Agent Status
      *
-     * Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).
+     * Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).  **Required scope:** &#x60;smart_agents:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */

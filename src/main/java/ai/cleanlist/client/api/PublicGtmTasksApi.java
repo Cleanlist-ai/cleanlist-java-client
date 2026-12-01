@@ -27,8 +27,11 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import ai.cleanlist.client.model.ChangePreview;
 import ai.cleanlist.client.model.CreateTaskBody;
+import ai.cleanlist.client.model.GtmTask;
 import ai.cleanlist.client.model.PublicApiError;
+import ai.cleanlist.client.model.Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch;
 import java.util.UUID;
 import ai.cleanlist.client.model.UpdateTaskBody;
 
@@ -85,14 +88,15 @@ public class PublicGtmTasksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 201 </td><td> The task created. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Without commit, when the task would also be created in the CRM: nothing was created. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -155,62 +159,64 @@ public class PublicGtmTasksApi {
 
     /**
      * Create Gtm Task
-     * A task for the caller on a lead in one of the organization&#39;s sequences.
+     * A task for the caller on a lead in one of the organization&#39;s sequences.  **Required scope:** &#x60;tasks:write&#x60;
      * @param createTaskBody  (required)
-     * @return Object
+     * @return ChangePreview
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 201 </td><td> The task created. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Without commit, when the task would also be created in the CRM: nothing was created. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object createGtmTask(@javax.annotation.Nonnull CreateTaskBody createTaskBody) throws ApiException {
-        ApiResponse<Object> localVarResp = createGtmTaskWithHttpInfo(createTaskBody);
+    public ChangePreview createGtmTask(@javax.annotation.Nonnull CreateTaskBody createTaskBody) throws ApiException {
+        ApiResponse<ChangePreview> localVarResp = createGtmTaskWithHttpInfo(createTaskBody);
         return localVarResp.getData();
     }
 
     /**
      * Create Gtm Task
-     * A task for the caller on a lead in one of the organization&#39;s sequences.
+     * A task for the caller on a lead in one of the organization&#39;s sequences.  **Required scope:** &#x60;tasks:write&#x60;
      * @param createTaskBody  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;ChangePreview&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 201 </td><td> The task created. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Without commit, when the task would also be created in the CRM: nothing was created. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> createGtmTaskWithHttpInfo(@javax.annotation.Nonnull CreateTaskBody createTaskBody) throws ApiException {
+    public ApiResponse<ChangePreview> createGtmTaskWithHttpInfo(@javax.annotation.Nonnull CreateTaskBody createTaskBody) throws ApiException {
         okhttp3.Call localVarCall = createGtmTaskValidateBeforeCall(createTaskBody, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<ChangePreview>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Create Gtm Task (asynchronously)
-     * A task for the caller on a lead in one of the organization&#39;s sequences.
+     * A task for the caller on a lead in one of the organization&#39;s sequences.  **Required scope:** &#x60;tasks:write&#x60;
      * @param createTaskBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -219,28 +225,29 @@ public class PublicGtmTasksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 201 </td><td> The task created. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Without commit, when the task would also be created in the CRM: nothing was created. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createGtmTaskAsync(@javax.annotation.Nonnull CreateTaskBody createTaskBody, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call createGtmTaskAsync(@javax.annotation.Nonnull CreateTaskBody createTaskBody, final ApiCallback<ChangePreview> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createGtmTaskValidateBeforeCall(createTaskBody, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<ChangePreview>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for getGtmTask
-     * @param taskId  (required)
+     * @param taskId The task&#39;s id, from GET /gtm-tasks. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -255,7 +262,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -318,8 +325,8 @@ public class PublicGtmTasksApi {
 
     /**
      * Get Gtm Task
-     * 
-     * @param taskId  (required)
+     * One of the caller&#39;s tasks, as the Tasks page reads it.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param taskId The task&#39;s id, from GET /gtm-tasks. (required)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -333,7 +340,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -345,8 +352,8 @@ public class PublicGtmTasksApi {
 
     /**
      * Get Gtm Task
-     * 
-     * @param taskId  (required)
+     * One of the caller&#39;s tasks, as the Tasks page reads it.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param taskId The task&#39;s id, from GET /gtm-tasks. (required)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -360,7 +367,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -373,8 +380,8 @@ public class PublicGtmTasksApi {
 
     /**
      * Get Gtm Task (asynchronously)
-     * 
-     * @param taskId  (required)
+     * One of the caller&#39;s tasks, as the Tasks page reads it.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param taskId The task&#39;s id, from GET /gtm-tasks. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -389,7 +396,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -403,9 +410,9 @@ public class PublicGtmTasksApi {
     }
     /**
      * Build call for listGtmTasks
-     * @param status  (optional, default to open)
-     * @param taskType  (optional, default to )
-     * @param limit  (optional, default to 50)
+     * @param status Which tasks: open, due today, overdue, done, or all. (optional, default to open)
+     * @param taskType Only tasks of this type; empty for every type. (optional, default to )
+     * @param limit The most tasks to return. (optional, default to 50)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -420,7 +427,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -489,10 +496,10 @@ public class PublicGtmTasksApi {
 
     /**
      * List Gtm Tasks
-     * The caller&#39;s tasks, as the Tasks page lists them.
-     * @param status  (optional, default to open)
-     * @param taskType  (optional, default to )
-     * @param limit  (optional, default to 50)
+     * The caller&#39;s tasks, as the Tasks page lists them.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param status Which tasks: open, due today, overdue, done, or all. (optional, default to open)
+     * @param taskType Only tasks of this type; empty for every type. (optional, default to )
+     * @param limit The most tasks to return. (optional, default to 50)
      * @return Map&lt;String, List&lt;Map&lt;String, Object&gt;&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -506,7 +513,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -518,10 +525,10 @@ public class PublicGtmTasksApi {
 
     /**
      * List Gtm Tasks
-     * The caller&#39;s tasks, as the Tasks page lists them.
-     * @param status  (optional, default to open)
-     * @param taskType  (optional, default to )
-     * @param limit  (optional, default to 50)
+     * The caller&#39;s tasks, as the Tasks page lists them.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param status Which tasks: open, due today, overdue, done, or all. (optional, default to open)
+     * @param taskType Only tasks of this type; empty for every type. (optional, default to )
+     * @param limit The most tasks to return. (optional, default to 50)
      * @return ApiResponse&lt;Map&lt;String, List&lt;Map&lt;String, Object&gt;&gt;&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -535,7 +542,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -548,10 +555,10 @@ public class PublicGtmTasksApi {
 
     /**
      * List Gtm Tasks (asynchronously)
-     * The caller&#39;s tasks, as the Tasks page lists them.
-     * @param status  (optional, default to open)
-     * @param taskType  (optional, default to )
-     * @param limit  (optional, default to 50)
+     * The caller&#39;s tasks, as the Tasks page lists them.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param status Which tasks: open, due today, overdue, done, or all. (optional, default to open)
+     * @param taskType Only tasks of this type; empty for every type. (optional, default to )
+     * @param limit The most tasks to return. (optional, default to 50)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -566,7 +573,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -581,7 +588,7 @@ public class PublicGtmTasksApi {
     /**
      * Build call for listUpdates
      * @param since An ISO time or a day; default 24 hours ago. (optional)
-     * @param limit  (optional, default to 10)
+     * @param limit Most items to return. (optional, default to 10)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -596,7 +603,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -661,9 +668,9 @@ public class PublicGtmTasksApi {
 
     /**
      * List Updates
-     * Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).
+     * Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).  **Required scope:** &#x60;sequences:read&#x60;
      * @param since An ISO time or a day; default 24 hours ago. (optional)
-     * @param limit  (optional, default to 10)
+     * @param limit Most items to return. (optional, default to 10)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -677,7 +684,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -689,9 +696,9 @@ public class PublicGtmTasksApi {
 
     /**
      * List Updates
-     * Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).
+     * Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).  **Required scope:** &#x60;sequences:read&#x60;
      * @param since An ISO time or a day; default 24 hours ago. (optional)
-     * @param limit  (optional, default to 10)
+     * @param limit Most items to return. (optional, default to 10)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -705,7 +712,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -718,9 +725,9 @@ public class PublicGtmTasksApi {
 
     /**
      * List Updates (asynchronously)
-     * Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).
+     * Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).  **Required scope:** &#x60;sequences:read&#x60;
      * @param since An ISO time or a day; default 24 hours ago. (optional)
-     * @param limit  (optional, default to 10)
+     * @param limit Most items to return. (optional, default to 10)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -735,7 +742,7 @@ public class PublicGtmTasksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -749,7 +756,7 @@ public class PublicGtmTasksApi {
     }
     /**
      * Build call for updateGtmTask
-     * @param taskId  (required)
+     * @param taskId The task&#39;s id, from GET /gtm-tasks. (required)
      * @param updateTaskBody  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -758,14 +765,14 @@ public class PublicGtmTasksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The task as changed, or, without commit when the change writes to the CRM or moves a sequence on, its preview. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -834,65 +841,65 @@ public class PublicGtmTasksApi {
 
     /**
      * Update Gtm Task
-     * &#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.
-     * @param taskId  (required)
+     * &#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.  **Required scope:** &#x60;tasks:write&#x60;
+     * @param taskId The task&#39;s id, from GET /gtm-tasks. (required)
      * @param updateTaskBody  (required)
-     * @return Object
+     * @return Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The task as changed, or, without commit when the change writes to the CRM or moves a sequence on, its preview. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object updateGtmTask(@javax.annotation.Nonnull UUID taskId, @javax.annotation.Nonnull UpdateTaskBody updateTaskBody) throws ApiException {
-        ApiResponse<Object> localVarResp = updateGtmTaskWithHttpInfo(taskId, updateTaskBody);
+    public Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch updateGtmTask(@javax.annotation.Nonnull UUID taskId, @javax.annotation.Nonnull UpdateTaskBody updateTaskBody) throws ApiException {
+        ApiResponse<Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch> localVarResp = updateGtmTaskWithHttpInfo(taskId, updateTaskBody);
         return localVarResp.getData();
     }
 
     /**
      * Update Gtm Task
-     * &#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.
-     * @param taskId  (required)
+     * &#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.  **Required scope:** &#x60;tasks:write&#x60;
+     * @param taskId The task&#39;s id, from GET /gtm-tasks. (required)
      * @param updateTaskBody  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The task as changed, or, without commit when the change writes to the CRM or moves a sequence on, its preview. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> updateGtmTaskWithHttpInfo(@javax.annotation.Nonnull UUID taskId, @javax.annotation.Nonnull UpdateTaskBody updateTaskBody) throws ApiException {
+    public ApiResponse<Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch> updateGtmTaskWithHttpInfo(@javax.annotation.Nonnull UUID taskId, @javax.annotation.Nonnull UpdateTaskBody updateTaskBody) throws ApiException {
         okhttp3.Call localVarCall = updateGtmTaskValidateBeforeCall(taskId, updateTaskBody, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Update Gtm Task (asynchronously)
-     * &#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.
-     * @param taskId  (required)
+     * &#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.  **Required scope:** &#x60;tasks:write&#x60;
+     * @param taskId The task&#39;s id, from GET /gtm-tasks. (required)
      * @param updateTaskBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -901,22 +908,22 @@ public class PublicGtmTasksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The task as changed, or, without commit when the change writes to the CRM or moves a sequence on, its preview. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateGtmTaskAsync(@javax.annotation.Nonnull UUID taskId, @javax.annotation.Nonnull UpdateTaskBody updateTaskBody, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call updateGtmTaskAsync(@javax.annotation.Nonnull UUID taskId, @javax.annotation.Nonnull UpdateTaskBody updateTaskBody, final ApiCallback<Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateGtmTaskValidateBeforeCall(taskId, updateTaskBody, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

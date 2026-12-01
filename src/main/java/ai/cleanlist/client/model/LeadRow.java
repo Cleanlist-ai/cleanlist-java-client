@@ -83,6 +83,65 @@ public class LeadRow {
   @javax.annotation.Nullable
   private String phone;
 
+  /**
+   * Gets or Sets phoneType
+   */
+  @JsonAdapter(PhoneTypeEnum.Adapter.class)
+  public enum PhoneTypeEnum {
+    MOBILE("mobile"),
+    
+    DIRECT("direct"),
+    
+    UNKNOWN("unknown");
+
+    private String value;
+
+    PhoneTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static PhoneTypeEnum fromValue(String value) {
+      for (PhoneTypeEnum b : PhoneTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<PhoneTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final PhoneTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public PhoneTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return PhoneTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      PhoneTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_PHONE_TYPE = "phone_type";
+  @SerializedName(SERIALIZED_NAME_PHONE_TYPE)
+  @javax.annotation.Nullable
+  private PhoneTypeEnum phoneType;
+
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
   @javax.annotation.Nullable
@@ -235,6 +294,25 @@ public class LeadRow {
   }
 
 
+  public LeadRow phoneType(@javax.annotation.Nullable PhoneTypeEnum phoneType) {
+    this.phoneType = phoneType;
+    return this;
+  }
+
+  /**
+   * Get phoneType
+   * @return phoneType
+   */
+  @javax.annotation.Nullable
+  public PhoneTypeEnum getPhoneType() {
+    return phoneType;
+  }
+
+  public void setPhoneType(@javax.annotation.Nullable PhoneTypeEnum phoneType) {
+    this.phoneType = phoneType;
+  }
+
+
   public LeadRow title(@javax.annotation.Nullable String title) {
     this.title = title;
     return this;
@@ -384,6 +462,7 @@ public class LeadRow {
         Objects.equals(this.fullName, leadRow.fullName) &&
         Objects.equals(this.email, leadRow.email) &&
         Objects.equals(this.phone, leadRow.phone) &&
+        Objects.equals(this.phoneType, leadRow.phoneType) &&
         Objects.equals(this.title, leadRow.title) &&
         Objects.equals(this.company, leadRow.company) &&
         Objects.equals(this.companyId, leadRow.companyId) &&
@@ -399,7 +478,7 @@ public class LeadRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(leadId, firstName, lastName, fullName, email, phone, title, company, companyId, domain, location, linkedinUrl, provider);
+    return Objects.hash(leadId, firstName, lastName, fullName, email, phone, phoneType, title, company, companyId, domain, location, linkedinUrl, provider);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -419,6 +498,7 @@ public class LeadRow {
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
+    sb.append("    phoneType: ").append(toIndentedString(phoneType)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    company: ").append(toIndentedString(company)).append("\n");
     sb.append("    companyId: ").append(toIndentedString(companyId)).append("\n");
@@ -447,7 +527,7 @@ public class LeadRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("lead_id", "first_name", "last_name", "full_name", "email", "phone", "title", "company", "company_id", "domain", "location", "linkedin_url", "provider"));
+    openapiFields = new HashSet<String>(Arrays.asList("lead_id", "first_name", "last_name", "full_name", "email", "phone", "phone_type", "title", "company", "company_id", "domain", "location", "linkedin_url", "provider"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("lead_id"));
@@ -498,6 +578,13 @@ public class LeadRow {
       }
       if ((jsonObj.get("phone") != null && !jsonObj.get("phone").isJsonNull()) && !jsonObj.get("phone").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `phone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("phone").toString()));
+      }
+      if ((jsonObj.get("phone_type") != null && !jsonObj.get("phone_type").isJsonNull()) && !jsonObj.get("phone_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `phone_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("phone_type").toString()));
+      }
+      // validate the optional field `phone_type`
+      if (jsonObj.get("phone_type") != null && !jsonObj.get("phone_type").isJsonNull()) {
+        PhoneTypeEnum.validateJsonElement(jsonObj.get("phone_type"));
       }
       if ((jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) && !jsonObj.get("title").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));

@@ -29,6 +29,8 @@ import java.io.IOException;
 
 import ai.cleanlist.client.model.PublicApiError;
 import ai.cleanlist.client.model.ReplyBody;
+import ai.cleanlist.client.model.Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost;
+import ai.cleanlist.client.model.Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch;
 import java.util.UUID;
 import ai.cleanlist.client.model.UpdateThreadBody;
 
@@ -77,11 +79,11 @@ public class PublicInboxApi {
 
     /**
      * Build call for listInboxThreads
-     * @param status  (optional, default to open)
+     * @param status Which conversations: open, needs_reply, snoozed, or done (archived). (optional, default to open)
      * @param since YYYY-MM-DD (optional)
-     * @param q  (optional)
-     * @param limit  (optional, default to 50)
-     * @param offset  (optional, default to 0)
+     * @param q Keeps those whose name, address, company, subject, sequence or any message holds this text. (optional)
+     * @param limit The most conversations to return. (optional, default to 50)
+     * @param offset How many conversations to skip. (optional, default to 0)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -96,7 +98,7 @@ public class PublicInboxApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -173,12 +175,12 @@ public class PublicInboxApi {
 
     /**
      * List Inbox Threads
-     * Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).
-     * @param status  (optional, default to open)
+     * Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).  **Required scope:** &#x60;sequences:read&#x60;
+     * @param status Which conversations: open, needs_reply, snoozed, or done (archived). (optional, default to open)
      * @param since YYYY-MM-DD (optional)
-     * @param q  (optional)
-     * @param limit  (optional, default to 50)
-     * @param offset  (optional, default to 0)
+     * @param q Keeps those whose name, address, company, subject, sequence or any message holds this text. (optional)
+     * @param limit The most conversations to return. (optional, default to 50)
+     * @param offset How many conversations to skip. (optional, default to 0)
      * @return Map&lt;String, List&lt;Map&lt;String, Object&gt;&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -192,7 +194,7 @@ public class PublicInboxApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -204,12 +206,12 @@ public class PublicInboxApi {
 
     /**
      * List Inbox Threads
-     * Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).
-     * @param status  (optional, default to open)
+     * Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).  **Required scope:** &#x60;sequences:read&#x60;
+     * @param status Which conversations: open, needs_reply, snoozed, or done (archived). (optional, default to open)
      * @param since YYYY-MM-DD (optional)
-     * @param q  (optional)
-     * @param limit  (optional, default to 50)
-     * @param offset  (optional, default to 0)
+     * @param q Keeps those whose name, address, company, subject, sequence or any message holds this text. (optional)
+     * @param limit The most conversations to return. (optional, default to 50)
+     * @param offset How many conversations to skip. (optional, default to 0)
      * @return ApiResponse&lt;Map&lt;String, List&lt;Map&lt;String, Object&gt;&gt;&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -223,7 +225,7 @@ public class PublicInboxApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -236,12 +238,12 @@ public class PublicInboxApi {
 
     /**
      * List Inbox Threads (asynchronously)
-     * Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).
-     * @param status  (optional, default to open)
+     * Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).  **Required scope:** &#x60;sequences:read&#x60;
+     * @param status Which conversations: open, needs_reply, snoozed, or done (archived). (optional, default to open)
      * @param since YYYY-MM-DD (optional)
-     * @param q  (optional)
-     * @param limit  (optional, default to 50)
-     * @param offset  (optional, default to 0)
+     * @param q Keeps those whose name, address, company, subject, sequence or any message holds this text. (optional)
+     * @param limit The most conversations to return. (optional, default to 50)
+     * @param offset How many conversations to skip. (optional, default to 0)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -256,7 +258,7 @@ public class PublicInboxApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -270,7 +272,7 @@ public class PublicInboxApi {
     }
     /**
      * Build call for readInboxThread
-     * @param threadId  (required)
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -285,7 +287,7 @@ public class PublicInboxApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -348,8 +350,8 @@ public class PublicInboxApi {
 
     /**
      * Read Inbox Thread
-     * 
-     * @param threadId  (required)
+     * One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -363,7 +365,7 @@ public class PublicInboxApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -375,8 +377,8 @@ public class PublicInboxApi {
 
     /**
      * Read Inbox Thread
-     * 
-     * @param threadId  (required)
+     * One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -390,7 +392,7 @@ public class PublicInboxApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -403,8 +405,8 @@ public class PublicInboxApi {
 
     /**
      * Read Inbox Thread (asynchronously)
-     * 
-     * @param threadId  (required)
+     * One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** &#x60;sequences:read&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -419,7 +421,7 @@ public class PublicInboxApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -433,7 +435,7 @@ public class PublicInboxApi {
     }
     /**
      * Build call for replyInInboxThread
-     * @param threadId  (required)
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param replyBody  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -442,14 +444,14 @@ public class PublicInboxApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> With commit, the conversation after the reply went out; without it, the preview naming who would get it. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -518,65 +520,65 @@ public class PublicInboxApi {
 
     /**
      * Reply In Inbox Thread
-     * Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.
-     * @param threadId  (required)
+     * Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.  **Required scope:** &#x60;sequences:write&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param replyBody  (required)
-     * @return Object
+     * @return Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> With commit, the conversation after the reply went out; without it, the preview naming who would get it. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object replyInInboxThread(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull ReplyBody replyBody) throws ApiException {
-        ApiResponse<Object> localVarResp = replyInInboxThreadWithHttpInfo(threadId, replyBody);
+    public Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost replyInInboxThread(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull ReplyBody replyBody) throws ApiException {
+        ApiResponse<Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost> localVarResp = replyInInboxThreadWithHttpInfo(threadId, replyBody);
         return localVarResp.getData();
     }
 
     /**
      * Reply In Inbox Thread
-     * Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.
-     * @param threadId  (required)
+     * Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.  **Required scope:** &#x60;sequences:write&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param replyBody  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> With commit, the conversation after the reply went out; without it, the preview naming who would get it. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> replyInInboxThreadWithHttpInfo(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull ReplyBody replyBody) throws ApiException {
+    public ApiResponse<Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost> replyInInboxThreadWithHttpInfo(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull ReplyBody replyBody) throws ApiException {
         okhttp3.Call localVarCall = replyInInboxThreadValidateBeforeCall(threadId, replyBody, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reply In Inbox Thread (asynchronously)
-     * Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.
-     * @param threadId  (required)
+     * Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.  **Required scope:** &#x60;sequences:write&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param replyBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -585,28 +587,28 @@ public class PublicInboxApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> With commit, the conversation after the reply went out; without it, the preview naming who would get it. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call replyInInboxThreadAsync(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull ReplyBody replyBody, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call replyInInboxThreadAsync(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull ReplyBody replyBody, final ApiCallback<Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = replyInInboxThreadValidateBeforeCall(threadId, replyBody, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for updateInboxThread
-     * @param threadId  (required)
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param updateThreadBody  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -615,14 +617,14 @@ public class PublicInboxApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The conversation as changed, or, without commit when archiving closes a CRM task, its preview. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -691,65 +693,65 @@ public class PublicInboxApi {
 
     /**
      * Update Inbox Thread
-     * &#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.
-     * @param threadId  (required)
+     * &#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.  **Required scope:** &#x60;tasks:write&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param updateThreadBody  (required)
-     * @return Object
+     * @return Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The conversation as changed, or, without commit when archiving closes a CRM task, its preview. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object updateInboxThread(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull UpdateThreadBody updateThreadBody) throws ApiException {
-        ApiResponse<Object> localVarResp = updateInboxThreadWithHttpInfo(threadId, updateThreadBody);
+    public Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch updateInboxThread(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull UpdateThreadBody updateThreadBody) throws ApiException {
+        ApiResponse<Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch> localVarResp = updateInboxThreadWithHttpInfo(threadId, updateThreadBody);
         return localVarResp.getData();
     }
 
     /**
      * Update Inbox Thread
-     * &#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.
-     * @param threadId  (required)
+     * &#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.  **Required scope:** &#x60;tasks:write&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param updateThreadBody  (required)
-     * @return ApiResponse&lt;Object&gt;
+     * @return ApiResponse&lt;Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The conversation as changed, or, without commit when archiving closes a CRM task, its preview. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> updateInboxThreadWithHttpInfo(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull UpdateThreadBody updateThreadBody) throws ApiException {
+    public ApiResponse<Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch> updateInboxThreadWithHttpInfo(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull UpdateThreadBody updateThreadBody) throws ApiException {
         okhttp3.Call localVarCall = updateInboxThreadValidateBeforeCall(threadId, updateThreadBody, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Update Inbox Thread (asynchronously)
-     * &#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.
-     * @param threadId  (required)
+     * &#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.  **Required scope:** &#x60;tasks:write&#x60;
+     * @param threadId The conversation&#39;s id, from GET /inbox/threads. (required)
      * @param updateThreadBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -758,22 +760,22 @@ public class PublicInboxApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The conversation as changed, or, without commit when archiving closes a CRM task, its preview. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateInboxThreadAsync(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull UpdateThreadBody updateThreadBody, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call updateInboxThreadAsync(@javax.annotation.Nonnull UUID threadId, @javax.annotation.Nonnull UpdateThreadBody updateThreadBody, final ApiCallback<Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateInboxThreadValidateBeforeCall(threadId, updateThreadBody, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -15,7 +15,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Get Play Event
 
-A record a play run admitted: whether a run took it yet, and which.
+A record a play run admitted: whether a run took it yet, and which.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 ```java
@@ -37,8 +37,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicPlaysApi apiInstance = new PublicPlaysApi(defaultClient);
-    String playbookId = "playbookId_example"; // String | 
-    String eventId = "eventId_example"; // String | 
+    String playbookId = "playbookId_example"; // String | The play's id, from GET /plays.
+    String eventId = "eventId_example"; // String | The event id a play run returned.
     try {
       PlayEventDto result = apiInstance.getPlayEvent(playbookId, eventId);
       System.out.println(result);
@@ -57,8 +57,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **playbookId** | **String**|  | |
-| **eventId** | **String**|  | |
+| **playbookId** | **String**| The play&#39;s id, from GET /plays. | |
+| **eventId** | **String**| The event id a play run returned. | |
 
 ### Return type
 
@@ -83,7 +83,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -93,7 +93,7 @@ public class Example {
 
 List Plays
 
-This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+This organization&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 ```java
@@ -154,7 +154,7 @@ This endpoint does not need any parameter.
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 | **422** | Request failed validation. |  -  |
@@ -165,7 +165,7 @@ This endpoint does not need any parameter.
 
 Run Play
 
-Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.
+Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 ```java
@@ -187,9 +187,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicPlaysApi apiInstance = new PublicPlaysApi(defaultClient);
-    String playbookId = "playbookId_example"; // String | 
+    String playbookId = "playbookId_example"; // String | The play's id, from GET /plays.
     RunPlayBody runPlayBody = new RunPlayBody(); // RunPlayBody | 
-    String xConfirmChannel = "xConfirmChannel_example"; // String | 
+    String xConfirmChannel = "xConfirmChannel_example"; // String | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
     try {
       ResponseRunPlayApiV2PlaysPlaybookIdRunsPost result = apiInstance.runPlay(playbookId, runPlayBody, xConfirmChannel);
       System.out.println(result);
@@ -208,9 +208,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **playbookId** | **String**|  | |
+| **playbookId** | **String**| The play&#39;s id, from GET /plays. | |
 | **runPlayBody** | [**RunPlayBody**](RunPlayBody.md)|  | |
-| **xConfirmChannel** | **String**|  | [optional] |
+| **xConfirmChannel** | **String**| Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [optional] |
 
 ### Return type
 
@@ -235,7 +235,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

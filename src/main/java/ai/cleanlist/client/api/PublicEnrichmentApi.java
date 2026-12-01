@@ -101,7 +101,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -164,7 +164,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Look up a batch of companies
-     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in &#x60;rows&#x60;; the companies found also form the &#x60;task_id&#x60; cohort, read back with GET /tasks/{task_id} (scope &#x60;companies:read&#x60;) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in &#x60;rows&#x60;; the companies found also form the &#x60;task_id&#x60; cohort, read back with GET /tasks/{task_id} (scope &#x60;companies:read&#x60;) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param batchCompaniesLookupRequest  (required)
      * @return BatchLookupResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -179,7 +179,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -191,7 +191,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Look up a batch of companies
-     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in &#x60;rows&#x60;; the companies found also form the &#x60;task_id&#x60; cohort, read back with GET /tasks/{task_id} (scope &#x60;companies:read&#x60;) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in &#x60;rows&#x60;; the companies found also form the &#x60;task_id&#x60; cohort, read back with GET /tasks/{task_id} (scope &#x60;companies:read&#x60;) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param batchCompaniesLookupRequest  (required)
      * @return ApiResponse&lt;BatchLookupResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -206,7 +206,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -219,7 +219,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Look up a batch of companies (asynchronously)
-     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in &#x60;rows&#x60;; the companies found also form the &#x60;task_id&#x60; cohort, read back with GET /tasks/{task_id} (scope &#x60;companies:read&#x60;) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in &#x60;rows&#x60;; the companies found also form the &#x60;task_id&#x60; cohort, read back with GET /tasks/{task_id} (scope &#x60;companies:read&#x60;) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param batchCompaniesLookupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -235,7 +235,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -264,7 +264,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -327,7 +327,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Look up a batch of people
-     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its &#x60;task_id&#x60; at once. Read the rows back with GET /tasks/{task_id} (scope &#x60;people:read&#x60;): each row shows &#x60;enrichment_status&#x60; and, once done, the saved lead&#39;s values. Poll &#x60;poll_url&#x60; for progress; &#x60;enrichment.completed&#x60; fires when it ends. Bad rows come back in &#x60;rows&#x60; with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its &#x60;task_id&#x60; at once. Read the rows back with GET /tasks/{task_id} (scope &#x60;people:read&#x60;): each row shows &#x60;enrichment_status&#x60; and, once done, the saved lead&#39;s values. Poll &#x60;poll_url&#x60; for progress; &#x60;enrichment.completed&#x60; fires when it ends. Bad rows come back in &#x60;rows&#x60; with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param batchPeopleLookupRequest  (required)
      * @return BatchLookupResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -342,7 +342,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -354,7 +354,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Look up a batch of people
-     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its &#x60;task_id&#x60; at once. Read the rows back with GET /tasks/{task_id} (scope &#x60;people:read&#x60;): each row shows &#x60;enrichment_status&#x60; and, once done, the saved lead&#39;s values. Poll &#x60;poll_url&#x60; for progress; &#x60;enrichment.completed&#x60; fires when it ends. Bad rows come back in &#x60;rows&#x60; with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its &#x60;task_id&#x60; at once. Read the rows back with GET /tasks/{task_id} (scope &#x60;people:read&#x60;): each row shows &#x60;enrichment_status&#x60; and, once done, the saved lead&#39;s values. Poll &#x60;poll_url&#x60; for progress; &#x60;enrichment.completed&#x60; fires when it ends. Bad rows come back in &#x60;rows&#x60; with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param batchPeopleLookupRequest  (required)
      * @return ApiResponse&lt;BatchLookupResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -369,7 +369,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -382,7 +382,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Look up a batch of people (asynchronously)
-     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its &#x60;task_id&#x60; at once. Read the rows back with GET /tasks/{task_id} (scope &#x60;people:read&#x60;): each row shows &#x60;enrichment_status&#x60; and, once done, the saved lead&#39;s values. Poll &#x60;poll_url&#x60; for progress; &#x60;enrichment.completed&#x60; fires when it ends. Bad rows come back in &#x60;rows&#x60; with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its &#x60;task_id&#x60; at once. Read the rows back with GET /tasks/{task_id} (scope &#x60;people:read&#x60;): each row shows &#x60;enrichment_status&#x60; and, once done, the saved lead&#39;s values. Poll &#x60;poll_url&#x60; for progress; &#x60;enrichment.completed&#x60; fires when it ends. Bad rows come back in &#x60;rows&#x60; with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param batchPeopleLookupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -398,7 +398,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -427,7 +427,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -490,7 +490,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich entities from a prior task
-     * Enrich a cohort of entities referenced by a &#x60;task_id&#x60; returned from a prior search, without re-listing every identifier.  The task&#39;s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a &#x60;workflow_id&#x60; with every entity &#x60;queued&#x60;, and results land in &#x60;lead_list_id&#x60; (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline &#x60;enriched&#x60;/&#x60;skipped&#x60;/&#x60;failed&#x60; result with no workflow. Both paths are billed per entity and REQUIRE a &#x60;quote_id&#x60; from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Enrich a cohort of entities referenced by a &#x60;task_id&#x60; returned from a prior search, without re-listing every identifier.  The task&#39;s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a &#x60;workflow_id&#x60; with every entity &#x60;queued&#x60;, and results land in &#x60;lead_list_id&#x60; (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline &#x60;enriched&#x60;/&#x60;skipped&#x60;/&#x60;failed&#x60; result with no workflow. Both paths are billed per entity and REQUIRE a &#x60;quote_id&#x60; from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichByTaskRequest  (required)
      * @return EnrichByTaskResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -505,7 +505,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -517,7 +517,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich entities from a prior task
-     * Enrich a cohort of entities referenced by a &#x60;task_id&#x60; returned from a prior search, without re-listing every identifier.  The task&#39;s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a &#x60;workflow_id&#x60; with every entity &#x60;queued&#x60;, and results land in &#x60;lead_list_id&#x60; (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline &#x60;enriched&#x60;/&#x60;skipped&#x60;/&#x60;failed&#x60; result with no workflow. Both paths are billed per entity and REQUIRE a &#x60;quote_id&#x60; from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Enrich a cohort of entities referenced by a &#x60;task_id&#x60; returned from a prior search, without re-listing every identifier.  The task&#39;s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a &#x60;workflow_id&#x60; with every entity &#x60;queued&#x60;, and results land in &#x60;lead_list_id&#x60; (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline &#x60;enriched&#x60;/&#x60;skipped&#x60;/&#x60;failed&#x60; result with no workflow. Both paths are billed per entity and REQUIRE a &#x60;quote_id&#x60; from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichByTaskRequest  (required)
      * @return ApiResponse&lt;EnrichByTaskResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -532,7 +532,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -545,7 +545,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich entities from a prior task (asynchronously)
-     * Enrich a cohort of entities referenced by a &#x60;task_id&#x60; returned from a prior search, without re-listing every identifier.  The task&#39;s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a &#x60;workflow_id&#x60; with every entity &#x60;queued&#x60;, and results land in &#x60;lead_list_id&#x60; (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline &#x60;enriched&#x60;/&#x60;skipped&#x60;/&#x60;failed&#x60; result with no workflow. Both paths are billed per entity and REQUIRE a &#x60;quote_id&#x60; from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Enrich a cohort of entities referenced by a &#x60;task_id&#x60; returned from a prior search, without re-listing every identifier.  The task&#39;s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a &#x60;workflow_id&#x60; with every entity &#x60;queued&#x60;, and results land in &#x60;lead_list_id&#x60; (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline &#x60;enriched&#x60;/&#x60;skipped&#x60;/&#x60;failed&#x60; result with no workflow. Both paths are billed per entity and REQUIRE a &#x60;quote_id&#x60; from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichByTaskRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -561,7 +561,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -590,7 +590,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -653,7 +653,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a company
-     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no &#x60;workflow_id&#x60;) and returns the enriched &#x60;CompanyRecord&#x60; in the response, billing a flat 1 credit that settles before the response returns. Pass any of &#x60;domain&#x60; (most reliable), &#x60;company_id&#x60;, &#x60;company_name&#x60;, or &#x60;company_ticker&#x60;; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact &#x60;company_name&#x60; match when the symbol is unknown. &#x60;quote_id&#x60; is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no &#x60;workflow_id&#x60;) and returns the enriched &#x60;CompanyRecord&#x60; in the response, billing a flat 1 credit that settles before the response returns. Pass any of &#x60;domain&#x60; (most reliable), &#x60;company_id&#x60;, &#x60;company_name&#x60;, or &#x60;company_ticker&#x60;; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact &#x60;company_name&#x60; match when the symbol is unknown. &#x60;quote_id&#x60; is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichCompanyRequest  (required)
      * @return EnrichCompanyResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -668,7 +668,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -680,7 +680,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a company
-     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no &#x60;workflow_id&#x60;) and returns the enriched &#x60;CompanyRecord&#x60; in the response, billing a flat 1 credit that settles before the response returns. Pass any of &#x60;domain&#x60; (most reliable), &#x60;company_id&#x60;, &#x60;company_name&#x60;, or &#x60;company_ticker&#x60;; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact &#x60;company_name&#x60; match when the symbol is unknown. &#x60;quote_id&#x60; is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no &#x60;workflow_id&#x60;) and returns the enriched &#x60;CompanyRecord&#x60; in the response, billing a flat 1 credit that settles before the response returns. Pass any of &#x60;domain&#x60; (most reliable), &#x60;company_id&#x60;, &#x60;company_name&#x60;, or &#x60;company_ticker&#x60;; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact &#x60;company_name&#x60; match when the symbol is unknown. &#x60;quote_id&#x60; is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichCompanyRequest  (required)
      * @return ApiResponse&lt;EnrichCompanyResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -695,7 +695,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -708,7 +708,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a company (asynchronously)
-     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no &#x60;workflow_id&#x60;) and returns the enriched &#x60;CompanyRecord&#x60; in the response, billing a flat 1 credit that settles before the response returns. Pass any of &#x60;domain&#x60; (most reliable), &#x60;company_id&#x60;, &#x60;company_name&#x60;, or &#x60;company_ticker&#x60;; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact &#x60;company_name&#x60; match when the symbol is unknown. &#x60;quote_id&#x60; is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no &#x60;workflow_id&#x60;) and returns the enriched &#x60;CompanyRecord&#x60; in the response, billing a flat 1 credit that settles before the response returns. Pass any of &#x60;domain&#x60; (most reliable), &#x60;company_id&#x60;, &#x60;company_name&#x60;, or &#x60;company_ticker&#x60;; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact &#x60;company_name&#x60; match when the symbol is unknown. &#x60;quote_id&#x60; is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichCompanyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -724,7 +724,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -753,7 +753,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -816,7 +816,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a whole lead list
-     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a &#x60;workflow_id&#x60; immediately, then enriches all leads in parallel background child workflows — poll &#x60;poll_url&#x60; for aggregate progress and the settled billing. &#x60;scope&#x60; sets the per-lead enrichment type (&#x60;partial&#x60; &#x3D; 1 credit, &#x60;phone-only&#x60; &#x3D; 10, &#x60;full&#x60; &#x3D; 11). A &#x60;quote_id&#x60; from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote&#39;s &#x60;max_credits&#x60;, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a &#x60;workflow_id&#x60; immediately, then enriches all leads in parallel background child workflows — poll &#x60;poll_url&#x60; for aggregate progress and the settled billing. &#x60;scope&#x60; sets the per-lead enrichment type (&#x60;partial&#x60; &#x3D; 1 credit, &#x60;phone-only&#x60; &#x3D; 10, &#x60;full&#x60; &#x3D; 11). A &#x60;quote_id&#x60; from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote&#39;s &#x60;max_credits&#x60;, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichListRequest  (required)
      * @return EnrichListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -831,7 +831,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -843,7 +843,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a whole lead list
-     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a &#x60;workflow_id&#x60; immediately, then enriches all leads in parallel background child workflows — poll &#x60;poll_url&#x60; for aggregate progress and the settled billing. &#x60;scope&#x60; sets the per-lead enrichment type (&#x60;partial&#x60; &#x3D; 1 credit, &#x60;phone-only&#x60; &#x3D; 10, &#x60;full&#x60; &#x3D; 11). A &#x60;quote_id&#x60; from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote&#39;s &#x60;max_credits&#x60;, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a &#x60;workflow_id&#x60; immediately, then enriches all leads in parallel background child workflows — poll &#x60;poll_url&#x60; for aggregate progress and the settled billing. &#x60;scope&#x60; sets the per-lead enrichment type (&#x60;partial&#x60; &#x3D; 1 credit, &#x60;phone-only&#x60; &#x3D; 10, &#x60;full&#x60; &#x3D; 11). A &#x60;quote_id&#x60; from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote&#39;s &#x60;max_credits&#x60;, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichListRequest  (required)
      * @return ApiResponse&lt;EnrichListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -858,7 +858,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -871,7 +871,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a whole lead list (asynchronously)
-     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a &#x60;workflow_id&#x60; immediately, then enriches all leads in parallel background child workflows — poll &#x60;poll_url&#x60; for aggregate progress and the settled billing. &#x60;scope&#x60; sets the per-lead enrichment type (&#x60;partial&#x60; &#x3D; 1 credit, &#x60;phone-only&#x60; &#x3D; 10, &#x60;full&#x60; &#x3D; 11). A &#x60;quote_id&#x60; from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote&#39;s &#x60;max_credits&#x60;, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a &#x60;workflow_id&#x60; immediately, then enriches all leads in parallel background child workflows — poll &#x60;poll_url&#x60; for aggregate progress and the settled billing. &#x60;scope&#x60; sets the per-lead enrichment type (&#x60;partial&#x60; &#x3D; 1 credit, &#x60;phone-only&#x60; &#x3D; 10, &#x60;full&#x60; &#x3D; 11). A &#x60;quote_id&#x60; from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote&#39;s &#x60;max_credits&#x60;, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichListRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -887,7 +887,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -916,7 +916,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -979,7 +979,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a single person
-     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a &#x60;workflow_id&#x60; immediately, then runs the provider cascade in the background — poll &#x60;poll_url&#x60; (GET /enrichment/status/{workflow_id}) until &#x60;status&#x60; is terminal. Cost is set by &#x60;enrichment_type&#x60;: 1 credit for &#x60;partial&#x60; (email only), 10 for &#x60;phone_only&#x60;, or 11 for &#x60;full&#x60; (email + phone); the legacy &#x60;include_phone&#x60; boolean is used when the field is unset. Pay-for-results means the final debit may be lower than &#x60;credits_reserved&#x60;. &#x60;quote_id&#x60; is optional here — single-call scale doesn&#39;t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a &#x60;workflow_id&#x60; immediately, then runs the provider cascade in the background — poll &#x60;poll_url&#x60; (GET /enrichment/status/{workflow_id}) until &#x60;status&#x60; is terminal. Cost is set by &#x60;enrichment_type&#x60;: 1 credit for &#x60;partial&#x60; (email only), 10 for &#x60;phone_only&#x60;, or 11 for &#x60;full&#x60; (email + phone); the legacy &#x60;include_phone&#x60; boolean is used when the field is unset. Pay-for-results means the final debit may be lower than &#x60;credits_reserved&#x60;. &#x60;quote_id&#x60; is optional here — single-call scale doesn&#39;t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichPersonRequest  (required)
      * @return EnrichPersonResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -994,7 +994,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1006,7 +1006,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a single person
-     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a &#x60;workflow_id&#x60; immediately, then runs the provider cascade in the background — poll &#x60;poll_url&#x60; (GET /enrichment/status/{workflow_id}) until &#x60;status&#x60; is terminal. Cost is set by &#x60;enrichment_type&#x60;: 1 credit for &#x60;partial&#x60; (email only), 10 for &#x60;phone_only&#x60;, or 11 for &#x60;full&#x60; (email + phone); the legacy &#x60;include_phone&#x60; boolean is used when the field is unset. Pay-for-results means the final debit may be lower than &#x60;credits_reserved&#x60;. &#x60;quote_id&#x60; is optional here — single-call scale doesn&#39;t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a &#x60;workflow_id&#x60; immediately, then runs the provider cascade in the background — poll &#x60;poll_url&#x60; (GET /enrichment/status/{workflow_id}) until &#x60;status&#x60; is terminal. Cost is set by &#x60;enrichment_type&#x60;: 1 credit for &#x60;partial&#x60; (email only), 10 for &#x60;phone_only&#x60;, or 11 for &#x60;full&#x60; (email + phone); the legacy &#x60;include_phone&#x60; boolean is used when the field is unset. Pay-for-results means the final debit may be lower than &#x60;credits_reserved&#x60;. &#x60;quote_id&#x60; is optional here — single-call scale doesn&#39;t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichPersonRequest  (required)
      * @return ApiResponse&lt;EnrichPersonResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1021,7 +1021,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1034,7 +1034,7 @@ public class PublicEnrichmentApi {
 
     /**
      * Enrich a single person (asynchronously)
-     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a &#x60;workflow_id&#x60; immediately, then runs the provider cascade in the background — poll &#x60;poll_url&#x60; (GET /enrichment/status/{workflow_id}) until &#x60;status&#x60; is terminal. Cost is set by &#x60;enrichment_type&#x60;: 1 credit for &#x60;partial&#x60; (email only), 10 for &#x60;phone_only&#x60;, or 11 for &#x60;full&#x60; (email + phone); the legacy &#x60;include_phone&#x60; boolean is used when the field is unset. Pay-for-results means the final debit may be lower than &#x60;credits_reserved&#x60;. &#x60;quote_id&#x60; is optional here — single-call scale doesn&#39;t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a &#x60;workflow_id&#x60; immediately, then runs the provider cascade in the background — poll &#x60;poll_url&#x60; (GET /enrichment/status/{workflow_id}) until &#x60;status&#x60; is terminal. Cost is set by &#x60;enrichment_type&#x60;: 1 credit for &#x60;partial&#x60; (email only), 10 for &#x60;phone_only&#x60;, or 11 for &#x60;full&#x60; (email + phone); the legacy &#x60;include_phone&#x60; boolean is used when the field is unset. Pay-for-results means the final debit may be lower than &#x60;credits_reserved&#x60;. &#x60;quote_id&#x60; is optional here — single-call scale doesn&#39;t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;enrich:write&#x60;
      * @param enrichPersonRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1050,7 +1050,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1064,7 +1064,7 @@ public class PublicEnrichmentApi {
     }
     /**
      * Build call for enrichmentStatus
-     * @param workflowId  (required)
+     * @param workflowId workflow_id from the enrichment call. (required)
      * @param includeResults Bulk runs: also return per-contact &#x60;results&#x60; (one page). (optional, default to false)
      * @param resultsOffset First contact index. (optional, default to 0)
      * @param resultsLimit Page size. (optional, default to 100)
@@ -1082,7 +1082,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1157,8 +1157,8 @@ public class PublicEnrichmentApi {
 
     /**
      * Poll an enrichment workflow
-     * Poll the status, progress, and settled billing of an enrichment workflow started by &#x60;enrich_person&#x60;, &#x60;enrich_list&#x60;, or &#x60;enrich_by_task&#x60;.  This read is free and idempotent — call it repeatedly until &#x60;status&#x60; reaches a terminal state (&#x60;completed&#x60; / &#x60;failed&#x60; / &#x60;cancelled&#x60;). It accepts EITHER a &#x60;workflow_id&#x60; (e.g. &#x60;enrich-...&#x60; / &#x60;bulk-enrich-...&#x60;) OR an MCPTask cohort &#x60;task_id&#x60; (&#x60;cl-task_...&#x60;), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched &#x60;result&#x60;; bulk runs report aggregate counters, plus per-contact &#x60;results&#x60; (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with &#x60;include_results&#x3D;true&#x60;, paged by &#x60;results_offset&#x60; / &#x60;results_limit&#x60;. Per-contact records are kept for 24 hours; after that read the destination list via &#x60;GET /lead-lists/{id}/leads&#x60;. When a prepaid-via-MCP run ends in failure, &#x60;refund_status&#x60; surfaces &#x60;pending_review&#x60; (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
-     * @param workflowId  (required)
+     * Poll the status, progress, and settled billing of an enrichment workflow started by &#x60;enrich_person&#x60;, &#x60;enrich_list&#x60;, or &#x60;enrich_by_task&#x60;.  This read is free and idempotent — call it repeatedly until &#x60;status&#x60; reaches a terminal state (&#x60;completed&#x60; / &#x60;failed&#x60; / &#x60;cancelled&#x60;). It accepts EITHER a &#x60;workflow_id&#x60; (e.g. &#x60;enrich-...&#x60; / &#x60;bulk-enrich-...&#x60;) OR an MCPTask cohort &#x60;task_id&#x60; (&#x60;cl-task_...&#x60;), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched &#x60;result&#x60;; bulk runs report aggregate counters, plus per-contact &#x60;results&#x60; (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with &#x60;include_results&#x3D;true&#x60;, paged by &#x60;results_offset&#x60; / &#x60;results_limit&#x60;. Per-contact records are kept for 24 hours; after that read the destination list via &#x60;GET /lead-lists/{id}/leads&#x60;. When a prepaid-via-MCP run ends in failure, &#x60;refund_status&#x60; surfaces &#x60;pending_review&#x60; (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:read&#x60;
+     * @param workflowId workflow_id from the enrichment call. (required)
      * @param includeResults Bulk runs: also return per-contact &#x60;results&#x60; (one page). (optional, default to false)
      * @param resultsOffset First contact index. (optional, default to 0)
      * @param resultsLimit Page size. (optional, default to 100)
@@ -1175,7 +1175,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1187,8 +1187,8 @@ public class PublicEnrichmentApi {
 
     /**
      * Poll an enrichment workflow
-     * Poll the status, progress, and settled billing of an enrichment workflow started by &#x60;enrich_person&#x60;, &#x60;enrich_list&#x60;, or &#x60;enrich_by_task&#x60;.  This read is free and idempotent — call it repeatedly until &#x60;status&#x60; reaches a terminal state (&#x60;completed&#x60; / &#x60;failed&#x60; / &#x60;cancelled&#x60;). It accepts EITHER a &#x60;workflow_id&#x60; (e.g. &#x60;enrich-...&#x60; / &#x60;bulk-enrich-...&#x60;) OR an MCPTask cohort &#x60;task_id&#x60; (&#x60;cl-task_...&#x60;), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched &#x60;result&#x60;; bulk runs report aggregate counters, plus per-contact &#x60;results&#x60; (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with &#x60;include_results&#x3D;true&#x60;, paged by &#x60;results_offset&#x60; / &#x60;results_limit&#x60;. Per-contact records are kept for 24 hours; after that read the destination list via &#x60;GET /lead-lists/{id}/leads&#x60;. When a prepaid-via-MCP run ends in failure, &#x60;refund_status&#x60; surfaces &#x60;pending_review&#x60; (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
-     * @param workflowId  (required)
+     * Poll the status, progress, and settled billing of an enrichment workflow started by &#x60;enrich_person&#x60;, &#x60;enrich_list&#x60;, or &#x60;enrich_by_task&#x60;.  This read is free and idempotent — call it repeatedly until &#x60;status&#x60; reaches a terminal state (&#x60;completed&#x60; / &#x60;failed&#x60; / &#x60;cancelled&#x60;). It accepts EITHER a &#x60;workflow_id&#x60; (e.g. &#x60;enrich-...&#x60; / &#x60;bulk-enrich-...&#x60;) OR an MCPTask cohort &#x60;task_id&#x60; (&#x60;cl-task_...&#x60;), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched &#x60;result&#x60;; bulk runs report aggregate counters, plus per-contact &#x60;results&#x60; (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with &#x60;include_results&#x3D;true&#x60;, paged by &#x60;results_offset&#x60; / &#x60;results_limit&#x60;. Per-contact records are kept for 24 hours; after that read the destination list via &#x60;GET /lead-lists/{id}/leads&#x60;. When a prepaid-via-MCP run ends in failure, &#x60;refund_status&#x60; surfaces &#x60;pending_review&#x60; (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:read&#x60;
+     * @param workflowId workflow_id from the enrichment call. (required)
      * @param includeResults Bulk runs: also return per-contact &#x60;results&#x60; (one page). (optional, default to false)
      * @param resultsOffset First contact index. (optional, default to 0)
      * @param resultsLimit Page size. (optional, default to 100)
@@ -1205,7 +1205,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1218,8 +1218,8 @@ public class PublicEnrichmentApi {
 
     /**
      * Poll an enrichment workflow (asynchronously)
-     * Poll the status, progress, and settled billing of an enrichment workflow started by &#x60;enrich_person&#x60;, &#x60;enrich_list&#x60;, or &#x60;enrich_by_task&#x60;.  This read is free and idempotent — call it repeatedly until &#x60;status&#x60; reaches a terminal state (&#x60;completed&#x60; / &#x60;failed&#x60; / &#x60;cancelled&#x60;). It accepts EITHER a &#x60;workflow_id&#x60; (e.g. &#x60;enrich-...&#x60; / &#x60;bulk-enrich-...&#x60;) OR an MCPTask cohort &#x60;task_id&#x60; (&#x60;cl-task_...&#x60;), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched &#x60;result&#x60;; bulk runs report aggregate counters, plus per-contact &#x60;results&#x60; (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with &#x60;include_results&#x3D;true&#x60;, paged by &#x60;results_offset&#x60; / &#x60;results_limit&#x60;. Per-contact records are kept for 24 hours; after that read the destination list via &#x60;GET /lead-lists/{id}/leads&#x60;. When a prepaid-via-MCP run ends in failure, &#x60;refund_status&#x60; surfaces &#x60;pending_review&#x60; (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
-     * @param workflowId  (required)
+     * Poll the status, progress, and settled billing of an enrichment workflow started by &#x60;enrich_person&#x60;, &#x60;enrich_list&#x60;, or &#x60;enrich_by_task&#x60;.  This read is free and idempotent — call it repeatedly until &#x60;status&#x60; reaches a terminal state (&#x60;completed&#x60; / &#x60;failed&#x60; / &#x60;cancelled&#x60;). It accepts EITHER a &#x60;workflow_id&#x60; (e.g. &#x60;enrich-...&#x60; / &#x60;bulk-enrich-...&#x60;) OR an MCPTask cohort &#x60;task_id&#x60; (&#x60;cl-task_...&#x60;), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched &#x60;result&#x60;; bulk runs report aggregate counters, plus per-contact &#x60;results&#x60; (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with &#x60;include_results&#x3D;true&#x60;, paged by &#x60;results_offset&#x60; / &#x60;results_limit&#x60;. Per-contact records are kept for 24 hours; after that read the destination list via &#x60;GET /lead-lists/{id}/leads&#x60;. When a prepaid-via-MCP run ends in failure, &#x60;refund_status&#x60; surfaces &#x60;pending_review&#x60; (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:read&#x60;
+     * @param workflowId workflow_id from the enrichment call. (required)
      * @param includeResults Bulk runs: also return per-contact &#x60;results&#x60; (one page). (optional, default to false)
      * @param resultsOffset First contact index. (optional, default to 0)
      * @param resultsLimit Page size. (optional, default to 100)
@@ -1237,7 +1237,7 @@ public class PublicEnrichmentApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>

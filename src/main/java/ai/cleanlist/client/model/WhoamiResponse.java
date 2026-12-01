@@ -463,7 +463,7 @@ public class WhoamiResponse {
   }
 
   /**
-   * Cleanlist organization id that owns this session&#39;s credits and lists.
+   * CluGTM organization id that owns this session&#39;s credits and lists.
    * @return organizationId
    */
   @javax.annotation.Nonnull

@@ -13,11 +13,11 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 <a id="createGtmTask"></a>
 # **createGtmTask**
-> Object createGtmTask(createTaskBody)
+> ChangePreview createGtmTask(createTaskBody)
 
 Create Gtm Task
 
-A task for the caller on a lead in one of the organization&#39;s sequences.
+A task for the caller on a lead in one of the organization&#39;s sequences.  **Required scope:** &#x60;tasks:write&#x60;
 
 ### Example
 ```java
@@ -41,7 +41,7 @@ public class Example {
     PublicGtmTasksApi apiInstance = new PublicGtmTasksApi(defaultClient);
     CreateTaskBody createTaskBody = new CreateTaskBody(); // CreateTaskBody | 
     try {
-      Object result = apiInstance.createGtmTask(createTaskBody);
+      ChangePreview result = apiInstance.createGtmTask(createTaskBody);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PublicGtmTasksApi#createGtmTask");
@@ -62,7 +62,7 @@ public class Example {
 
 ### Return type
 
-**Object**
+[**ChangePreview**](ChangePreview.md)
 
 ### Authorization
 
@@ -76,14 +76,15 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Successful Response |  -  |
+| **201** | The task created. |  -  |
+| **200** | Without commit, when the task would also be created in the CRM: nothing was created. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -92,6 +93,8 @@ public class Example {
 > Object getGtmTask(taskId)
 
 Get Gtm Task
+
+One of the caller&#39;s tasks, as the Tasks page reads it.  **Required scope:** &#x60;sequences:read&#x60;
 
 ### Example
 ```java
@@ -113,7 +116,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmTasksApi apiInstance = new PublicGtmTasksApi(defaultClient);
-    UUID taskId = UUID.randomUUID(); // UUID | 
+    UUID taskId = UUID.randomUUID(); // UUID | The task's id, from GET /gtm-tasks.
     try {
       Object result = apiInstance.getGtmTask(taskId);
       System.out.println(result);
@@ -132,7 +135,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **taskId** | **UUID**|  | |
+| **taskId** | **UUID**| The task&#39;s id, from GET /gtm-tasks. | |
 
 ### Return type
 
@@ -157,7 +160,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -167,7 +170,7 @@ public class Example {
 
 List Gtm Tasks
 
-The caller&#39;s tasks, as the Tasks page lists them.
+The caller&#39;s tasks, as the Tasks page lists them.  **Required scope:** &#x60;sequences:read&#x60;
 
 ### Example
 ```java
@@ -189,9 +192,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmTasksApi apiInstance = new PublicGtmTasksApi(defaultClient);
-    String status = "open"; // String | 
-    String taskType = ""; // String | 
-    Integer limit = 50; // Integer | 
+    String status = "open"; // String | Which tasks: open, due today, overdue, done, or all.
+    String taskType = ""; // String | Only tasks of this type; empty for every type.
+    Integer limit = 50; // Integer | The most tasks to return.
     try {
       Map<String, List<Map<String, Object>>> result = apiInstance.listGtmTasks(status, taskType, limit);
       System.out.println(result);
@@ -210,9 +213,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **status** | **String**|  | [optional] [default to open] [enum: open, due, overdue, done, all] |
-| **taskType** | **String**|  | [optional] [default to ] [enum: , Call, Manual, Reply] |
-| **limit** | **Integer**|  | [optional] [default to 50] |
+| **status** | **String**| Which tasks: open, due today, overdue, done, or all. | [optional] [default to open] [enum: open, due, overdue, done, all] |
+| **taskType** | **String**| Only tasks of this type; empty for every type. | [optional] [default to ] [enum: , Call, Manual, Reply] |
+| **limit** | **Integer**| The most tasks to return. | [optional] [default to 50] |
 
 ### Return type
 
@@ -237,7 +240,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -247,7 +250,7 @@ public class Example {
 
 List Updates
 
-Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).
+Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).  **Required scope:** &#x60;sequences:read&#x60;
 
 ### Example
 ```java
@@ -270,7 +273,7 @@ public class Example {
 
     PublicGtmTasksApi apiInstance = new PublicGtmTasksApi(defaultClient);
     String since = "since_example"; // String | An ISO time or a day; default 24 hours ago.
-    Integer limit = 10; // Integer | 
+    Integer limit = 10; // Integer | Most items to return.
     try {
       Object result = apiInstance.listUpdates(since, limit);
       System.out.println(result);
@@ -290,7 +293,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **since** | **String**| An ISO time or a day; default 24 hours ago. | [optional] |
-| **limit** | **Integer**|  | [optional] [default to 10] |
+| **limit** | **Integer**| Most items to return. | [optional] [default to 10] |
 
 ### Return type
 
@@ -315,17 +318,17 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
 <a id="updateGtmTask"></a>
 # **updateGtmTask**
-> Object updateGtmTask(taskId, updateTaskBody)
+> Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch updateGtmTask(taskId, updateTaskBody)
 
 Update Gtm Task
 
-&#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.
+&#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.  **Required scope:** &#x60;tasks:write&#x60;
 
 ### Example
 ```java
@@ -347,10 +350,10 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicGtmTasksApi apiInstance = new PublicGtmTasksApi(defaultClient);
-    UUID taskId = UUID.randomUUID(); // UUID | 
+    UUID taskId = UUID.randomUUID(); // UUID | The task's id, from GET /gtm-tasks.
     UpdateTaskBody updateTaskBody = new UpdateTaskBody(); // UpdateTaskBody | 
     try {
-      Object result = apiInstance.updateGtmTask(taskId, updateTaskBody);
+      Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch result = apiInstance.updateGtmTask(taskId, updateTaskBody);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PublicGtmTasksApi#updateGtmTask");
@@ -367,12 +370,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **taskId** | **UUID**|  | |
+| **taskId** | **UUID**| The task&#39;s id, from GET /gtm-tasks. | |
 | **updateTaskBody** | [**UpdateTaskBody**](UpdateTaskBody.md)|  | |
 
 ### Return type
 
-**Object**
+[**Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch**](Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch.md)
 
 ### Authorization
 
@@ -386,14 +389,14 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The task as changed, or, without commit when the change writes to the CRM or moves a sequence on, its preview. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

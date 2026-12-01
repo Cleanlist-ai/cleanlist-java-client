@@ -95,7 +95,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -153,7 +153,7 @@ public class PublicWorkspaceApi {
 
     /**
      * Get credit balance
-     * Return the current spendable credit balance for the caller&#39;s organization. Reads the authoritative &#x60;organizations.credits_count&#x60; and returns it with a short &#x60;agent_instructions&#x60; nudge summarizing remaining credits. Requires the &#x60;credits:read&#x60; scope and deducts no credits itself. Use this before large operations, and pair it with &#x60;POST /credits/estimate&#x60; to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Return the current spendable credit balance for the caller&#39;s organization. Reads the authoritative &#x60;organizations.credits_count&#x60; and returns it with a short &#x60;agent_instructions&#x60; nudge summarizing remaining credits. Requires the &#x60;credits:read&#x60; scope and deducts no credits itself. Use this before large operations, and pair it with &#x60;POST /credits/estimate&#x60; to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;credits:read&#x60;
      * @return CreditsBalanceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -166,7 +166,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -179,7 +179,7 @@ public class PublicWorkspaceApi {
 
     /**
      * Get credit balance
-     * Return the current spendable credit balance for the caller&#39;s organization. Reads the authoritative &#x60;organizations.credits_count&#x60; and returns it with a short &#x60;agent_instructions&#x60; nudge summarizing remaining credits. Requires the &#x60;credits:read&#x60; scope and deducts no credits itself. Use this before large operations, and pair it with &#x60;POST /credits/estimate&#x60; to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Return the current spendable credit balance for the caller&#39;s organization. Reads the authoritative &#x60;organizations.credits_count&#x60; and returns it with a short &#x60;agent_instructions&#x60; nudge summarizing remaining credits. Requires the &#x60;credits:read&#x60; scope and deducts no credits itself. Use this before large operations, and pair it with &#x60;POST /credits/estimate&#x60; to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;credits:read&#x60;
      * @return ApiResponse&lt;CreditsBalanceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -192,7 +192,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -206,7 +206,7 @@ public class PublicWorkspaceApi {
 
     /**
      * Get credit balance (asynchronously)
-     * Return the current spendable credit balance for the caller&#39;s organization. Reads the authoritative &#x60;organizations.credits_count&#x60; and returns it with a short &#x60;agent_instructions&#x60; nudge summarizing remaining credits. Requires the &#x60;credits:read&#x60; scope and deducts no credits itself. Use this before large operations, and pair it with &#x60;POST /credits/estimate&#x60; to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Return the current spendable credit balance for the caller&#39;s organization. Reads the authoritative &#x60;organizations.credits_count&#x60; and returns it with a short &#x60;agent_instructions&#x60; nudge summarizing remaining credits. Requires the &#x60;credits:read&#x60; scope and deducts no credits itself. Use this before large operations, and pair it with &#x60;POST /credits/estimate&#x60; to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;credits:read&#x60;
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -220,7 +220,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -250,7 +250,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -313,7 +313,7 @@ public class PublicWorkspaceApi {
 
     /**
      * Estimate cost &amp; get a signed quote
-     * Pre-flight a paid operation and mint a signed, single-use &#x60;quote_id&#x60;. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (&#x60;enrich_list&#x60;, &#x60;run_smart_agent&#x60;, &#x60;sync_to_crm&#x60;, &#x60;sync_to_sequencer&#x60;, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can&#39;t be replayed against a large job. Requires the &#x60;credits:read&#x60; scope; estimating itself is free, and the response reports whether the org has &#x60;sufficient&#x60; credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Pre-flight a paid operation and mint a signed, single-use &#x60;quote_id&#x60;. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (&#x60;enrich_list&#x60;, &#x60;run_smart_agent&#x60;, &#x60;sync_to_crm&#x60;, &#x60;sync_to_sequencer&#x60;, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can&#39;t be replayed against a large job. Requires the &#x60;credits:read&#x60; scope; estimating itself is free, and the response reports whether the org has &#x60;sufficient&#x60; credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;credits:read&#x60;
      * @param estimateCostRequest  (required)
      * @return EstimateCostResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -328,7 +328,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -340,7 +340,7 @@ public class PublicWorkspaceApi {
 
     /**
      * Estimate cost &amp; get a signed quote
-     * Pre-flight a paid operation and mint a signed, single-use &#x60;quote_id&#x60;. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (&#x60;enrich_list&#x60;, &#x60;run_smart_agent&#x60;, &#x60;sync_to_crm&#x60;, &#x60;sync_to_sequencer&#x60;, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can&#39;t be replayed against a large job. Requires the &#x60;credits:read&#x60; scope; estimating itself is free, and the response reports whether the org has &#x60;sufficient&#x60; credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Pre-flight a paid operation and mint a signed, single-use &#x60;quote_id&#x60;. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (&#x60;enrich_list&#x60;, &#x60;run_smart_agent&#x60;, &#x60;sync_to_crm&#x60;, &#x60;sync_to_sequencer&#x60;, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can&#39;t be replayed against a large job. Requires the &#x60;credits:read&#x60; scope; estimating itself is free, and the response reports whether the org has &#x60;sufficient&#x60; credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;credits:read&#x60;
      * @param estimateCostRequest  (required)
      * @return ApiResponse&lt;EstimateCostResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -355,7 +355,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -368,7 +368,7 @@ public class PublicWorkspaceApi {
 
     /**
      * Estimate cost &amp; get a signed quote (asynchronously)
-     * Pre-flight a paid operation and mint a signed, single-use &#x60;quote_id&#x60;. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (&#x60;enrich_list&#x60;, &#x60;run_smart_agent&#x60;, &#x60;sync_to_crm&#x60;, &#x60;sync_to_sequencer&#x60;, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can&#39;t be replayed against a large job. Requires the &#x60;credits:read&#x60; scope; estimating itself is free, and the response reports whether the org has &#x60;sufficient&#x60; credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Pre-flight a paid operation and mint a signed, single-use &#x60;quote_id&#x60;. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (&#x60;enrich_list&#x60;, &#x60;run_smart_agent&#x60;, &#x60;sync_to_crm&#x60;, &#x60;sync_to_sequencer&#x60;, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can&#39;t be replayed against a large job. Requires the &#x60;credits:read&#x60; scope; estimating itself is free, and the response reports whether the org has &#x60;sufficient&#x60; credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;credits:read&#x60;
      * @param estimateCostRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -384,7 +384,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -411,7 +411,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -469,7 +469,7 @@ public class PublicWorkspaceApi {
 
     /**
      * List API keys
-     * List the caller&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+     * List the caller&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** &#x60;admin:api_keys&#x60;
      * @return ApiKeysResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -482,7 +482,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -495,7 +495,7 @@ public class PublicWorkspaceApi {
 
     /**
      * List API keys
-     * List the caller&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+     * List the caller&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** &#x60;admin:api_keys&#x60;
      * @return ApiResponse&lt;ApiKeysResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -508,7 +508,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -522,7 +522,7 @@ public class PublicWorkspaceApi {
 
     /**
      * List API keys (asynchronously)
-     * List the caller&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+     * List the caller&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** &#x60;admin:api_keys&#x60;
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -536,7 +536,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -554,7 +554,7 @@ public class PublicWorkspaceApi {
      * @param since Only requests at or after this ISO 8601 time. (optional)
      * @param status An exact status code (429) or a class (4xx). (optional)
      * @param path Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}). (optional)
-     * @param limit  (optional, default to 50)
+     * @param limit Requests per page, 1-200. (optional, default to 50)
      * @param cursor next_cursor from the previous page. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -570,7 +570,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -647,11 +647,11 @@ public class PublicWorkspaceApi {
 
     /**
      * List API requests
-     * This workspace&#39;s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with &#x60;next_cursor&#x60;. Requires &#x60;admin:api_keys&#x60; and deducts no credits.
+     * This workspace&#39;s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with &#x60;next_cursor&#x60;. Requires &#x60;admin:api_keys&#x60; and deducts no credits.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @param since Only requests at or after this ISO 8601 time. (optional)
      * @param status An exact status code (429) or a class (4xx). (optional)
      * @param path Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}). (optional)
-     * @param limit  (optional, default to 50)
+     * @param limit Requests per page, 1-200. (optional, default to 50)
      * @param cursor next_cursor from the previous page. (optional)
      * @return RequestLogsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -666,7 +666,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -678,11 +678,11 @@ public class PublicWorkspaceApi {
 
     /**
      * List API requests
-     * This workspace&#39;s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with &#x60;next_cursor&#x60;. Requires &#x60;admin:api_keys&#x60; and deducts no credits.
+     * This workspace&#39;s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with &#x60;next_cursor&#x60;. Requires &#x60;admin:api_keys&#x60; and deducts no credits.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @param since Only requests at or after this ISO 8601 time. (optional)
      * @param status An exact status code (429) or a class (4xx). (optional)
      * @param path Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}). (optional)
-     * @param limit  (optional, default to 50)
+     * @param limit Requests per page, 1-200. (optional, default to 50)
      * @param cursor next_cursor from the previous page. (optional)
      * @return ApiResponse&lt;RequestLogsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -697,7 +697,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -710,11 +710,11 @@ public class PublicWorkspaceApi {
 
     /**
      * List API requests (asynchronously)
-     * This workspace&#39;s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with &#x60;next_cursor&#x60;. Requires &#x60;admin:api_keys&#x60; and deducts no credits.
+     * This workspace&#39;s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with &#x60;next_cursor&#x60;. Requires &#x60;admin:api_keys&#x60; and deducts no credits.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @param since Only requests at or after this ISO 8601 time. (optional)
      * @param status An exact status code (429) or a class (4xx). (optional)
      * @param path Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}). (optional)
-     * @param limit  (optional, default to 50)
+     * @param limit Requests per page, 1-200. (optional, default to 50)
      * @param cursor next_cursor from the previous page. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -730,7 +730,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -744,8 +744,8 @@ public class PublicWorkspaceApi {
     }
     /**
      * Build call for usageReport
-     * @param days  (optional, default to 7)
-     * @param groupBy  (optional, default to tool)
+     * @param days Days back to report, 1-365. (optional, default to 7)
+     * @param groupBy Bucket by tool (request path), API key, day or error. (optional, default to tool)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -760,7 +760,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -825,9 +825,9 @@ public class PublicWorkspaceApi {
 
     /**
      * Get usage report
-     * Aggregate this organization&#39;s public-API request log over the last &#x60;days&#x60; (1-365, default 7), grouped by &#x60;tool&#x60;, &#x60;key&#x60;, &#x60;day&#x60;, or &#x60;error&#x60;. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, &#x60;group_by&#x3D;\&quot;tool\&quot;&#x60; buckets by request path and &#x60;credits_spent&#x60; is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
-     * @param days  (optional, default to 7)
-     * @param groupBy  (optional, default to tool)
+     * Aggregate this organization&#39;s public-API request log over the last &#x60;days&#x60; (1-365, default 7), grouped by &#x60;tool&#x60;, &#x60;key&#x60;, &#x60;day&#x60;, or &#x60;error&#x60;. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, &#x60;group_by&#x3D;\&quot;tool\&quot;&#x60; buckets by request path and &#x60;credits_spent&#x60; is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param days Days back to report, 1-365. (optional, default to 7)
+     * @param groupBy Bucket by tool (request path), API key, day or error. (optional, default to tool)
      * @return UsageReportResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -841,7 +841,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -853,9 +853,9 @@ public class PublicWorkspaceApi {
 
     /**
      * Get usage report
-     * Aggregate this organization&#39;s public-API request log over the last &#x60;days&#x60; (1-365, default 7), grouped by &#x60;tool&#x60;, &#x60;key&#x60;, &#x60;day&#x60;, or &#x60;error&#x60;. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, &#x60;group_by&#x3D;\&quot;tool\&quot;&#x60; buckets by request path and &#x60;credits_spent&#x60; is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
-     * @param days  (optional, default to 7)
-     * @param groupBy  (optional, default to tool)
+     * Aggregate this organization&#39;s public-API request log over the last &#x60;days&#x60; (1-365, default 7), grouped by &#x60;tool&#x60;, &#x60;key&#x60;, &#x60;day&#x60;, or &#x60;error&#x60;. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, &#x60;group_by&#x3D;\&quot;tool\&quot;&#x60; buckets by request path and &#x60;credits_spent&#x60; is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param days Days back to report, 1-365. (optional, default to 7)
+     * @param groupBy Bucket by tool (request path), API key, day or error. (optional, default to tool)
      * @return ApiResponse&lt;UsageReportResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -869,7 +869,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -882,9 +882,9 @@ public class PublicWorkspaceApi {
 
     /**
      * Get usage report (asynchronously)
-     * Aggregate this organization&#39;s public-API request log over the last &#x60;days&#x60; (1-365, default 7), grouped by &#x60;tool&#x60;, &#x60;key&#x60;, &#x60;day&#x60;, or &#x60;error&#x60;. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, &#x60;group_by&#x3D;\&quot;tool\&quot;&#x60; buckets by request path and &#x60;credits_spent&#x60; is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
-     * @param days  (optional, default to 7)
-     * @param groupBy  (optional, default to tool)
+     * Aggregate this organization&#39;s public-API request log over the last &#x60;days&#x60; (1-365, default 7), grouped by &#x60;tool&#x60;, &#x60;key&#x60;, &#x60;day&#x60;, or &#x60;error&#x60;. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, &#x60;group_by&#x3D;\&quot;tool\&quot;&#x60; buckets by request path and &#x60;credits_spent&#x60; is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param days Days back to report, 1-365. (optional, default to 7)
+     * @param groupBy Bucket by tool (request path), API key, day or error. (optional, default to tool)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -899,7 +899,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -926,7 +926,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -997,7 +997,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -1023,7 +1023,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -1051,7 +1051,7 @@ public class PublicWorkspaceApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>

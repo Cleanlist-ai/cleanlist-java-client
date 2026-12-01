@@ -213,7 +213,7 @@ public class LivePreview {
   }
 
   /**
-   * What its plays can do outside Cleanlist: sends, crm_writes.
+   * What its plays can do outside CluGTM: sends, crm_writes.
    * @return effects
    */
   @javax.annotation.Nonnull

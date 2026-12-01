@@ -90,7 +90,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -153,7 +153,7 @@ public class PublicAccountsDataApi {
 
     /**
      * Buying Committee
-     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** &#x60;people:read&#x60;
      * @param buyingCommitteeBody  (required)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -168,7 +168,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -180,7 +180,7 @@ public class PublicAccountsDataApi {
 
     /**
      * Buying Committee
-     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** &#x60;people:read&#x60;
      * @param buyingCommitteeBody  (required)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -195,7 +195,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -208,7 +208,7 @@ public class PublicAccountsDataApi {
 
     /**
      * Buying Committee (asynchronously)
-     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** &#x60;people:read&#x60;
      * @param buyingCommitteeBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -224,7 +224,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -238,10 +238,10 @@ public class PublicAccountsDataApi {
     }
     /**
      * Build call for listMeetings
-     * @param since  (optional)
-     * @param accountDomain  (optional)
-     * @param personEmail  (optional)
-     * @param limit  (optional, default to 25)
+     * @param since An ISO time or a day; default 30 days ago. (optional)
+     * @param accountDomain Only calls with this account&#39;s domain. (optional)
+     * @param personEmail Only calls this person attended. (optional)
+     * @param limit Most calls to return. (optional, default to 25)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -256,7 +256,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -329,11 +329,11 @@ public class PublicAccountsDataApi {
 
     /**
      * List Meetings
-     * Synced calls newest first (default: the last 30 days).
-     * @param since  (optional)
-     * @param accountDomain  (optional)
-     * @param personEmail  (optional)
-     * @param limit  (optional, default to 25)
+     * Synced calls newest first (default: the last 30 days).  **Required scope:** &#x60;crm:read&#x60;
+     * @param since An ISO time or a day; default 30 days ago. (optional)
+     * @param accountDomain Only calls with this account&#39;s domain. (optional)
+     * @param personEmail Only calls this person attended. (optional)
+     * @param limit Most calls to return. (optional, default to 25)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -347,7 +347,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -359,11 +359,11 @@ public class PublicAccountsDataApi {
 
     /**
      * List Meetings
-     * Synced calls newest first (default: the last 30 days).
-     * @param since  (optional)
-     * @param accountDomain  (optional)
-     * @param personEmail  (optional)
-     * @param limit  (optional, default to 25)
+     * Synced calls newest first (default: the last 30 days).  **Required scope:** &#x60;crm:read&#x60;
+     * @param since An ISO time or a day; default 30 days ago. (optional)
+     * @param accountDomain Only calls with this account&#39;s domain. (optional)
+     * @param personEmail Only calls this person attended. (optional)
+     * @param limit Most calls to return. (optional, default to 25)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -377,7 +377,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -390,11 +390,11 @@ public class PublicAccountsDataApi {
 
     /**
      * List Meetings (asynchronously)
-     * Synced calls newest first (default: the last 30 days).
-     * @param since  (optional)
-     * @param accountDomain  (optional)
-     * @param personEmail  (optional)
-     * @param limit  (optional, default to 25)
+     * Synced calls newest first (default: the last 30 days).  **Required scope:** &#x60;crm:read&#x60;
+     * @param since An ISO time or a day; default 30 days ago. (optional)
+     * @param accountDomain Only calls with this account&#39;s domain. (optional)
+     * @param personEmail Only calls this person attended. (optional)
+     * @param limit Most calls to return. (optional, default to 25)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -409,7 +409,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -423,7 +423,7 @@ public class PublicAccountsDataApi {
     }
     /**
      * Build call for orgStructure
-     * @param company  (required)
+     * @param company The company&#39;s name or domain. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -438,7 +438,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -504,8 +504,8 @@ public class PublicAccountsDataApi {
 
     /**
      * Org Structure
-     * A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
-     * @param company  (required)
+     * A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** &#x60;people:read&#x60;
+     * @param company The company&#39;s name or domain. (required)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -519,7 +519,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -531,8 +531,8 @@ public class PublicAccountsDataApi {
 
     /**
      * Org Structure
-     * A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
-     * @param company  (required)
+     * A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** &#x60;people:read&#x60;
+     * @param company The company&#39;s name or domain. (required)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -546,7 +546,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -559,8 +559,8 @@ public class PublicAccountsDataApi {
 
     /**
      * Org Structure (asynchronously)
-     * A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
-     * @param company  (required)
+     * A company&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** &#x60;people:read&#x60;
+     * @param company The company&#39;s name or domain. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -575,7 +575,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -589,8 +589,8 @@ public class PublicAccountsDataApi {
     }
     /**
      * Build call for readMeeting
-     * @param meetingId  (required)
-     * @param transcript  (optional, default to false)
+     * @param meetingId The call&#39;s id, from GET /meetings. (required)
+     * @param transcript Include the transcript (Fireflies and Fathom calls). (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -605,7 +605,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -672,9 +672,9 @@ public class PublicAccountsDataApi {
 
     /**
      * Read Meeting
-     * One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).
-     * @param meetingId  (required)
-     * @param transcript  (optional, default to false)
+     * One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).  **Required scope:** &#x60;crm:read&#x60;
+     * @param meetingId The call&#39;s id, from GET /meetings. (required)
+     * @param transcript Include the transcript (Fireflies and Fathom calls). (optional, default to false)
      * @return Object
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -688,7 +688,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -700,9 +700,9 @@ public class PublicAccountsDataApi {
 
     /**
      * Read Meeting
-     * One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).
-     * @param meetingId  (required)
-     * @param transcript  (optional, default to false)
+     * One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).  **Required scope:** &#x60;crm:read&#x60;
+     * @param meetingId The call&#39;s id, from GET /meetings. (required)
+     * @param transcript Include the transcript (Fireflies and Fathom calls). (optional, default to false)
      * @return ApiResponse&lt;Object&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -716,7 +716,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -729,9 +729,9 @@ public class PublicAccountsDataApi {
 
     /**
      * Read Meeting (asynchronously)
-     * One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).
-     * @param meetingId  (required)
-     * @param transcript  (optional, default to false)
+     * One call&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).  **Required scope:** &#x60;crm:read&#x60;
+     * @param meetingId The call&#39;s id, from GET /meetings. (required)
+     * @param transcript Include the transcript (Fireflies and Fathom calls). (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -746,7 +746,7 @@ public class PublicAccountsDataApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>

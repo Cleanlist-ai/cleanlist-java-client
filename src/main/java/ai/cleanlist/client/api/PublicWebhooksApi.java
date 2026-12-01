@@ -32,6 +32,7 @@ import ai.cleanlist.client.model.CreatedWebhook;
 import ai.cleanlist.client.model.DeletedWebhook;
 import ai.cleanlist.client.model.PublicApiError;
 import java.util.UUID;
+import ai.cleanlist.client.model.WebhookDelivery;
 import ai.cleanlist.client.model.WebhooksResponse;
 
 import java.lang.reflect.Type;
@@ -94,7 +95,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -157,7 +158,7 @@ public class PublicWebhooksApi {
 
     /**
      * Subscribe a URL to events
-     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery&#39;s &#x60;Cleanlist-Signature&#x60; header (&#x60;t&#x3D;&lt;unix&gt;,v1&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;t&gt;.&lt;raw body&gt;\&quot;&gt;&#x60;) with it.
+     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery&#39;s &#x60;Cleanlist-Signature&#x60; header (&#x60;t&#x3D;&lt;unix&gt;,v1&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;t&gt;.&lt;raw body&gt;\&quot;&gt;&#x60;) with it.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @param createWebhookRequest  (required)
      * @return CreatedWebhook
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -172,7 +173,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -184,7 +185,7 @@ public class PublicWebhooksApi {
 
     /**
      * Subscribe a URL to events
-     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery&#39;s &#x60;Cleanlist-Signature&#x60; header (&#x60;t&#x3D;&lt;unix&gt;,v1&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;t&gt;.&lt;raw body&gt;\&quot;&gt;&#x60;) with it.
+     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery&#39;s &#x60;Cleanlist-Signature&#x60; header (&#x60;t&#x3D;&lt;unix&gt;,v1&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;t&gt;.&lt;raw body&gt;\&quot;&gt;&#x60;) with it.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @param createWebhookRequest  (required)
      * @return ApiResponse&lt;CreatedWebhook&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -199,7 +200,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -212,7 +213,7 @@ public class PublicWebhooksApi {
 
     /**
      * Subscribe a URL to events (asynchronously)
-     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery&#39;s &#x60;Cleanlist-Signature&#x60; header (&#x60;t&#x3D;&lt;unix&gt;,v1&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;t&gt;.&lt;raw body&gt;\&quot;&gt;&#x60;) with it.
+     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery&#39;s &#x60;Cleanlist-Signature&#x60; header (&#x60;t&#x3D;&lt;unix&gt;,v1&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;t&gt;.&lt;raw body&gt;\&quot;&gt;&#x60;) with it.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @param createWebhookRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -228,7 +229,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -242,7 +243,7 @@ public class PublicWebhooksApi {
     }
     /**
      * Build call for deleteWebhook
-     * @param webhookId  (required)
+     * @param webhookId The subscription&#39;s id, from GET /webhooks. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -257,7 +258,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -320,8 +321,8 @@ public class PublicWebhooksApi {
 
     /**
      * Remove a webhook
-     * Stop sending events to a subscription. Its delivery log stays.
-     * @param webhookId  (required)
+     * Stop sending events to a subscription. Its delivery log stays.  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param webhookId The subscription&#39;s id, from GET /webhooks. (required)
      * @return DeletedWebhook
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -335,7 +336,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -347,8 +348,8 @@ public class PublicWebhooksApi {
 
     /**
      * Remove a webhook
-     * Stop sending events to a subscription. Its delivery log stays.
-     * @param webhookId  (required)
+     * Stop sending events to a subscription. Its delivery log stays.  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param webhookId The subscription&#39;s id, from GET /webhooks. (required)
      * @return ApiResponse&lt;DeletedWebhook&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -362,7 +363,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -375,8 +376,8 @@ public class PublicWebhooksApi {
 
     /**
      * Remove a webhook (asynchronously)
-     * Stop sending events to a subscription. Its delivery log stays.
-     * @param webhookId  (required)
+     * Stop sending events to a subscription. Its delivery log stays.  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param webhookId The subscription&#39;s id, from GET /webhooks. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -391,7 +392,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -405,8 +406,8 @@ public class PublicWebhooksApi {
     }
     /**
      * Build call for listWebhookDeliveries
-     * @param workflowId  (required)
-     * @param limit  (optional, default to 50)
+     * @param workflowId The run&#39;s workflow id, or a subscription event&#39;s id (evt_...). (required)
+     * @param limit The most attempts to return. (optional, default to 50)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -414,14 +415,14 @@ public class PublicWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Delivery attempts, newest first. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -491,66 +492,66 @@ public class PublicWebhooksApi {
 
     /**
      * List webhook deliveries
-     * Delivery attempts for a &#x60;workflow_id&#x60;, newest first: the v1 route. For a subscription&#39;s event, pass the event id (&#x60;evt_...&#x60;); the log&#39;s &#x60;webhook_id&#x60; is the subscription&#39;s id.
-     * @param workflowId  (required)
-     * @param limit  (optional, default to 50)
-     * @return Object
+     * Delivery attempts for a &#x60;workflow_id&#x60;, newest first: the v1 route. For a subscription&#39;s event, pass the event id (&#x60;evt_...&#x60;); the log&#39;s &#x60;webhook_id&#x60; is the subscription&#39;s id.  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param workflowId The run&#39;s workflow id, or a subscription event&#39;s id (evt_...). (required)
+     * @param limit The most attempts to return. (optional, default to 50)
+     * @return List&lt;WebhookDelivery&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Delivery attempts, newest first. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public Object listWebhookDeliveries(@javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable Integer limit) throws ApiException {
-        ApiResponse<Object> localVarResp = listWebhookDeliveriesWithHttpInfo(workflowId, limit);
+    public List<WebhookDelivery> listWebhookDeliveries(@javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<List<WebhookDelivery>> localVarResp = listWebhookDeliveriesWithHttpInfo(workflowId, limit);
         return localVarResp.getData();
     }
 
     /**
      * List webhook deliveries
-     * Delivery attempts for a &#x60;workflow_id&#x60;, newest first: the v1 route. For a subscription&#39;s event, pass the event id (&#x60;evt_...&#x60;); the log&#39;s &#x60;webhook_id&#x60; is the subscription&#39;s id.
-     * @param workflowId  (required)
-     * @param limit  (optional, default to 50)
-     * @return ApiResponse&lt;Object&gt;
+     * Delivery attempts for a &#x60;workflow_id&#x60;, newest first: the v1 route. For a subscription&#39;s event, pass the event id (&#x60;evt_...&#x60;); the log&#39;s &#x60;webhook_id&#x60; is the subscription&#39;s id.  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param workflowId The run&#39;s workflow id, or a subscription event&#39;s id (evt_...). (required)
+     * @param limit The most attempts to return. (optional, default to 50)
+     * @return ApiResponse&lt;List&lt;WebhookDelivery&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Delivery attempts, newest first. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Object> listWebhookDeliveriesWithHttpInfo(@javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable Integer limit) throws ApiException {
+    public ApiResponse<List<WebhookDelivery>> listWebhookDeliveriesWithHttpInfo(@javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listWebhookDeliveriesValidateBeforeCall(workflowId, limit, null);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<List<WebhookDelivery>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * List webhook deliveries (asynchronously)
-     * Delivery attempts for a &#x60;workflow_id&#x60;, newest first: the v1 route. For a subscription&#39;s event, pass the event id (&#x60;evt_...&#x60;); the log&#39;s &#x60;webhook_id&#x60; is the subscription&#39;s id.
-     * @param workflowId  (required)
-     * @param limit  (optional, default to 50)
+     * Delivery attempts for a &#x60;workflow_id&#x60;, newest first: the v1 route. For a subscription&#39;s event, pass the event id (&#x60;evt_...&#x60;); the log&#39;s &#x60;webhook_id&#x60; is the subscription&#39;s id.  **Required scope:** &#x60;admin:api_keys&#x60;
+     * @param workflowId The run&#39;s workflow id, or a subscription event&#39;s id (evt_...). (required)
+     * @param limit The most attempts to return. (optional, default to 50)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -558,22 +559,22 @@ public class PublicWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Delivery attempts, newest first. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWebhookDeliveriesAsync(@javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable Integer limit, final ApiCallback<Object> _callback) throws ApiException {
+    public okhttp3.Call listWebhookDeliveriesAsync(@javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable Integer limit, final ApiCallback<List<WebhookDelivery>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWebhookDeliveriesValidateBeforeCall(workflowId, limit, _callback);
-        Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        Type localVarReturnType = new TypeToken<List<WebhookDelivery>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -592,7 +593,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -650,7 +651,7 @@ public class PublicWebhooksApi {
 
     /**
      * List webhooks
-     * List this organization&#39;s active webhook subscriptions. Secrets are never returned after creation.
+     * List this organization&#39;s active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @return WebhooksResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -663,7 +664,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -676,7 +677,7 @@ public class PublicWebhooksApi {
 
     /**
      * List webhooks
-     * List this organization&#39;s active webhook subscriptions. Secrets are never returned after creation.
+     * List this organization&#39;s active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @return ApiResponse&lt;WebhooksResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -689,7 +690,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -703,7 +704,7 @@ public class PublicWebhooksApi {
 
     /**
      * List webhooks (asynchronously)
-     * List this organization&#39;s active webhook subscriptions. Secrets are never returned after creation.
+     * List this organization&#39;s active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** &#x60;admin:api_keys&#x60;
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -717,7 +718,7 @@ public class PublicWebhooksApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>

@@ -49,6 +49,14 @@ public class PostEngagersBodyTest {
     }
 
     /**
+     * Test the property 'who'
+     */
+    @Test
+    public void whoTest() {
+        // TODO: test who
+    }
+
+    /**
      * Test the property 'authorUrls'
      */
     @Test

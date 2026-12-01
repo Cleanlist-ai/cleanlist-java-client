@@ -42,7 +42,7 @@ public class PublicPeopleFinderApiTest {
     /**
      * Find people at companies by filter (async discovery)
      *
-     * Start an async \&quot;find people at these companies\&quot; search. FREE — credits are spent at enrichment / save time.  Returns a &#x60;&#x60;task_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /people/find-at-companies/status/{task_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. One job returns one result block; page by re-calling with the returned &#x60;&#x60;cursor&#x60;&#x60;.
+     * Start an async \&quot;find people at these companies\&quot; search. FREE — credits are spent at enrichment / save time.  Returns a &#x60;&#x60;task_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /people/find-at-companies/status/{task_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. One job returns one result block; page by re-calling with the returned &#x60;&#x60;cursor&#x60;&#x60;.  **Required scope:** &#x60;people:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -56,7 +56,7 @@ public class PublicPeopleFinderApiTest {
     /**
      * Poll a find-people-at-companies search
      *
-     * Poll a search started by &#x60;&#x60;POST /people/find-at-companies&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60;). Cross-tenant task ids fail closed as 404.
+     * Poll a search started by &#x60;&#x60;POST /people/find-at-companies&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60;). Cross-tenant task ids fail closed as 404.  **Required scope:** &#x60;people:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -70,7 +70,7 @@ public class PublicPeopleFinderApiTest {
     /**
      * Compile criteria without running the search
      *
-     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** &#x60;people:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -84,7 +84,7 @@ public class PublicPeopleFinderApiTest {
     /**
      * Search Filters People
      *
-     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata&#39;s autocomplete with the friendly field name translated via &#x60;_PEOPLE_AUTOCOMPLETE_FIELD_MAP&#x60;.
+     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata&#39;s autocomplete with the friendly field name translated via &#x60;_PEOPLE_AUTOCOMPLETE_FIELD_MAP&#x60;.  **Required scope:** &#x60;people:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -99,7 +99,7 @@ public class PublicPeopleFinderApiTest {
     /**
      * Search People
      *
-     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller&#39;s actual tier so FREE-tier callers get the 25-row preview cap.
+     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller&#39;s actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** &#x60;people:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */

@@ -135,6 +135,11 @@ public class CompanySearchCriteria {
   @javax.annotation.Nullable
   private List<String> naicsCodes = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TECHNOLOGIES = "technologies";
+  @SerializedName(SERIALIZED_NAME_TECHNOLOGIES)
+  @javax.annotation.Nullable
+  private List<String> technologies = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_HEADCOUNT_RANGES = "headcountRanges";
   @SerializedName(SERIALIZED_NAME_HEADCOUNT_RANGES)
   @javax.annotation.Nullable
@@ -575,6 +580,33 @@ public class CompanySearchCriteria {
 
   public void setNaicsCodes(@javax.annotation.Nullable List<String> naicsCodes) {
     this.naicsCodes = naicsCodes;
+  }
+
+
+  public CompanySearchCriteria technologies(@javax.annotation.Nullable List<String> technologies) {
+    this.technologies = technologies;
+    return this;
+  }
+
+  public CompanySearchCriteria addTechnologiesItem(String technologiesItem) {
+    if (this.technologies == null) {
+      this.technologies = new ArrayList<>();
+    }
+    this.technologies.add(technologiesItem);
+    return this;
+  }
+
+  /**
+   * Technologies the company uses, by exact name from the technology lookup (Outreach, Snowflake), detected from its website and job posts. Any listed technology matches.
+   * @return technologies
+   */
+  @javax.annotation.Nullable
+  public List<String> getTechnologies() {
+    return technologies;
+  }
+
+  public void setTechnologies(@javax.annotation.Nullable List<String> technologies) {
+    this.technologies = technologies;
   }
 
 
@@ -1854,6 +1886,7 @@ public class CompanySearchCriteria {
         Objects.equals(this.domain, companySearchCriteria.domain) &&
         Objects.equals(this.industriesInclude, companySearchCriteria.industriesInclude) &&
         Objects.equals(this.naicsCodes, companySearchCriteria.naicsCodes) &&
+        Objects.equals(this.technologies, companySearchCriteria.technologies) &&
         Objects.equals(this.headcountRanges, companySearchCriteria.headcountRanges) &&
         Objects.equals(this.revenueMin, companySearchCriteria.revenueMin) &&
         Objects.equals(this.revenueMax, companySearchCriteria.revenueMax) &&
@@ -1913,7 +1946,7 @@ public class CompanySearchCriteria {
 
   @Override
   public int hashCode() {
-    return Objects.hash(companyName, companyNameMatchType, domain, industriesInclude, naicsCodes, headcountRanges, revenueMin, revenueMax, yearFoundedMin, yearFoundedMax, companyType, fundingRoundTypes, fundingAmountMin, growthMin, growthMax, industriesExclude, headcountRangesExclude, companyTypeExclude, hqCountriesIso3, hqCountriesIso3Exclude, largestHeadcountCountriesIso3, hqStates, hqStatesExclude, hqCities, hqCitiesExclude, linkedinCategoriesInclude, crunchbaseCategoriesInclude, crunchbaseCategoriesExclude, stockListings, headcountLatestMin, headcountLatestMax, growth1mMin, growth3mMin, growth12mMin, followersMin, followersMax, followersGrowth6mMin, followersGrowth12mMin, lastFundingDateAfter, ipoDateAfter, lastFundingRoundAmountMin, lastFundingRoundAmountMax, bootstrappedOnly, acquiredOnly, fundingRoundTypesExclude, investorsInclude, investorsExclude, stockSymbols, domainsList, companyNamesList, linkedinUrls, twitterHandle, descriptionKeyword, updatedAfter, compositeMode, workforceRules, excludeCompanyDomains, excludeInCleanlist, excludeInCleanlistListIds, crmFilterSections);
+    return Objects.hash(companyName, companyNameMatchType, domain, industriesInclude, naicsCodes, technologies, headcountRanges, revenueMin, revenueMax, yearFoundedMin, yearFoundedMax, companyType, fundingRoundTypes, fundingAmountMin, growthMin, growthMax, industriesExclude, headcountRangesExclude, companyTypeExclude, hqCountriesIso3, hqCountriesIso3Exclude, largestHeadcountCountriesIso3, hqStates, hqStatesExclude, hqCities, hqCitiesExclude, linkedinCategoriesInclude, crunchbaseCategoriesInclude, crunchbaseCategoriesExclude, stockListings, headcountLatestMin, headcountLatestMax, growth1mMin, growth3mMin, growth12mMin, followersMin, followersMax, followersGrowth6mMin, followersGrowth12mMin, lastFundingDateAfter, ipoDateAfter, lastFundingRoundAmountMin, lastFundingRoundAmountMax, bootstrappedOnly, acquiredOnly, fundingRoundTypesExclude, investorsInclude, investorsExclude, stockSymbols, domainsList, companyNamesList, linkedinUrls, twitterHandle, descriptionKeyword, updatedAfter, compositeMode, workforceRules, excludeCompanyDomains, excludeInCleanlist, excludeInCleanlistListIds, crmFilterSections);
   }
 
   @Override
@@ -1925,6 +1958,7 @@ public class CompanySearchCriteria {
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
     sb.append("    industriesInclude: ").append(toIndentedString(industriesInclude)).append("\n");
     sb.append("    naicsCodes: ").append(toIndentedString(naicsCodes)).append("\n");
+    sb.append("    technologies: ").append(toIndentedString(technologies)).append("\n");
     sb.append("    headcountRanges: ").append(toIndentedString(headcountRanges)).append("\n");
     sb.append("    revenueMin: ").append(toIndentedString(revenueMin)).append("\n");
     sb.append("    revenueMax: ").append(toIndentedString(revenueMax)).append("\n");
@@ -2001,7 +2035,7 @@ public class CompanySearchCriteria {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("companyName", "companyNameMatchType", "domain", "industriesInclude", "naicsCodes", "headcountRanges", "revenueMin", "revenueMax", "yearFoundedMin", "yearFoundedMax", "companyType", "fundingRoundTypes", "fundingAmountMin", "growthMin", "growthMax", "industriesExclude", "headcountRangesExclude", "companyTypeExclude", "hqCountriesIso3", "hqCountriesIso3Exclude", "largestHeadcountCountriesIso3", "hqStates", "hqStatesExclude", "hqCities", "hqCitiesExclude", "linkedinCategoriesInclude", "crunchbaseCategoriesInclude", "crunchbaseCategoriesExclude", "stockListings", "headcountLatestMin", "headcountLatestMax", "growth1mMin", "growth3mMin", "growth12mMin", "followersMin", "followersMax", "followersGrowth6mMin", "followersGrowth12mMin", "lastFundingDateAfter", "ipoDateAfter", "lastFundingRoundAmountMin", "lastFundingRoundAmountMax", "bootstrappedOnly", "acquiredOnly", "fundingRoundTypesExclude", "investorsInclude", "investorsExclude", "stockSymbols", "domainsList", "companyNamesList", "linkedinUrls", "twitterHandle", "descriptionKeyword", "updatedAfter", "compositeMode", "workforceRules", "excludeCompanyDomains", "excludeInCleanlist", "excludeInCleanlistListIds", "crmFilterSections"));
+    openapiFields = new HashSet<String>(Arrays.asList("companyName", "companyNameMatchType", "domain", "industriesInclude", "naicsCodes", "technologies", "headcountRanges", "revenueMin", "revenueMax", "yearFoundedMin", "yearFoundedMax", "companyType", "fundingRoundTypes", "fundingAmountMin", "growthMin", "growthMax", "industriesExclude", "headcountRangesExclude", "companyTypeExclude", "hqCountriesIso3", "hqCountriesIso3Exclude", "largestHeadcountCountriesIso3", "hqStates", "hqStatesExclude", "hqCities", "hqCitiesExclude", "linkedinCategoriesInclude", "crunchbaseCategoriesInclude", "crunchbaseCategoriesExclude", "stockListings", "headcountLatestMin", "headcountLatestMax", "growth1mMin", "growth3mMin", "growth12mMin", "followersMin", "followersMax", "followersGrowth6mMin", "followersGrowth12mMin", "lastFundingDateAfter", "ipoDateAfter", "lastFundingRoundAmountMin", "lastFundingRoundAmountMax", "bootstrappedOnly", "acquiredOnly", "fundingRoundTypesExclude", "investorsInclude", "investorsExclude", "stockSymbols", "domainsList", "companyNamesList", "linkedinUrls", "twitterHandle", "descriptionKeyword", "updatedAfter", "compositeMode", "workforceRules", "excludeCompanyDomains", "excludeInCleanlist", "excludeInCleanlistListIds", "crmFilterSections"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -2048,6 +2082,10 @@ public class CompanySearchCriteria {
       // ensure the optional json data is an array if present
       if (jsonObj.get("naicsCodes") != null && !jsonObj.get("naicsCodes").isJsonNull() && !jsonObj.get("naicsCodes").isJsonArray()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `naicsCodes` to be an array in the JSON string but got `%s`", jsonObj.get("naicsCodes").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("technologies") != null && !jsonObj.get("technologies").isJsonNull() && !jsonObj.get("technologies").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `technologies` to be an array in the JSON string but got `%s`", jsonObj.get("technologies").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("headcountRanges") != null && !jsonObj.get("headcountRanges").isJsonNull() && !jsonObj.get("headcountRanges").isJsonArray()) {

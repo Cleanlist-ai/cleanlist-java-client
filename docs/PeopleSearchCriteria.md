@@ -62,8 +62,8 @@
 |**headlineContains** | **String** | Substring the profile headline must contain. |  [optional] |
 |**summaryContains** | **String** | Substring the profile summary must contain. |  [optional] |
 |**twitterHandle** | **String** | Twitter handle, exact; a leading @ is stripped. |  [optional] |
-|**titleBooleanQuery** | **String** | Boolean expression over the current title using AND, OR, parentheses and quoted phrases. |  [optional] |
-|**keywordsBooleanQuery** | **String** | Boolean expression matched against the headline or summary. |  [optional] |
+|**titleBooleanQuery** | **String** | Boolean expression over the current title using AND, OR, parentheses and quoted phrases. Join every term with AND or OR and put a title of two or more words in double quotes: (founder OR \&quot;managing director\&quot;) AND plumber. |  [optional] |
+|**keywordsBooleanQuery** | **String** | Boolean expression matched against the headline or summary, written like titleBooleanQuery: every term joined with AND or OR, a phrase of two or more words in double quotes. |  [optional] |
 |**joinedCurrentAfter** | **String** | Started the current role on or after this YYYY-MM-DD date. |  [optional] |
 |**pastLeftCompanyAfter** | **String** | Left a past company on or after this YYYY-MM-DD date. |  [optional] |
 |**excludeProfileUrls** | **List&lt;String&gt;** | Person LinkedIn URLs to exclude; resolved by the exclusions step. |  [optional] |
@@ -75,7 +75,7 @@
 |**excludeCrmOwner** | **String** | CRM user id whose owned records are excluded (legacy field). |  [optional] |
 |**excludeCrmAccountStatus** | **String** | CRM account status value to exclude (legacy field). |  [optional] |
 |**crmFilterSections** | [**CrmFilterSections**](CrmFilterSections.md) | Per-CRM include/exclude clauses resolved by the exclusions step. |  [optional] |
-|**excludeInCleanlist** | [**ExcludeInCleanlistEnum**](#ExcludeInCleanlistEnum) | Cleanlist dedupe scope: off, any list in the org, or specific lists. |  [optional] |
+|**excludeInCleanlist** | [**ExcludeInCleanlistEnum**](#ExcludeInCleanlistEnum) | CluGTM dedupe scope: off, any list in the org, or specific lists. |  [optional] |
 |**excludeInCleanlistListIds** | **List&lt;String&gt;** | Lead list ids the list scope resolves against. |  [optional] |
 |**companyFilterCompositeMode** | **Boolean** | Routing override that targets the company-first composite search. |  [optional] |
 |**geoRadius** | [**GeoRadius**](GeoRadius.md) |  |  [optional] |

@@ -15,6 +15,8 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Call an action
 
+Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send &#x60;commit: true&#x60; to confirm in the same call, under the same rules).
+
 ### Example
 ```java
 // Import classes:
@@ -35,7 +37,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicActionsApi apiInstance = new PublicActionsApi(defaultClient);
-    String name = "name_example"; // String | 
+    String name = "name_example"; // String | The action's name, from GET /actions.
     ActionCall actionCall = new ActionCall(); // ActionCall | 
     try {
       ActionResult result = apiInstance.callAction(name, actionCall);
@@ -55,7 +57,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**|  | |
+| **name** | **String**| The action&#39;s name, from GET /actions. | |
 | **actionCall** | [**ActionCall**](ActionCall.md)|  | |
 
 ### Return type
@@ -81,7 +83,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -157,7 +159,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -166,6 +168,8 @@ public class Example {
 > Manifest listActions()
 
 List actions
+
+The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
 
 ### Example
 ```java
@@ -226,7 +230,7 @@ This endpoint does not need any parameter.
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 | **422** | Request failed validation. |  -  |

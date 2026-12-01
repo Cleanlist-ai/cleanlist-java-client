@@ -15,7 +15,7 @@
 |**userEmail** | **String** |  |  |
 |**userId** | **String** |  |  [optional] |
 |**userName** | **String** |  |  [optional] |
-|**organizationId** | **String** | Cleanlist organization id that owns this session&#39;s credits and lists. |  |
+|**organizationId** | **String** | CluGTM organization id that owns this session&#39;s credits and lists. |  |
 |**organizationName** | **String** |  |  [optional] |
 |**authType** | [**AuthTypeEnum**](#AuthTypeEnum) | How the caller authenticated: &#x60;clerk_jwt&#x60; (portal session token), &#x60;api_key&#x60; (a &#x60;clapi_&#x60; bearer key), or &#x60;oauth&#x60; (third-party grant). |  |
 |**scopes** | **List&lt;String&gt;** | Granted permission scopes for this credential (per-user Clerk &#x60;publicMetadata.cleanlist_scopes&#x60;). Endpoints gate on these — e.g. &#x60;credits:read&#x60;, &#x60;search:read&#x60;, &#x60;lists:write&#x60;, &#x60;enrichment:write&#x60;, &#x60;admin:api_keys&#x60;. |  |

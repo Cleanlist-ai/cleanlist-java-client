@@ -1,0 +1,31 @@
+
+
+# InboxThread
+
+An Inbox conversation, as the Inbox reads it.
+
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+|**id** | **String** | The conversation&#39;s id. |  |
+|**sequenceId** | **String** | The sequence it came from. |  |
+|**name** | **String** | The lead&#39;s name. |  |
+|**email** | **String** | The lead&#39;s email. |  |
+|**company** | **String** | The lead&#39;s company. |  |
+|**subject** | **String** | The conversation&#39;s subject. |  |
+|**text** | **String** | The latest message&#39;s text. |  |
+|**lastMessageAt** | **String** |  |  |
+|**needsReply** | **Boolean** | True while the lead waits on a reply. |  |
+|**label** | **String** |  |  |
+|**messages** | **List&lt;Object&gt;** | The conversation in order: {direction, body, at}, a reply&#39;s with its label. |  |
+|**enrollmentId** | **String** |  |  |
+|**mailboxId** | **String** |  |  |
+|**leadId** | **String** |  |  |
+|**senderEmail** | **String** |  |  |
+|**assigneeUserId** | **String** |  |  |
+|**snoozedUntil** | **String** |  |  |
+|**archivedAt** | **String** |  |  |
+
+
+

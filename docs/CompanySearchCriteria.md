@@ -13,6 +13,7 @@ The company-side filter blob, one field per ``CompanySearchFilters`` key.
 |**domain** | **String** | Company website domain; a pasted URL is reduced to its host. |  [optional] |
 |**industriesInclude** | **List&lt;String&gt;** | LinkedIn industries or industry group names to include. |  [optional] |
 |**naicsCodes** | **List&lt;String&gt;** | NAICS 2022 codes to include, matched against the company&#39;s primary NAICS code. A six-digit code matches exactly; a shorter code (5412, 54) matches every code under it. |  [optional] |
+|**technologies** | **List&lt;String&gt;** | Technologies the company uses, by exact name from the technology lookup (Outreach, Snowflake), detected from its website and job posts. Any listed technology matches. |  [optional] |
 |**headcountRanges** | **List&lt;String&gt;** | Headcount buckets to include (1-10 through 10001+), OR-ed. |  [optional] |
 |**revenueMin** | **String** | Minimum estimated annual revenue in USD. |  [optional] |
 |**revenueMax** | **String** | Maximum estimated annual revenue in USD. |  [optional] |

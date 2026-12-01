@@ -93,6 +93,65 @@ public class SingleEnrichmentResultRead {
   @javax.annotation.Nullable
   private String phone;
 
+  /**
+   * Gets or Sets phoneType
+   */
+  @JsonAdapter(PhoneTypeEnum.Adapter.class)
+  public enum PhoneTypeEnum {
+    MOBILE("mobile"),
+    
+    DIRECT("direct"),
+    
+    UNKNOWN("unknown");
+
+    private String value;
+
+    PhoneTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static PhoneTypeEnum fromValue(String value) {
+      for (PhoneTypeEnum b : PhoneTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<PhoneTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final PhoneTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public PhoneTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return PhoneTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      PhoneTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_PHONE_TYPE = "phone_type";
+  @SerializedName(SERIALIZED_NAME_PHONE_TYPE)
+  @javax.annotation.Nullable
+  private PhoneTypeEnum phoneType;
+
   public static final String SERIALIZED_NAME_LINKEDIN_URL = "linkedin_url";
   @SerializedName(SERIALIZED_NAME_LINKEDIN_URL)
   @javax.annotation.Nullable
@@ -280,6 +339,25 @@ public class SingleEnrichmentResultRead {
 
   public void setPhone(@javax.annotation.Nullable String phone) {
     this.phone = phone;
+  }
+
+
+  public SingleEnrichmentResultRead phoneType(@javax.annotation.Nullable PhoneTypeEnum phoneType) {
+    this.phoneType = phoneType;
+    return this;
+  }
+
+  /**
+   * Get phoneType
+   * @return phoneType
+   */
+  @javax.annotation.Nullable
+  public PhoneTypeEnum getPhoneType() {
+    return phoneType;
+  }
+
+  public void setPhoneType(@javax.annotation.Nullable PhoneTypeEnum phoneType) {
+    this.phoneType = phoneType;
   }
 
 
@@ -478,6 +556,7 @@ public class SingleEnrichmentResultRead {
         Objects.equals(this.email, singleEnrichmentResultRead.email) &&
         Objects.equals(this.emailStatus, singleEnrichmentResultRead.emailStatus) &&
         Objects.equals(this.phone, singleEnrichmentResultRead.phone) &&
+        Objects.equals(this.phoneType, singleEnrichmentResultRead.phoneType) &&
         Objects.equals(this.linkedinUrl, singleEnrichmentResultRead.linkedinUrl) &&
         Objects.equals(this.title, singleEnrichmentResultRead.title) &&
         Objects.equals(this.company, singleEnrichmentResultRead.company) &&
@@ -494,7 +573,7 @@ public class SingleEnrichmentResultRead {
 
   @Override
   public int hashCode() {
-    return Objects.hash(leadId, status, fullName, firstName, lastName, email, emailStatus, phone, linkedinUrl, title, company, enrichmentType, provider, failureKind, error, additionalProperties);
+    return Objects.hash(leadId, status, fullName, firstName, lastName, email, emailStatus, phone, phoneType, linkedinUrl, title, company, enrichmentType, provider, failureKind, error, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -516,6 +595,7 @@ public class SingleEnrichmentResultRead {
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    emailStatus: ").append(toIndentedString(emailStatus)).append("\n");
     sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
+    sb.append("    phoneType: ").append(toIndentedString(phoneType)).append("\n");
     sb.append("    linkedinUrl: ").append(toIndentedString(linkedinUrl)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    company: ").append(toIndentedString(company)).append("\n");
@@ -545,7 +625,7 @@ public class SingleEnrichmentResultRead {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("lead_id", "status", "full_name", "first_name", "last_name", "email", "email_status", "phone", "linkedin_url", "title", "company", "enrichment_type", "provider", "failure_kind", "error"));
+    openapiFields = new HashSet<String>(Arrays.asList("lead_id", "status", "full_name", "first_name", "last_name", "email", "email_status", "phone", "phone_type", "linkedin_url", "title", "company", "enrichment_type", "provider", "failure_kind", "error"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("lead_id", "status"));
@@ -594,6 +674,13 @@ public class SingleEnrichmentResultRead {
       }
       if ((jsonObj.get("phone") != null && !jsonObj.get("phone").isJsonNull()) && !jsonObj.get("phone").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `phone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("phone").toString()));
+      }
+      if ((jsonObj.get("phone_type") != null && !jsonObj.get("phone_type").isJsonNull()) && !jsonObj.get("phone_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `phone_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("phone_type").toString()));
+      }
+      // validate the optional field `phone_type`
+      if (jsonObj.get("phone_type") != null && !jsonObj.get("phone_type").isJsonNull()) {
+        PhoneTypeEnum.validateJsonElement(jsonObj.get("phone_type"));
       }
       if ((jsonObj.get("linkedin_url") != null && !jsonObj.get("linkedin_url").isJsonNull()) && !jsonObj.get("linkedin_url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `linkedin_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("linkedin_url").toString()));

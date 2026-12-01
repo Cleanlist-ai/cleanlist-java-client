@@ -14,8 +14,11 @@
 package ai.cleanlist.client.api;
 
 import ai.cleanlist.client.ApiException;
+import ai.cleanlist.client.model.ChangePreview;
 import ai.cleanlist.client.model.CreateTaskBody;
+import ai.cleanlist.client.model.GtmTask;
 import ai.cleanlist.client.model.PublicApiError;
+import ai.cleanlist.client.model.Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch;
 import java.util.UUID;
 import ai.cleanlist.client.model.UpdateTaskBody;
 import org.junit.jupiter.api.Disabled;
@@ -37,19 +40,21 @@ public class PublicGtmTasksApiTest {
     /**
      * Create Gtm Task
      *
-     * A task for the caller on a lead in one of the organization&#39;s sequences.
+     * A task for the caller on a lead in one of the organization&#39;s sequences.  **Required scope:** &#x60;tasks:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void createGtmTaskTest() throws ApiException {
         CreateTaskBody createTaskBody = null;
-        Object response = api.createGtmTask(createTaskBody);
+        ChangePreview response = api.createGtmTask(createTaskBody);
         // TODO: test validations
     }
 
     /**
      * Get Gtm Task
+     *
+     * One of the caller&#39;s tasks, as the Tasks page reads it.  **Required scope:** &#x60;sequences:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -63,7 +68,7 @@ public class PublicGtmTasksApiTest {
     /**
      * List Gtm Tasks
      *
-     * The caller&#39;s tasks, as the Tasks page lists them.
+     * The caller&#39;s tasks, as the Tasks page lists them.  **Required scope:** &#x60;sequences:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -79,7 +84,7 @@ public class PublicGtmTasksApiTest {
     /**
      * List Updates
      *
-     * Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).
+     * Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).  **Required scope:** &#x60;sequences:read&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -94,7 +99,7 @@ public class PublicGtmTasksApiTest {
     /**
      * Update Gtm Task
      *
-     * &#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.
+     * &#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence&#39;s next sending day.  **Required scope:** &#x60;tasks:write&#x60;
      *
      * @throws ApiException if the Api call fails
      */
@@ -102,7 +107,7 @@ public class PublicGtmTasksApiTest {
     public void updateGtmTaskTest() throws ApiException {
         UUID taskId = null;
         UpdateTaskBody updateTaskBody = null;
-        Object response = api.updateGtmTask(taskId, updateTaskBody);
+        Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch response = api.updateGtmTask(taskId, updateTaskBody);
         // TODO: test validations
     }
 

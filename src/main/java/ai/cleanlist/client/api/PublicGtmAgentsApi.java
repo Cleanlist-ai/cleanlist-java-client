@@ -99,7 +99,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -162,7 +162,7 @@ public class PublicGtmAgentsApi {
 
     /**
      * Create Gtm Agent
-     * A draft agent, off, with no play, owned by the caller, with any settings.
+     * A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** &#x60;smart_agents:write&#x60;
      * @param createGtmAgentBody  (required)
      * @return AgentDto
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -177,7 +177,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -189,7 +189,7 @@ public class PublicGtmAgentsApi {
 
     /**
      * Create Gtm Agent
-     * A draft agent, off, with no play, owned by the caller, with any settings.
+     * A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** &#x60;smart_agents:write&#x60;
      * @param createGtmAgentBody  (required)
      * @return ApiResponse&lt;AgentDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -204,7 +204,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -217,7 +217,7 @@ public class PublicGtmAgentsApi {
 
     /**
      * Create Gtm Agent (asynchronously)
-     * A draft agent, off, with no play, owned by the caller, with any settings.
+     * A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** &#x60;smart_agents:write&#x60;
      * @param createGtmAgentBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -233,7 +233,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -247,7 +247,7 @@ public class PublicGtmAgentsApi {
     }
     /**
      * Build call for getGtmAgent
-     * @param agentId  (required)
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -262,7 +262,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -325,8 +325,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Get Gtm Agent
-     * One agent, with its plays and status.
-     * @param agentId  (required)
+     * One agent, with its plays and status.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @return AgentDto
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -340,7 +340,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -352,8 +352,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Get Gtm Agent
-     * One agent, with its plays and status.
-     * @param agentId  (required)
+     * One agent, with its plays and status.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @return ApiResponse&lt;AgentDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -367,7 +367,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -380,8 +380,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Get Gtm Agent (asynchronously)
-     * One agent, with its plays and status.
-     * @param agentId  (required)
+     * One agent, with its plays and status.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -396,7 +396,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -410,7 +410,7 @@ public class PublicGtmAgentsApi {
     }
     /**
      * Build call for getGtmRun
-     * @param runId  (required)
+     * @param runId The run&#39;s id. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -425,7 +425,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -488,8 +488,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Get Gtm Run
-     * One run: its status, counts and per-step stats.
-     * @param runId  (required)
+     * One run: its status, counts and per-step stats.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param runId The run&#39;s id. (required)
      * @return RunDetailDto
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -503,7 +503,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -515,8 +515,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Get Gtm Run
-     * One run: its status, counts and per-step stats.
-     * @param runId  (required)
+     * One run: its status, counts and per-step stats.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param runId The run&#39;s id. (required)
      * @return ApiResponse&lt;RunDetailDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -530,7 +530,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -543,8 +543,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Get Gtm Run (asynchronously)
-     * One run: its status, counts and per-step stats.
-     * @param runId  (required)
+     * One run: its status, counts and per-step stats.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param runId The run&#39;s id. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -559,7 +559,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -573,7 +573,7 @@ public class PublicGtmAgentsApi {
     }
     /**
      * Build call for listGtmAgentRuns
-     * @param agentId  (required)
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -588,7 +588,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -651,8 +651,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Agent Runs
-     * The agent&#39;s runs, newest first.
-     * @param agentId  (required)
+     * The agent&#39;s runs, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @return List&lt;RunSummaryDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -666,7 +666,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -678,8 +678,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Agent Runs
-     * The agent&#39;s runs, newest first.
-     * @param agentId  (required)
+     * The agent&#39;s runs, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @return ApiResponse&lt;List&lt;RunSummaryDto&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -693,7 +693,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -706,8 +706,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Agent Runs (asynchronously)
-     * The agent&#39;s runs, newest first.
-     * @param agentId  (required)
+     * The agent&#39;s runs, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -722,7 +722,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -749,7 +749,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -807,7 +807,7 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Agents
-     * This organization&#39;s agents, newest first.
+     * This organization&#39;s agents, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
      * @return List&lt;AgentDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -820,7 +820,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -833,7 +833,7 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Agents
-     * This organization&#39;s agents, newest first.
+     * This organization&#39;s agents, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
      * @return ApiResponse&lt;List&lt;AgentDto&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -846,7 +846,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -860,7 +860,7 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Agents (asynchronously)
-     * This organization&#39;s agents, newest first.
+     * This organization&#39;s agents, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -874,7 +874,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
@@ -889,11 +889,11 @@ public class PublicGtmAgentsApi {
     }
     /**
      * Build call for listGtmRunRecords
-     * @param runId  (required)
-     * @param nodeId  (optional)
-     * @param status  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional, default to 100)
+     * @param runId The run&#39;s id. (required)
+     * @param nodeId Only records at this step of the play. (optional)
+     * @param status Only records in this status. (optional)
+     * @param cursor next_cursor from the previous page. (optional)
+     * @param limit Records per page, 1-500. (optional, default to 100)
      * @param include &#x60;outputs&#x60; adds each record&#39;s step outputs. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -909,7 +909,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -992,12 +992,12 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Run Records
-     * A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.
-     * @param runId  (required)
-     * @param nodeId  (optional)
-     * @param status  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional, default to 100)
+     * A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param runId The run&#39;s id. (required)
+     * @param nodeId Only records at this step of the play. (optional)
+     * @param status Only records in this status. (optional)
+     * @param cursor next_cursor from the previous page. (optional)
+     * @param limit Records per page, 1-500. (optional, default to 100)
      * @param include &#x60;outputs&#x60; adds each record&#39;s step outputs. (optional)
      * @return RecordsPageDto
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1012,7 +1012,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1024,12 +1024,12 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Run Records
-     * A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.
-     * @param runId  (required)
-     * @param nodeId  (optional)
-     * @param status  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional, default to 100)
+     * A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param runId The run&#39;s id. (required)
+     * @param nodeId Only records at this step of the play. (optional)
+     * @param status Only records in this status. (optional)
+     * @param cursor next_cursor from the previous page. (optional)
+     * @param limit Records per page, 1-500. (optional, default to 100)
      * @param include &#x60;outputs&#x60; adds each record&#39;s step outputs. (optional)
      * @return ApiResponse&lt;RecordsPageDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1044,7 +1044,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1057,12 +1057,12 @@ public class PublicGtmAgentsApi {
 
     /**
      * List Gtm Run Records (asynchronously)
-     * A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.
-     * @param runId  (required)
-     * @param nodeId  (optional)
-     * @param status  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional, default to 100)
+     * A page of the run&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.  **Required scope:** &#x60;smart_agents:read&#x60;
+     * @param runId The run&#39;s id. (required)
+     * @param nodeId Only records at this step of the play. (optional)
+     * @param status Only records in this status. (optional)
+     * @param cursor next_cursor from the previous page. (optional)
+     * @param limit Records per page, 1-500. (optional, default to 100)
      * @param include &#x60;outputs&#x60; adds each record&#39;s step outputs. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1078,7 +1078,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1092,7 +1092,7 @@ public class PublicGtmAgentsApi {
     }
     /**
      * Build call for patchGtmAgent
-     * @param agentId  (required)
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param patchGtmAgentBody  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1108,7 +1108,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1177,8 +1177,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Patch Gtm Agent
-     * Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.
-     * @param agentId  (required)
+     * Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param patchGtmAgentBody  (required)
      * @return AgentDto
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1193,7 +1193,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1205,8 +1205,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Patch Gtm Agent
-     * Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.
-     * @param agentId  (required)
+     * Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param patchGtmAgentBody  (required)
      * @return ApiResponse&lt;AgentDto&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1221,7 +1221,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1234,8 +1234,8 @@ public class PublicGtmAgentsApi {
 
     /**
      * Patch Gtm Agent (asynchronously)
-     * Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.
-     * @param agentId  (required)
+     * Change the name, settings or schedule, by the portal&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param patchGtmAgentBody  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1251,7 +1251,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1265,9 +1265,9 @@ public class PublicGtmAgentsApi {
     }
     /**
      * Build call for runGtmAgent
-     * @param agentId  (required)
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param runGtmAgentBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1282,7 +1282,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1356,10 +1356,10 @@ public class PublicGtmAgentsApi {
 
     /**
      * Run Gtm Agent
-     * Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.
-     * @param agentId  (required)
+     * Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param runGtmAgentBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @return ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1373,7 +1373,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1385,10 +1385,10 @@ public class PublicGtmAgentsApi {
 
     /**
      * Run Gtm Agent
-     * Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.
-     * @param agentId  (required)
+     * Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param runGtmAgentBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @return ApiResponse&lt;ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1402,7 +1402,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1415,10 +1415,10 @@ public class PublicGtmAgentsApi {
 
     /**
      * Run Gtm Agent (asynchronously)
-     * Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.
-     * @param agentId  (required)
+     * Start one live run of the agent&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param runGtmAgentBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1433,7 +1433,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1447,9 +1447,9 @@ public class PublicGtmAgentsApi {
     }
     /**
      * Build call for setGtmAgentStatus
-     * @param agentId  (required)
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param gtmAgentStatusBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1464,7 +1464,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1538,10 +1538,10 @@ public class PublicGtmAgentsApi {
 
     /**
      * Set Gtm Agent Status
-     * Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).
-     * @param agentId  (required)
+     * Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param gtmAgentStatusBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @return ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1555,7 +1555,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1567,10 +1567,10 @@ public class PublicGtmAgentsApi {
 
     /**
      * Set Gtm Agent Status
-     * Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).
-     * @param agentId  (required)
+     * Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param gtmAgentStatusBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @return ApiResponse&lt;ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1584,7 +1584,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>
@@ -1597,10 +1597,10 @@ public class PublicGtmAgentsApi {
 
     /**
      * Set Gtm Agent Status (asynchronously)
-     * Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).
-     * @param agentId  (required)
+     * Turn an agent off, or on with the On toggle&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).  **Required scope:** &#x60;smart_agents:write&#x60;
+     * @param agentId The GTM agent&#39;s id. (required)
      * @param gtmAgentStatusBody  (required)
-     * @param xConfirmChannel  (optional)
+     * @param xConfirmChannel Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1615,7 +1615,7 @@ public class PublicGtmAgentsApi {
         <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
         <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
      </table>

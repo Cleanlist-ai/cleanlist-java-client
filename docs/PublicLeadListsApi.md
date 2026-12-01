@@ -23,7 +23,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Add leads to a list
 
-Add leads to a list in one of two mutually-exclusive modes.  Mode A (&#x60;lead_ids&#x60;): add already-materialized leads by UUID. Mode B (&#x60;task_id&#x60; [+ &#x60;entity_ids&#x60;]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can&#39;t go through Mode A).  The body is an exclusive &#x60;oneOf&#x60; union (&#x60;AddByLeadIds | AddByCohort&#x60;): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \&quot;Add to list\&quot; is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional &#x60;idempotency_key&#x60; so a retried add inserts exactly once. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+Add leads to a list in one of two mutually-exclusive modes.  Mode A (&#x60;lead_ids&#x60;): add already-materialized leads by UUID. Mode B (&#x60;task_id&#x60; [+ &#x60;entity_ids&#x60;]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can&#39;t go through Mode A).  The body is an exclusive &#x60;oneOf&#x60; union (&#x60;AddByLeadIds | AddByCohort&#x60;): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \&quot;Add to list\&quot; is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional &#x60;idempotency_key&#x60; so a retried add inserts exactly once. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
 
 ### Example
 ```java
@@ -45,7 +45,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
+    String listId = "listId_example"; // String | The lead list's id.
     Body body = new Body(); // Body | 
     try {
       AddLeadsResponse result = apiInstance.addLeadsToList(listId, body);
@@ -65,7 +65,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
+| **listId** | **String**| The lead list&#39;s id. | |
 | **body** | [**Body**](Body.md)|  | |
 
 ### Return type
@@ -91,7 +91,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -101,7 +101,7 @@ public class Example {
 
 Create a lead list
 
-Create a private LeadList in the caller&#39;s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \&quot;make a list\&quot; request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + &#x60;reused: true&#x60;. Strictly caller-scoped: a user never reuses a teammate&#39;s org-visible list, and match is exact name only, so \&quot;Q3 Leads\&quot; never reuses \&quot;Q3 Leads List\&quot;.  Requires the &#x60;lists:write&#x60; scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 &#x60;list_cap_reached&#x60;). Pass an optional &#x60;folder_id&#x60; you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+Create a private LeadList in the caller&#39;s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \&quot;make a list\&quot; request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + &#x60;reused: true&#x60;. Strictly caller-scoped: a user never reuses a teammate&#39;s org-visible list, and match is exact name only, so \&quot;Q3 Leads\&quot; never reuses \&quot;Q3 Leads List\&quot;.  Requires the &#x60;lists:write&#x60; scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 &#x60;list_cap_reached&#x60;). Pass an optional &#x60;folder_id&#x60; you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
 
 ### Example
 ```java
@@ -168,7 +168,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -178,7 +178,7 @@ public class Example {
 
 Import leads from CSV
 
-Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: &#x60;lists:write&#x60; always; &#x60;enrich:write&#x60; additionally when        &#x60;dispatch_enrichment&#x3D;True&#x60; (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via &#x60;parse_csv_to_rawpeople&#x60;.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off &#x60;start_selection_enrichment&#x60; on it. The workflow&#39;s per-Lead        &#x60;insert_lead_to_list&#x60; activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under &#x60;idempotency_key&#x60; (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow&#39;s &#x60;persist_enrichment_result&#x60; then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in &#x60;csv_content_base64&#x60; (≤10 MB / 20,000 rows) with a &#x60;column_mapping&#x60; from canonical field to CSV header. Requires the &#x60;lists:write&#x60; scope, plus &#x60;enrich:write&#x60; when &#x60;dispatch_enrichment&#x3D;true&#x60; (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an &#x60;idempotency_key&#x60; to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: &#x60;lists:write&#x60; always; &#x60;enrich:write&#x60; additionally when        &#x60;dispatch_enrichment&#x3D;True&#x60; (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via &#x60;parse_csv_to_rawpeople&#x60;.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off &#x60;start_selection_enrichment&#x60; on it. The workflow&#39;s per-Lead        &#x60;insert_lead_to_list&#x60; activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under &#x60;idempotency_key&#x60; (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow&#39;s &#x60;persist_enrichment_result&#x60; then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in &#x60;csv_content_base64&#x60; (≤10 MB / 20,000 rows) with a &#x60;column_mapping&#x60; from canonical field to CSV header. Requires the &#x60;lists:write&#x60; scope, plus &#x60;enrich:write&#x60; when &#x60;dispatch_enrichment&#x3D;true&#x60; (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an &#x60;idempotency_key&#x60; to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** &#x60;lists:write&#x60;
 
 ### Example
 ```java
@@ -200,7 +200,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
+    String listId = "listId_example"; // String | The lead list's id.
     CsvImportRequest csvImportRequest = new CsvImportRequest(); // CsvImportRequest | 
     try {
       CsvImportResponse result = apiInstance.csvImport(listId, csvImportRequest);
@@ -220,7 +220,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
+| **listId** | **String**| The lead list&#39;s id. | |
 | **csvImportRequest** | [**CsvImportRequest**](CsvImportRequest.md)|  | |
 
 ### Return type
@@ -246,7 +246,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -256,7 +256,7 @@ public class Example {
 
 Delete a lead list
 
-Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal&#39;s delete does: a caller who can only view the list gets 403 &#x60;list_not_editable&#x60;, and a protected list 403 &#x60;list_protected&#x60;. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal&#39;s delete does: a caller who can only view the list gets 403 &#x60;list_not_editable&#x60;, and a protected list 403 &#x60;list_protected&#x60;. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:delete&#x60;, &#x60;lists:write&#x60;
 
 ### Example
 ```java
@@ -278,7 +278,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
+    String listId = "listId_example"; // String | The lead list's id.
     try {
       DeleteListResponse result = apiInstance.deleteList(listId);
       System.out.println(result);
@@ -297,7 +297,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
+| **listId** | **String**| The lead list&#39;s id. | |
 
 ### Return type
 
@@ -322,7 +322,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -332,7 +332,7 @@ public class Example {
 
 Find people at companies already in a list and import them (async)
 
-Start an async job that finds people at the given companies (which must already belong to &#x60;&#x60;list_id&#x60;&#x60;) and imports them into that list. Take the &#x60;&#x60;company_ids&#x60;&#x60; from the &#x60;&#x60;company_id&#x60;&#x60; field of the list&#39;s lead rows (GET /lead-lists/{list_id}/leads).  Returns a &#x60;&#x60;workflow_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. Discovery is free; imports bill the standard per-new-lead cost.
+Start an async job that finds people at the given companies (which must already belong to &#x60;&#x60;list_id&#x60;&#x60;) and imports them into that list. Take the &#x60;&#x60;company_ids&#x60;&#x60; from the &#x60;&#x60;company_id&#x60;&#x60; field of the list&#39;s lead rows (GET /lead-lists/{list_id}/leads).  Returns a &#x60;&#x60;workflow_id&#x60;&#x60; immediately; poll &#x60;&#x60;poll_url&#x60;&#x60; (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until &#x60;&#x60;status&#x60;&#x60; is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** &#x60;lists:write&#x60;
 
 ### Example
 ```java
@@ -354,7 +354,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
+    String listId = "listId_example"; // String | The lead list's id.
     FindPeopleRequest findPeopleRequest = new FindPeopleRequest(); // FindPeopleRequest | 
     try {
       FindPeopleResponse result = apiInstance.findPeople(listId, findPeopleRequest);
@@ -374,7 +374,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
+| **listId** | **String**| The lead list&#39;s id. | |
 | **findPeopleRequest** | [**FindPeopleRequest**](FindPeopleRequest.md)|  | |
 
 ### Return type
@@ -400,7 +400,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -410,7 +410,7 @@ public class Example {
 
 Poll a find-people job
 
-Poll a find-people job started by &#x60;&#x60;POST /lead-lists/{list_id}/find-people&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60; / &#x60;&#x60;cancelled&#x60;&#x60;). Cross-tenant workflow ids fail closed as 404. &#x60;&#x60;list_id&#x60;&#x60; is for path nesting; the lookup is by &#x60;&#x60;workflow_id&#x60;&#x60; + org.
+Poll a find-people job started by &#x60;&#x60;POST /lead-lists/{list_id}/find-people&#x60;&#x60;. Free and idempotent — call until &#x60;&#x60;status&#x60;&#x60; is terminal (&#x60;&#x60;completed&#x60;&#x60; / &#x60;&#x60;failed&#x60;&#x60; / &#x60;&#x60;cancelled&#x60;&#x60;). Cross-tenant workflow ids fail closed as 404. &#x60;&#x60;list_id&#x60;&#x60; is for path nesting; the lookup is by &#x60;&#x60;workflow_id&#x60;&#x60; + org.  **Required scope:** &#x60;people:read&#x60;
 
 ### Example
 ```java
@@ -432,8 +432,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
-    String workflowId = "workflowId_example"; // String | 
+    String listId = "listId_example"; // String | The lead list's id.
+    String workflowId = "workflowId_example"; // String | workflow_id from POST /lead-lists/{list_id}/find-people.
     try {
       FindPeopleStatusResponse result = apiInstance.findPeopleStatus(listId, workflowId);
       System.out.println(result);
@@ -452,8 +452,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
-| **workflowId** | **String**|  | |
+| **listId** | **String**| The lead list&#39;s id. | |
+| **workflowId** | **String**| workflow_id from POST /lead-lists/{list_id}/find-people. | |
 
 ### Return type
 
@@ -478,7 +478,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -488,7 +488,7 @@ public class Example {
 
 Get a lead list
 
-Return one LeadList accessible to the caller.  &#x60;lead_count&#x60; is derived from a live membership COUNT rather than the denormalized &#x60;prospect_count&#x60; column, so a just-completed add/remove is reflected immediately and any historical counter drift can&#39;t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+Return one LeadList accessible to the caller.  &#x60;lead_count&#x60; is derived from a live membership COUNT rather than the denormalized &#x60;prospect_count&#x60; column, so a just-completed add/remove is reflected immediately and any historical counter drift can&#39;t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
 
 ### Example
 ```java
@@ -510,7 +510,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
+    String listId = "listId_example"; // String | The lead list's id.
     try {
       ListDetailResponse result = apiInstance.getList(listId);
       System.out.println(result);
@@ -529,7 +529,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
+| **listId** | **String**| The lead list&#39;s id. | |
 
 ### Return type
 
@@ -554,7 +554,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -564,7 +564,7 @@ public class Example {
 
 List leads in a list
 
-Paginate leads in a list.  Fields like &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;title&#x60;, &#x60;company&#x60; come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with &#x60;limit&#x60; (1–500, default 100) and the opaque &#x60;cursor&#x60;, or with the response&#39;s &#x60;snapshot_id&#x60; plus an &#x60;offset&#x60;. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 &#x60;snapshot_expired&#x60;. The response also carries a &#x60;task_id&#x60; cohort handle for the page so a follow-up &#x60;add_person_enrichments&#x60; can operate on these leads without re-passing lead_ids. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+Paginate leads in a list.  Fields like &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;title&#x60;, &#x60;company&#x60; come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with &#x60;limit&#x60; (1–500, default 100) and the opaque &#x60;cursor&#x60;, or with the response&#39;s &#x60;snapshot_id&#x60; plus an &#x60;offset&#x60;. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 &#x60;snapshot_expired&#x60;. The response also carries a &#x60;task_id&#x60; cohort handle for the page so a follow-up &#x60;add_person_enrichments&#x60; can operate on these leads without re-passing lead_ids. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
 
 ### Example
 ```java
@@ -586,11 +586,11 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
-    Integer limit = 100; // Integer | 
-    String cursor = "cursor_example"; // String | 
-    String snapshotId = "snapshotId_example"; // String | 
-    Integer offset = 56; // Integer | 
+    String listId = "listId_example"; // String | The lead list's id.
+    Integer limit = 100; // Integer | Leads per page, 1-500.
+    String cursor = "cursor_example"; // String | next_cursor from the previous page.
+    String snapshotId = "snapshotId_example"; // String | snapshot_id from an earlier page; walk it with offset.
+    Integer offset = 56; // Integer | Rows to skip in snapshot_id's frozen order.
     try {
       LeadsPageResponse result = apiInstance.listLeadsInList(listId, limit, cursor, snapshotId, offset);
       System.out.println(result);
@@ -609,11 +609,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
-| **limit** | **Integer**|  | [optional] [default to 100] |
-| **cursor** | **String**|  | [optional] |
-| **snapshotId** | **String**|  | [optional] |
-| **offset** | **Integer**|  | [optional] |
+| **listId** | **String**| The lead list&#39;s id. | |
+| **limit** | **Integer**| Leads per page, 1-500. | [optional] [default to 100] |
+| **cursor** | **String**| next_cursor from the previous page. | [optional] |
+| **snapshotId** | **String**| snapshot_id from an earlier page; walk it with offset. | [optional] |
+| **offset** | **Integer**| Rows to skip in snapshot_id&#39;s frozen order. | [optional] |
 
 ### Return type
 
@@ -638,7 +638,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -648,7 +648,7 @@ public class Example {
 
 List lead lists
 
-Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of &#x60;ListSummary&#x60; rows with live lead counts and owner names. Page forward with &#x60;limit&#x60; (1–100, default 50) and the opaque &#x60;cursor&#x60; from the previous response; omit &#x60;cursor&#x60; to start at the top. Pass &#x60;folder_id&#x60; to scope the page to one folder. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of &#x60;ListSummary&#x60; rows with live lead counts and owner names. Page forward with &#x60;limit&#x60; (1–100, default 50) and the opaque &#x60;cursor&#x60; from the previous response; omit &#x60;cursor&#x60; to start at the top. Pass &#x60;folder_id&#x60; to scope the page to one folder. Requires the &#x60;lists:read&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:read&#x60;
 
 ### Example
 ```java
@@ -670,9 +670,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String folderId = "folderId_example"; // String | 
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    String folderId = "folderId_example"; // String | Only lists in this folder (see GET /folders).
+    Integer limit = 50; // Integer | Lists per page, 1-100.
+    String cursor = "cursor_example"; // String | next_cursor from the previous page.
     try {
       ListsPageResponse result = apiInstance.listLists(folderId, limit, cursor);
       System.out.println(result);
@@ -691,9 +691,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **folderId** | **String**|  | [optional] |
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **folderId** | **String**| Only lists in this folder (see GET /folders). | [optional] |
+| **limit** | **Integer**| Lists per page, 1-100. | [optional] [default to 50] |
+| **cursor** | **String**| next_cursor from the previous page. | [optional] |
 
 ### Return type
 
@@ -718,7 +718,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -728,7 +728,7 @@ public class Example {
 
 Remove leads from a list
 
-Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via &#x60;search_people&#x60;, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via &#x60;search_people&#x60;, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:delete&#x60;, &#x60;lists:write&#x60;
 
 ### Example
 ```java
@@ -750,7 +750,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
+    String listId = "listId_example"; // String | The lead list's id.
     RemoveLeadsRequest removeLeadsRequest = new RemoveLeadsRequest(); // RemoveLeadsRequest | 
     try {
       RemoveLeadsResponse result = apiInstance.removeLeadsFromList(listId, removeLeadsRequest);
@@ -770,7 +770,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
+| **listId** | **String**| The lead list&#39;s id. | |
 | **removeLeadsRequest** | [**RemoveLeadsRequest**](RemoveLeadsRequest.md)|  | |
 
 ### Return type
@@ -796,7 +796,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -806,7 +806,7 @@ public class Example {
 
 Update a lead list
 
-Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A &#x60;null&#x60; &#x60;description&#x60; clears it; a &#x60;null&#x60; &#x60;folder_id&#x60; unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal&#39;s edit path.  At least one of &#x60;name&#x60;, &#x60;description&#x60;, or &#x60;folder_id&#x60; must be present; an empty body is a 422. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A &#x60;null&#x60; &#x60;description&#x60; clears it; a &#x60;null&#x60; &#x60;folder_id&#x60; unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal&#39;s edit path.  At least one of &#x60;name&#x60;, &#x60;description&#x60;, or &#x60;folder_id&#x60; must be present; an empty body is a 422. Requires the &#x60;lists:write&#x60; scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** &#x60;lists:write&#x60;
 
 ### Example
 ```java
@@ -828,7 +828,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PublicLeadListsApi apiInstance = new PublicLeadListsApi(defaultClient);
-    String listId = "listId_example"; // String | 
+    String listId = "listId_example"; // String | The lead list's id.
     PublicLeadListUpdate publicLeadListUpdate = new PublicLeadListUpdate(); // PublicLeadListUpdate | 
     try {
       ListDetailResponse result = apiInstance.updateList(listId, publicLeadListUpdate);
@@ -848,7 +848,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **listId** | **String**|  | |
+| **listId** | **String**| The lead list&#39;s id. | |
 | **publicLeadListUpdate** | [**PublicLeadListUpdate**](PublicLeadListUpdate.md)|  | |
 
 ### Return type
@@ -874,7 +874,7 @@ public class Example {
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
