@@ -227,6 +227,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.ResponseRunPlayApiV2PlaysPlaybookIdRunsPost.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.ReversePhoneRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.ReversePhoneResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.RunDetailDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.RunGtmAgentBody.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.RunPlayBody.CustomTypeAdapterFactory());

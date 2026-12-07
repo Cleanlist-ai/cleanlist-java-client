@@ -28,6 +28,7 @@
 |**result** | [**SingleEnrichmentResultRead**](SingleEnrichmentResultRead.md) |  |  [optional] |
 |**results** | [**List&lt;BulkContactResult&gt;**](BulkContactResult.md) |  |  [optional] |
 |**resultsNextOffset** | **Integer** |  |  [optional] |
+|**outcomes** | **Map&lt;String, Integer&gt;** |  |  [optional] |
 |**creditsCharged** | **BigDecimal** |  |  [optional] |
 |**creditsRefunded** | **Integer** |  |  [optional] |
 

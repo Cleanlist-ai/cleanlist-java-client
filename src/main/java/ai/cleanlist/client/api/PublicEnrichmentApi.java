@@ -39,6 +39,8 @@ import ai.cleanlist.client.model.EnrichListResponse;
 import ai.cleanlist.client.model.EnrichPersonRequest;
 import ai.cleanlist.client.model.EnrichPersonResponse;
 import ai.cleanlist.client.model.PublicApiError;
+import ai.cleanlist.client.model.ReversePhoneRequest;
+import ai.cleanlist.client.model.ReversePhoneResponse;
 import ai.cleanlist.client.model.WorkflowStatusResponse;
 
 import java.lang.reflect.Type;
@@ -1246,6 +1248,169 @@ public class PublicEnrichmentApi {
 
         okhttp3.Call localVarCall = enrichmentStatusValidateBeforeCall(workflowId, includeResults, resultsOffset, resultsLimit, _callback);
         Type localVarReturnType = new TypeToken<WorkflowStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for reversePhoneLookup
+     * @param reversePhoneRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call reversePhoneLookupCall(@javax.annotation.Nonnull ReversePhoneRequest reversePhoneRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = reversePhoneRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/v2/enrichment/reverse-phone";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "HTTPBearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call reversePhoneLookupValidateBeforeCall(@javax.annotation.Nonnull ReversePhoneRequest reversePhoneRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'reversePhoneRequest' is set
+        if (reversePhoneRequest == null) {
+            throw new ApiException("Missing the required parameter 'reversePhoneRequest' when calling reversePhoneLookup(Async)");
+        }
+
+        return reversePhoneLookupCall(reversePhoneRequest, _callback);
+
+    }
+
+    /**
+     * Find the person behind a phone number
+     * Resolve one phone number to a person and import them into a list.  The same lookup as the portal&#39;s Reverse Phone Lookup: 2 credits, charged only on a match (a miss is free). &#x60;already_in_list&#x60; means the person was already on the list. A provider outage is a 503, never a &#x60;no_match&#x60;. The list must be editable by the caller. Requires &#x60;enrich:write&#x60;.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
+     * @param reversePhoneRequest  (required)
+     * @return ReversePhoneResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ReversePhoneResponse reversePhoneLookup(@javax.annotation.Nonnull ReversePhoneRequest reversePhoneRequest) throws ApiException {
+        ApiResponse<ReversePhoneResponse> localVarResp = reversePhoneLookupWithHttpInfo(reversePhoneRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find the person behind a phone number
+     * Resolve one phone number to a person and import them into a list.  The same lookup as the portal&#39;s Reverse Phone Lookup: 2 credits, charged only on a match (a miss is free). &#x60;already_in_list&#x60; means the person was already on the list. A provider outage is a 503, never a &#x60;no_match&#x60;. The list must be editable by the caller. Requires &#x60;enrich:write&#x60;.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
+     * @param reversePhoneRequest  (required)
+     * @return ApiResponse&lt;ReversePhoneResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ReversePhoneResponse> reversePhoneLookupWithHttpInfo(@javax.annotation.Nonnull ReversePhoneRequest reversePhoneRequest) throws ApiException {
+        okhttp3.Call localVarCall = reversePhoneLookupValidateBeforeCall(reversePhoneRequest, null);
+        Type localVarReturnType = new TypeToken<ReversePhoneResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find the person behind a phone number (asynchronously)
+     * Resolve one phone number to a person and import them into a list.  The same lookup as the portal&#39;s Reverse Phone Lookup: 2 credits, charged only on a match (a miss is free). &#x60;already_in_list&#x60; means the person was already on the list. A provider outage is a 503, never a &#x60;no_match&#x60;. The list must be editable by the caller. Requires &#x60;enrich:write&#x60;.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
+     * @param reversePhoneRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call reversePhoneLookupAsync(@javax.annotation.Nonnull ReversePhoneRequest reversePhoneRequest, final ApiCallback<ReversePhoneResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = reversePhoneLookupValidateBeforeCall(reversePhoneRequest, _callback);
+        Type localVarReturnType = new TypeToken<ReversePhoneResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

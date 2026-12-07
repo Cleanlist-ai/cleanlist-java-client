@@ -225,6 +225,11 @@ public class EnrichPersonRequest {
   @javax.annotation.Nullable
   private PhoneWaterfallEnum phoneWaterfall;
 
+  public static final String SERIALIZED_NAME_RECORDS_ONLY = "records_only";
+  @SerializedName(SERIALIZED_NAME_RECORDS_ONLY)
+  @javax.annotation.Nullable
+  private Boolean recordsOnly = false;
+
   public EnrichPersonRequest() {
   }
 
@@ -474,6 +479,25 @@ public class EnrichPersonRequest {
     this.phoneWaterfall = phoneWaterfall;
   }
 
+
+  public EnrichPersonRequest recordsOnly(@javax.annotation.Nullable Boolean recordsOnly) {
+    this.recordsOnly = recordsOnly;
+    return this;
+  }
+
+  /**
+   * Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn&#39;t have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.
+   * @return recordsOnly
+   */
+  @javax.annotation.Nullable
+  public Boolean getRecordsOnly() {
+    return recordsOnly;
+  }
+
+  public void setRecordsOnly(@javax.annotation.Nullable Boolean recordsOnly) {
+    this.recordsOnly = recordsOnly;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -541,7 +565,8 @@ public class EnrichPersonRequest {
         Objects.equals(this.enrichmentType, enrichPersonRequest.enrichmentType) &&
         Objects.equals(this.includePhone, enrichPersonRequest.includePhone) &&
         Objects.equals(this.quoteId, enrichPersonRequest.quoteId) &&
-        Objects.equals(this.phoneWaterfall, enrichPersonRequest.phoneWaterfall)&&
+        Objects.equals(this.phoneWaterfall, enrichPersonRequest.phoneWaterfall) &&
+        Objects.equals(this.recordsOnly, enrichPersonRequest.recordsOnly)&&
         Objects.equals(this.additionalProperties, enrichPersonRequest.additionalProperties);
   }
 
@@ -551,7 +576,7 @@ public class EnrichPersonRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(leadListId, email, linkedinUrl, phone, firstName, lastName, companyName, domain, personId, enrichmentType, includePhone, quoteId, phoneWaterfall, additionalProperties);
+    return Objects.hash(leadListId, email, linkedinUrl, phone, firstName, lastName, companyName, domain, personId, enrichmentType, includePhone, quoteId, phoneWaterfall, recordsOnly, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -578,6 +603,7 @@ public class EnrichPersonRequest {
     sb.append("    includePhone: ").append(toIndentedString(includePhone)).append("\n");
     sb.append("    quoteId: ").append(toIndentedString(quoteId)).append("\n");
     sb.append("    phoneWaterfall: ").append(toIndentedString(phoneWaterfall)).append("\n");
+    sb.append("    recordsOnly: ").append(toIndentedString(recordsOnly)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -600,7 +626,7 @@ public class EnrichPersonRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall"));
+    openapiFields = new HashSet<String>(Arrays.asList("lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("lead_list_id"));

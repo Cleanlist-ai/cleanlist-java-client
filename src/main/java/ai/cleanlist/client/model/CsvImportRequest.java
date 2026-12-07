@@ -186,6 +186,11 @@ public class CsvImportRequest {
   @javax.annotation.Nullable
   private PhoneWaterfallEnum phoneWaterfall;
 
+  public static final String SERIALIZED_NAME_RECORDS_ONLY = "records_only";
+  @SerializedName(SERIALIZED_NAME_RECORDS_ONLY)
+  @javax.annotation.Nullable
+  private Boolean recordsOnly = false;
+
   public static final String SERIALIZED_NAME_QUOTE_ID = "quote_id";
   @SerializedName(SERIALIZED_NAME_QUOTE_ID)
   @javax.annotation.Nullable
@@ -302,6 +307,25 @@ public class CsvImportRequest {
   }
 
 
+  public CsvImportRequest recordsOnly(@javax.annotation.Nullable Boolean recordsOnly) {
+    this.recordsOnly = recordsOnly;
+    return this;
+  }
+
+  /**
+   * Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn&#39;t have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.
+   * @return recordsOnly
+   */
+  @javax.annotation.Nullable
+  public Boolean getRecordsOnly() {
+    return recordsOnly;
+  }
+
+  public void setRecordsOnly(@javax.annotation.Nullable Boolean recordsOnly) {
+    this.recordsOnly = recordsOnly;
+  }
+
+
   public CsvImportRequest quoteId(@javax.annotation.Nullable String quoteId) {
     this.quoteId = quoteId;
     return this;
@@ -399,6 +423,7 @@ public class CsvImportRequest {
         Objects.equals(this.dispatchEnrichment, csvImportRequest.dispatchEnrichment) &&
         Objects.equals(this.enrichmentType, csvImportRequest.enrichmentType) &&
         Objects.equals(this.phoneWaterfall, csvImportRequest.phoneWaterfall) &&
+        Objects.equals(this.recordsOnly, csvImportRequest.recordsOnly) &&
         Objects.equals(this.quoteId, csvImportRequest.quoteId) &&
         Objects.equals(this.idempotencyKey, csvImportRequest.idempotencyKey)&&
         Objects.equals(this.additionalProperties, csvImportRequest.additionalProperties);
@@ -410,7 +435,7 @@ public class CsvImportRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(csvContentBase64, columnMapping, dispatchEnrichment, enrichmentType, phoneWaterfall, quoteId, idempotencyKey, additionalProperties);
+    return Objects.hash(csvContentBase64, columnMapping, dispatchEnrichment, enrichmentType, phoneWaterfall, recordsOnly, quoteId, idempotencyKey, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -429,6 +454,7 @@ public class CsvImportRequest {
     sb.append("    dispatchEnrichment: ").append(toIndentedString(dispatchEnrichment)).append("\n");
     sb.append("    enrichmentType: ").append(toIndentedString(enrichmentType)).append("\n");
     sb.append("    phoneWaterfall: ").append(toIndentedString(phoneWaterfall)).append("\n");
+    sb.append("    recordsOnly: ").append(toIndentedString(recordsOnly)).append("\n");
     sb.append("    quoteId: ").append(toIndentedString(quoteId)).append("\n");
     sb.append("    idempotencyKey: ").append(toIndentedString(idempotencyKey)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -453,7 +479,7 @@ public class CsvImportRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("csv_content_base64", "column_mapping", "dispatch_enrichment", "enrichment_type", "phone_waterfall", "quote_id", "idempotency_key"));
+    openapiFields = new HashSet<String>(Arrays.asList("csv_content_base64", "column_mapping", "dispatch_enrichment", "enrichment_type", "phone_waterfall", "records_only", "quote_id", "idempotency_key"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("csv_content_base64", "column_mapping"));

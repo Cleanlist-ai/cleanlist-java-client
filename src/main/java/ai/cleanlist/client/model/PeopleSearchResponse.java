@@ -202,6 +202,11 @@ public class PeopleSearchResponse {
   @javax.annotation.Nonnull
   private BigDecimal creditsCharged;
 
+  public static final String SERIALIZED_NAME_SEARCH_METER = "search_meter";
+  @SerializedName(SERIALIZED_NAME_SEARCH_METER)
+  @javax.annotation.Nullable
+  private List<Object> searchMeter;
+
   public static final String SERIALIZED_NAME_TRUNCATION_WARNING = "truncation_warning";
   @SerializedName(SERIALIZED_NAME_TRUNCATION_WARNING)
   @javax.annotation.Nullable
@@ -563,7 +568,7 @@ public class PeopleSearchResponse {
   }
 
   /**
-   * Credits this page cost: 0 unless the org has a per-row search price.
+   * Credits this page cost: the org&#39;s per-row search price if it has one, plus the credits a page past the records allowance costs.
    * @return creditsCharged
    */
   @javax.annotation.Nonnull
@@ -573,6 +578,33 @@ public class PeopleSearchResponse {
 
   public void setCreditsCharged(@javax.annotation.Nonnull BigDecimal creditsCharged) {
     this.creditsCharged = creditsCharged;
+  }
+
+
+  public PeopleSearchResponse searchMeter(@javax.annotation.Nullable List<Object> searchMeter) {
+    this.searchMeter = searchMeter;
+    return this;
+  }
+
+  public PeopleSearchResponse addSearchMeterItem(Object searchMeterItem) {
+    if (this.searchMeter == null) {
+      this.searchMeter = new ArrayList<>();
+    }
+    this.searchMeter.add(searchMeterItem);
+    return this;
+  }
+
+  /**
+   * Get searchMeter
+   * @return searchMeter
+   */
+  @javax.annotation.Nullable
+  public List<Object> getSearchMeter() {
+    return searchMeter;
+  }
+
+  public void setSearchMeter(@javax.annotation.Nullable List<Object> searchMeter) {
+    this.searchMeter = searchMeter;
   }
 
 
@@ -667,6 +699,7 @@ public class PeopleSearchResponse {
         Objects.equals(this.total, peopleSearchResponse.total) &&
         Objects.equals(this.cursor, peopleSearchResponse.cursor) &&
         Objects.equals(this.creditsCharged, peopleSearchResponse.creditsCharged) &&
+        Objects.equals(this.searchMeter, peopleSearchResponse.searchMeter) &&
         Objects.equals(this.truncationWarning, peopleSearchResponse.truncationWarning)&&
         Objects.equals(this.additionalProperties, peopleSearchResponse.additionalProperties);
   }
@@ -677,7 +710,7 @@ public class PeopleSearchResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(taskId, timestampMs, agentInstructions, usage, message, entityKind, searchHandoff, cohort, presentation, criteriaApplied, companyCriteriaApplied, route, warnings, exclusionsApplied, results, total, cursor, creditsCharged, truncationWarning, additionalProperties);
+    return Objects.hash(taskId, timestampMs, agentInstructions, usage, message, entityKind, searchHandoff, cohort, presentation, criteriaApplied, companyCriteriaApplied, route, warnings, exclusionsApplied, results, total, cursor, creditsCharged, searchMeter, truncationWarning, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -709,6 +742,7 @@ public class PeopleSearchResponse {
     sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("    cursor: ").append(toIndentedString(cursor)).append("\n");
     sb.append("    creditsCharged: ").append(toIndentedString(creditsCharged)).append("\n");
+    sb.append("    searchMeter: ").append(toIndentedString(searchMeter)).append("\n");
     sb.append("    truncationWarning: ").append(toIndentedString(truncationWarning)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -732,7 +766,7 @@ public class PeopleSearchResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("task_id", "timestamp_ms", "agent_instructions", "usage", "message", "entity_kind", "search_handoff", "cohort", "presentation", "criteria_applied", "company_criteria_applied", "route", "warnings", "exclusions_applied", "results", "total", "cursor", "credits_charged", "truncation_warning"));
+    openapiFields = new HashSet<String>(Arrays.asList("task_id", "timestamp_ms", "agent_instructions", "usage", "message", "entity_kind", "search_handoff", "cohort", "presentation", "criteria_applied", "company_criteria_applied", "route", "warnings", "exclusions_applied", "results", "total", "cursor", "credits_charged", "search_meter", "truncation_warning"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("results", "total", "credits_charged"));
@@ -805,6 +839,10 @@ public class PeopleSearchResponse {
       };
       if ((jsonObj.get("cursor") != null && !jsonObj.get("cursor").isJsonNull()) && !jsonObj.get("cursor").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `cursor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cursor").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("search_meter") != null && !jsonObj.get("search_meter").isJsonNull() && !jsonObj.get("search_meter").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `search_meter` to be an array in the JSON string but got `%s`", jsonObj.get("search_meter").toString()));
       }
       if ((jsonObj.get("truncation_warning") != null && !jsonObj.get("truncation_warning").isJsonNull()) && !jsonObj.get("truncation_warning").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `truncation_warning` to be a primitive type in the JSON string but got `%s`", jsonObj.get("truncation_warning").toString()));

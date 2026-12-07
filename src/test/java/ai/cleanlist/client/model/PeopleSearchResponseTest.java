@@ -192,6 +192,14 @@ public class PeopleSearchResponseTest {
     }
 
     /**
+     * Test the property 'searchMeter'
+     */
+    @Test
+    public void searchMeterTest() {
+        // TODO: test searchMeter
+    }
+
+    /**
      * Test the property 'truncationWarning'
      */
     @Test

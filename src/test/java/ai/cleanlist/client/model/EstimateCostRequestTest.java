@@ -211,6 +211,14 @@ public class EstimateCostRequestTest {
     }
 
     /**
+     * Test the property 'recordsOnly'
+     */
+    @Test
+    public void recordsOnlyTest() {
+        // TODO: test recordsOnly
+    }
+
+    /**
      * Test the property 'entityIds'
      */
     @Test

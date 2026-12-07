@@ -95,6 +95,11 @@ public class EstimateCostResponse {
   @javax.annotation.Nonnull
   private Integer availableCredits;
 
+  public static final String SERIALIZED_NAME_CREDITS_TO_HOLD = "credits_to_hold";
+  @SerializedName(SERIALIZED_NAME_CREDITS_TO_HOLD)
+  @javax.annotation.Nullable
+  private Integer creditsToHold;
+
   public static final String SERIALIZED_NAME_SUFFICIENT = "sufficient";
   @SerializedName(SERIALIZED_NAME_SUFFICIENT)
   @javax.annotation.Nonnull
@@ -265,13 +270,32 @@ public class EstimateCostResponse {
   }
 
 
+  public EstimateCostResponse creditsToHold(@javax.annotation.Nullable Integer creditsToHold) {
+    this.creditsToHold = creditsToHold;
+    return this;
+  }
+
+  /**
+   * Get creditsToHold
+   * @return creditsToHold
+   */
+  @javax.annotation.Nullable
+  public Integer getCreditsToHold() {
+    return creditsToHold;
+  }
+
+  public void setCreditsToHold(@javax.annotation.Nullable Integer creditsToHold) {
+    this.creditsToHold = creditsToHold;
+  }
+
+
   public EstimateCostResponse sufficient(@javax.annotation.Nonnull Boolean sufficient) {
     this.sufficient = sufficient;
     return this;
   }
 
   /**
-   * True when &#x60;available_credits &gt;&#x3D; estimated_cost&#x60;. False signals the org must top up at billing before the operation can run.
+   * True when &#x60;available_credits &gt;&#x3D; credits_to_hold&#x60;. False signals the org must top up at billing before the operation can run.
    * @return sufficient
    */
   @javax.annotation.Nonnull
@@ -400,6 +424,7 @@ public class EstimateCostResponse {
         Objects.equals(this.rowCount, estimateCostResponse.rowCount) &&
         Objects.equals(this.filterHash, estimateCostResponse.filterHash) &&
         Objects.equals(this.availableCredits, estimateCostResponse.availableCredits) &&
+        Objects.equals(this.creditsToHold, estimateCostResponse.creditsToHold) &&
         Objects.equals(this.sufficient, estimateCostResponse.sufficient) &&
         Objects.equals(this.effects, estimateCostResponse.effects) &&
         Objects.equals(this.requiredScopes, estimateCostResponse.requiredScopes)&&
@@ -412,7 +437,7 @@ public class EstimateCostResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(crmNote, quoteId, expiresAt, estimatedCost, tool, rowCount, filterHash, availableCredits, sufficient, effects, requiredScopes, additionalProperties);
+    return Objects.hash(crmNote, quoteId, expiresAt, estimatedCost, tool, rowCount, filterHash, availableCredits, creditsToHold, sufficient, effects, requiredScopes, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -434,6 +459,7 @@ public class EstimateCostResponse {
     sb.append("    rowCount: ").append(toIndentedString(rowCount)).append("\n");
     sb.append("    filterHash: ").append(toIndentedString(filterHash)).append("\n");
     sb.append("    availableCredits: ").append(toIndentedString(availableCredits)).append("\n");
+    sb.append("    creditsToHold: ").append(toIndentedString(creditsToHold)).append("\n");
     sb.append("    sufficient: ").append(toIndentedString(sufficient)).append("\n");
     sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    requiredScopes: ").append(toIndentedString(requiredScopes)).append("\n");
@@ -459,7 +485,7 @@ public class EstimateCostResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("crm_note", "quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "sufficient", "effects", "required_scopes"));
+    openapiFields = new HashSet<String>(Arrays.asList("crm_note", "quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "credits_to_hold", "sufficient", "effects", "required_scopes"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "sufficient"));

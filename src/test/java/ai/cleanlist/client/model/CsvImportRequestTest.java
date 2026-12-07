@@ -81,6 +81,14 @@ public class CsvImportRequestTest {
     }
 
     /**
+     * Test the property 'recordsOnly'
+     */
+    @Test
+    public void recordsOnlyTest() {
+        // TODO: test recordsOnly
+    }
+
+    /**
      * Test the property 'quoteId'
      */
     @Test

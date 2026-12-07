@@ -11,6 +11,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 | [**enrichList**](PublicEnrichmentApi.md#enrichList) | **POST** /api/v2/enrichment/bulk | Enrich a whole lead list |
 | [**enrichPerson**](PublicEnrichmentApi.md#enrichPerson) | **POST** /api/v2/enrichment/person | Enrich a single person |
 | [**enrichmentStatus**](PublicEnrichmentApi.md#enrichmentStatus) | **GET** /api/v2/enrichment/status/{workflow_id} | Poll an enrichment workflow |
+| [**reversePhoneLookup**](PublicEnrichmentApi.md#reversePhoneLookup) | **POST** /api/v2/enrichment/reverse-phone | Find the person behind a phone number |
 
 
 <a id="batchCompaniesLookup"></a>
@@ -535,6 +536,82 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Request failed validation. |  -  |
+| **400** | Bad request. |  -  |
+| **401** | Authentication required or invalid. |  -  |
+| **403** | Permission denied or feature not enabled. |  -  |
+| **404** | Resource not found. |  -  |
+| **409** | Resource conflict. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
+| **500** | Internal error. |  -  |
+| **502** | Upstream provider error. |  -  |
+
+<a id="reversePhoneLookup"></a>
+# **reversePhoneLookup**
+> ReversePhoneResponse reversePhoneLookup(reversePhoneRequest)
+
+Find the person behind a phone number
+
+Resolve one phone number to a person and import them into a list.  The same lookup as the portal&#39;s Reverse Phone Lookup: 2 credits, charged only on a match (a miss is free). &#x60;already_in_list&#x60; means the person was already on the list. A provider outage is a 503, never a &#x60;no_match&#x60;. The list must be editable by the caller. Requires &#x60;enrich:write&#x60;.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
+
+### Example
+```java
+// Import classes:
+import ai.cleanlist.client.ApiClient;
+import ai.cleanlist.client.ApiException;
+import ai.cleanlist.client.Configuration;
+import ai.cleanlist.client.auth.*;
+import ai.cleanlist.client.models.*;
+import ai.cleanlist.client.api.PublicEnrichmentApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.cleanlist.ai");
+    
+    // Configure HTTP bearer authorization: HTTPBearer
+    HttpBearerAuth HTTPBearer = (HttpBearerAuth) defaultClient.getAuthentication("HTTPBearer");
+    HTTPBearer.setBearerToken("BEARER TOKEN");
+
+    PublicEnrichmentApi apiInstance = new PublicEnrichmentApi(defaultClient);
+    ReversePhoneRequest reversePhoneRequest = new ReversePhoneRequest(); // ReversePhoneRequest | 
+    try {
+      ReversePhoneResponse result = apiInstance.reversePhoneLookup(reversePhoneRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling PublicEnrichmentApi#reversePhoneLookup");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **reversePhoneRequest** | [**ReversePhoneRequest**](ReversePhoneRequest.md)|  | |
+
+### Return type
+
+[**ReversePhoneResponse**](ReversePhoneResponse.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

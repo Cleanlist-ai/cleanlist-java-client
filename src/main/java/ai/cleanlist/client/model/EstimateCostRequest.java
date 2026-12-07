@@ -214,6 +214,11 @@ public class EstimateCostRequest {
   @javax.annotation.Nullable
   private List<String> fields;
 
+  public static final String SERIALIZED_NAME_RECORDS_ONLY = "records_only";
+  @SerializedName(SERIALIZED_NAME_RECORDS_ONLY)
+  @javax.annotation.Nullable
+  private Boolean recordsOnly = false;
+
   public static final String SERIALIZED_NAME_ENTITY_IDS = "entity_ids";
   @SerializedName(SERIALIZED_NAME_ENTITY_IDS)
   @javax.annotation.Nullable
@@ -662,6 +667,25 @@ public class EstimateCostRequest {
   }
 
 
+  public EstimateCostRequest recordsOnly(@javax.annotation.Nullable Boolean recordsOnly) {
+    this.recordsOnly = recordsOnly;
+    return this;
+  }
+
+  /**
+   * Person enrichments only (&#x60;enrich_person&#x60;, &#x60;enrich_list&#x60;, &#x60;add_person_enrichments&#x60;, &#x60;batch_people_lookup&#x60;, &#x60;bulk_import_csv&#x60;): price a run that uses monthly records and never credits. Costs and holds 0, and the quote only starts a run sent with &#x60;records_only: true&#x60;.
+   * @return recordsOnly
+   */
+  @javax.annotation.Nullable
+  public Boolean getRecordsOnly() {
+    return recordsOnly;
+  }
+
+  public void setRecordsOnly(@javax.annotation.Nullable Boolean recordsOnly) {
+    this.recordsOnly = recordsOnly;
+  }
+
+
   public EstimateCostRequest entityIds(@javax.annotation.Nullable List<String> entityIds) {
     this.entityIds = entityIds;
     return this;
@@ -821,6 +845,7 @@ public class EstimateCostRequest {
         Objects.equals(this.taskId, estimateCostRequest.taskId) &&
         Objects.equals(this.dataPoints, estimateCostRequest.dataPoints) &&
         Objects.equals(this.fields, estimateCostRequest.fields) &&
+        Objects.equals(this.recordsOnly, estimateCostRequest.recordsOnly) &&
         Objects.equals(this.entityIds, estimateCostRequest.entityIds) &&
         Objects.equals(this.agentId, estimateCostRequest.agentId) &&
         Objects.equals(this.playbookId, estimateCostRequest.playbookId) &&
@@ -834,7 +859,7 @@ public class EstimateCostRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(tool, listId, filters, rowCount, scope, agentType, columnName, prompt, templateId, leadScope, maxRows, overwrite, includePhone, provider, subAction, campaignId, fieldMapping, enrichmentType, taskId, dataPoints, fields, entityIds, agentId, playbookId, extra, additionalProperties);
+    return Objects.hash(tool, listId, filters, rowCount, scope, agentType, columnName, prompt, templateId, leadScope, maxRows, overwrite, includePhone, provider, subAction, campaignId, fieldMapping, enrichmentType, taskId, dataPoints, fields, recordsOnly, entityIds, agentId, playbookId, extra, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -869,6 +894,7 @@ public class EstimateCostRequest {
     sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
     sb.append("    dataPoints: ").append(toIndentedString(dataPoints)).append("\n");
     sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
+    sb.append("    recordsOnly: ").append(toIndentedString(recordsOnly)).append("\n");
     sb.append("    entityIds: ").append(toIndentedString(entityIds)).append("\n");
     sb.append("    agentId: ").append(toIndentedString(agentId)).append("\n");
     sb.append("    playbookId: ").append(toIndentedString(playbookId)).append("\n");
@@ -895,7 +921,7 @@ public class EstimateCostRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("tool", "list_id", "filters", "row_count", "scope", "agent_type", "column_name", "prompt", "template_id", "lead_scope", "max_rows", "overwrite", "include_phone", "provider", "sub_action", "campaign_id", "field_mapping", "enrichment_type", "task_id", "data_points", "fields", "entity_ids", "agent_id", "playbook_id", "extra"));
+    openapiFields = new HashSet<String>(Arrays.asList("tool", "list_id", "filters", "row_count", "scope", "agent_type", "column_name", "prompt", "template_id", "lead_scope", "max_rows", "overwrite", "include_phone", "provider", "sub_action", "campaign_id", "field_mapping", "enrichment_type", "task_id", "data_points", "fields", "records_only", "entity_ids", "agent_id", "playbook_id", "extra"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("tool"));
