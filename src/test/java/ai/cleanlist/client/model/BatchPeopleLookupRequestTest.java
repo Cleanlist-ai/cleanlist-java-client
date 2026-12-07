@@ -72,4 +72,12 @@ public class BatchPeopleLookupRequestTest {
         // TODO: test leadListId
     }
 
+    /**
+     * Test the property 'recordsOnly'
+     */
+    @Test
+    public void recordsOnlyTest() {
+        // TODO: test recordsOnly
+    }
+
 }

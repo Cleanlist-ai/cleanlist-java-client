@@ -24,7 +24,9 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -209,6 +211,14 @@ public class WorkflowStatusResponseTest {
     @Test
     public void resultsNextOffsetTest() {
         // TODO: test resultsNextOffset
+    }
+
+    /**
+     * Test the property 'outcomes'
+     */
+    @Test
+    public void outcomesTest() {
+        // TODO: test outcomes
     }
 
     /**

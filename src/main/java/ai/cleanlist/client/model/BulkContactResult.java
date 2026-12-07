@@ -74,6 +74,70 @@ public class BulkContactResult {
   @javax.annotation.Nullable
   private LeadRow lead;
 
+  public static final String SERIALIZED_NAME_INPUT = "input";
+  @SerializedName(SERIALIZED_NAME_INPUT)
+  @javax.annotation.Nullable
+  private Object input;
+
+  /**
+   * Gets or Sets outcome
+   */
+  @JsonAdapter(OutcomeEnum.Adapter.class)
+  public enum OutcomeEnum {
+    FOUND("found"),
+    
+    NOT_FOUND("not_found"),
+    
+    NOT_IDENTIFIED("not_identified");
+
+    private String value;
+
+    OutcomeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static OutcomeEnum fromValue(String value) {
+      for (OutcomeEnum b : OutcomeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<OutcomeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final OutcomeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public OutcomeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return OutcomeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OutcomeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_OUTCOME = "outcome";
+  @SerializedName(SERIALIZED_NAME_OUTCOME)
+  @javax.annotation.Nullable
+  private OutcomeEnum outcome;
+
   public BulkContactResult() {
   }
 
@@ -152,6 +216,44 @@ public class BulkContactResult {
     this.lead = lead;
   }
 
+
+  public BulkContactResult input(@javax.annotation.Nullable Object input) {
+    this.input = input;
+    return this;
+  }
+
+  /**
+   * Get input
+   * @return input
+   */
+  @javax.annotation.Nullable
+  public Object getInput() {
+    return input;
+  }
+
+  public void setInput(@javax.annotation.Nullable Object input) {
+    this.input = input;
+  }
+
+
+  public BulkContactResult outcome(@javax.annotation.Nullable OutcomeEnum outcome) {
+    this.outcome = outcome;
+    return this;
+  }
+
+  /**
+   * Get outcome
+   * @return outcome
+   */
+  @javax.annotation.Nullable
+  public OutcomeEnum getOutcome() {
+    return outcome;
+  }
+
+  public void setOutcome(@javax.annotation.Nullable OutcomeEnum outcome) {
+    this.outcome = outcome;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -210,7 +312,9 @@ public class BulkContactResult {
     return Objects.equals(this.index, bulkContactResult.index) &&
         Objects.equals(this.status, bulkContactResult.status) &&
         Objects.equals(this.failureClass, bulkContactResult.failureClass) &&
-        Objects.equals(this.lead, bulkContactResult.lead)&&
+        Objects.equals(this.lead, bulkContactResult.lead) &&
+        Objects.equals(this.input, bulkContactResult.input) &&
+        Objects.equals(this.outcome, bulkContactResult.outcome)&&
         Objects.equals(this.additionalProperties, bulkContactResult.additionalProperties);
   }
 
@@ -220,7 +324,7 @@ public class BulkContactResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(index, status, failureClass, lead, additionalProperties);
+    return Objects.hash(index, status, failureClass, lead, input, outcome, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -238,6 +342,8 @@ public class BulkContactResult {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    failureClass: ").append(toIndentedString(failureClass)).append("\n");
     sb.append("    lead: ").append(toIndentedString(lead)).append("\n");
+    sb.append("    input: ").append(toIndentedString(input)).append("\n");
+    sb.append("    outcome: ").append(toIndentedString(outcome)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -260,7 +366,7 @@ public class BulkContactResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("index", "status", "failure_class", "lead"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "status", "failure_class", "lead", "input", "outcome"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index", "status"));
@@ -295,6 +401,13 @@ public class BulkContactResult {
       // validate the optional field `lead`
       if (jsonObj.get("lead") != null && !jsonObj.get("lead").isJsonNull()) {
         LeadRow.validateJsonElement(jsonObj.get("lead"));
+      }
+      if ((jsonObj.get("outcome") != null && !jsonObj.get("outcome").isJsonNull()) && !jsonObj.get("outcome").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `outcome` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outcome").toString()));
+      }
+      // validate the optional field `outcome`
+      if (jsonObj.get("outcome") != null && !jsonObj.get("outcome").isJsonNull()) {
+        OutcomeEnum.validateJsonElement(jsonObj.get("outcome"));
       }
   }
 

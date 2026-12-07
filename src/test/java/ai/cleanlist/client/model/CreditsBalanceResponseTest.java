@@ -19,6 +19,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
@@ -92,6 +93,30 @@ public class CreditsBalanceResponseTest {
     @Test
     public void creditsTest() {
         // TODO: test credits
+    }
+
+    /**
+     * Test the property 'monthlyCredits'
+     */
+    @Test
+    public void monthlyCreditsTest() {
+        // TODO: test monthlyCredits
+    }
+
+    /**
+     * Test the property 'nextRefillAt'
+     */
+    @Test
+    public void nextRefillAtTest() {
+        // TODO: test nextRefillAt
+    }
+
+    /**
+     * Test the property 'creditsExpiringAtRefill'
+     */
+    @Test
+    public void creditsExpiringAtRefillTest() {
+        // TODO: test creditsExpiringAtRefill
     }
 
 }

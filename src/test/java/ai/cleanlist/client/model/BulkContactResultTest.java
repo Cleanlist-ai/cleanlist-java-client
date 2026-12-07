@@ -71,4 +71,20 @@ public class BulkContactResultTest {
         // TODO: test lead
     }
 
+    /**
+     * Test the property 'input'
+     */
+    @Test
+    public void inputTest() {
+        // TODO: test input
+    }
+
+    /**
+     * Test the property 'outcome'
+     */
+    @Test
+    public void outcomeTest() {
+        // TODO: test outcome
+    }
+
 }

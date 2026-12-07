@@ -24,7 +24,8 @@
 |**results** | [**List&lt;PeopleSearchResultRow&gt;**](PeopleSearchResultRow.md) |  |  |
 |**total** | **Integer** |  |  |
 |**cursor** | **String** |  |  [optional] |
-|**creditsCharged** | **BigDecimal** | Credits this page cost: 0 unless the org has a per-row search price. |  |
+|**creditsCharged** | **BigDecimal** | Credits this page cost: the org&#39;s per-row search price if it has one, plus the credits a page past the records allowance costs. |  |
+|**searchMeter** | **List&lt;Object&gt;** |  |  [optional] |
 |**truncationWarning** | **String** |  |  [optional] |
 
 

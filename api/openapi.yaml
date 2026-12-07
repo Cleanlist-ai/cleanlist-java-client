@@ -2429,6 +2429,103 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /api/v2/enrichment/reverse-phone:
+    post:
+      description: |-
+        Resolve one phone number to a person and import them into a list.
+
+        The same lookup as the portal's Reverse Phone Lookup: 2 credits, charged
+        only on a match (a miss is free). `already_in_list` means the person was
+        already on the list. A provider outage is a 503, never a `no_match`. The
+        list must be editable by the caller. Requires `enrich:write`.
+
+        **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+
+        **Required scope:** `enrich:write`
+      operationId: reverse_phone_lookup
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReversePhoneRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReversePhoneResponse"
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Request failed validation.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Bad request.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Authentication required or invalid.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Permission denied or feature not enabled.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Resource not found.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Resource conflict.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Rate limited. Wait the seconds in the Retry-After header.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Internal error.
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Upstream provider error.
+      security:
+      - HTTPBearer:
+        - enrich:write
+      summary: Find the person behind a phone number
+      tags:
+      - Public Enrichment
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /api/v2/enrichment/company:
     post:
       description: |-
@@ -8925,7 +9022,7 @@ components:
       - total_rows
       title: BatchLookupResponse
     BatchPeopleLookupRequest:
-      additionalProperties: false
+      additionalProperties: {}
       example:
         fields:
         - email
@@ -8962,6 +9059,17 @@ components:
         lead_list_id:
           nullable: true
           type: string
+        records_only:
+          default: false
+          description: "Use your monthly records only, never credits, even with Premium\
+            \ sources on. Anyone our own data doesn't have comes back not found, and\
+            \ so does anyone past your records allowance. Holds 0 credits and skips\
+            \ the phone line type check. Columns set to run automatically on the list\
+            \ still run and charge as usual. Needs a plan with monthly records. A\
+            \ quote must be estimated with the same value. `fields` must include `email`\
+            \ or `phone`."
+          title: Records Only
+          type: boolean
       required:
       - fields
       - items
@@ -9062,6 +9170,17 @@ components:
           type: string
         lead:
           $ref: "#/components/schemas/LeadRow"
+        input:
+          additionalProperties: false
+          nullable: true
+          type: object
+        outcome:
+          enum:
+          - found
+          - not_found
+          - not_identified
+          nullable: true
+          type: string
       required:
       - index
       - status
@@ -9312,6 +9431,7 @@ components:
           description: "Each company: company_id, name, domain, linkedin_url and technologies."
           items:
             additionalProperties: false
+            nullable: true
             type: object
           type: array
         count:
@@ -10705,14 +10825,17 @@ components:
     CreditsBalanceResponse:
       additionalProperties: false
       description: |-
-        Minimal balance shape. The MCP `check_credits` description tells
-        the agent to direct the user to billing for plan/renewal info, so
-        we deliberately don't ship plan_slug / renew_at here even though
-        callers might want them — keep the contract tight.
+        The balance, and on an AppSumo deal when its monthly credits next
+        refill and how many of the balance expire then, so an agent can plan
+        spend around the refill.
       example:
-        agent_instructions: "You have 4,820 credits remaining. Enrichment costs 1-11\
-          \ credits per lead depending on scope."
+        agent_instructions: "Balance: 4820 credits. You're good. Next refill: 5000\
+          \ credits on 2026-12-28 at 08:00 UTC. Unspent monthly credits (1512 now)\
+          \ expire then; purchased and one-time credits carry over."
         credits: 4820
+        credits_expiring_at_refill: 1512
+        monthly_credits: 5000
+        next_refill_at: 2026-12-28T08:00:00Z
         organization_id: org_2abcRevenueLabs
         task_id: task_9f2c1a
         timestamp_ms: 1751404800000
@@ -10740,6 +10863,16 @@ components:
           description: Current spendable credit balance for the organization (`organizations.credits_count`).
             Whole credits; never negative.
           title: Credits
+          type: integer
+        monthly_credits:
+          nullable: true
+          type: integer
+        next_refill_at:
+          format: date-time
+          nullable: true
+          type: string
+        credits_expiring_at_refill:
+          nullable: true
           type: integer
       required:
       - credits
@@ -10859,6 +10992,16 @@ components:
           - gb
           nullable: true
           type: string
+        records_only:
+          default: false
+          description: "Use your monthly records only, never credits, even with Premium\
+            \ sources on. Anyone our own data doesn't have comes back not found, and\
+            \ so does anyone past your records allowance. Holds 0 credits and skips\
+            \ the phone line type check. Columns set to run automatically on the list\
+            \ still run and charge as usual. Needs a plan with monthly records. A\
+            \ quote must be estimated with the same value."
+          title: Records Only
+          type: boolean
         quote_id:
           nullable: true
           type: string
@@ -11226,7 +11369,7 @@ components:
       - status
       title: EnrichByTaskEntityResult
     EnrichByTaskRequest:
-      additionalProperties: false
+      additionalProperties: {}
       example:
         data_points:
         - Email
@@ -11250,6 +11393,7 @@ components:
             \ Domain. Must match the task's entity type. For person cohorts, Email+Phone\
             \ → 'full', Phone → 'phone_only', else 'partial'."
           items:
+            nullable: true
             type: string
           minItems: 1
           type: array
@@ -11270,6 +11414,16 @@ components:
           - gb
           nullable: true
           type: string
+        records_only:
+          default: false
+          description: "Use your monthly records only, never credits, even with Premium\
+            \ sources on. Anyone our own data doesn't have comes back not found, and\
+            \ so does anyone past your records allowance. Holds 0 credits and skips\
+            \ the phone line type check. Columns set to run automatically on the list\
+            \ still run and charge as usual. Needs a plan with monthly records. A\
+            \ quote must be estimated with the same value. Person tasks only."
+          title: Records Only
+          type: boolean
       required:
       - data_points
       - task_id
@@ -11469,6 +11623,16 @@ components:
           - gb
           nullable: true
           type: string
+        records_only:
+          default: false
+          description: "Use your monthly records only, never credits, even with Premium\
+            \ sources on. Anyone our own data doesn't have comes back not found, and\
+            \ so does anyone past your records allowance. Holds 0 credits and skips\
+            \ the phone line type check. Columns set to run automatically on the list\
+            \ still run and charge as usual. Needs a plan with monthly records. A\
+            \ quote must be estimated with the same value."
+          title: Records Only
+          type: boolean
       required:
       - list_id
       - quote_id
@@ -11607,6 +11771,16 @@ components:
           - gb
           nullable: true
           type: string
+        records_only:
+          default: false
+          description: "Use your monthly records only, never credits, even with Premium\
+            \ sources on. Anyone our own data doesn't have comes back not found, and\
+            \ so does anyone past your records allowance. Holds 0 credits and skips\
+            \ the phone line type check. Columns set to run automatically on the list\
+            \ still run and charge as usual. Needs a plan with monthly records. A\
+            \ quote must be estimated with the same value."
+          title: Records Only
+          type: boolean
       required:
       - lead_list_id
       title: EnrichPersonRequest
@@ -11763,6 +11937,14 @@ components:
             type: string
           nullable: true
           type: array
+        records_only:
+          default: false
+          description: "Person enrichments only (`enrich_person`, `enrich_list`, `add_person_enrichments`,\
+            \ `batch_people_lookup`, `bulk_import_csv`): price a run that uses monthly\
+            \ records and never credits. Costs and holds 0, and the quote only starts\
+            \ a run sent with `records_only: true`."
+          title: Records Only
+          type: boolean
         entity_ids:
           items:
             type: string
@@ -11833,8 +12015,11 @@ components:
           description: The organization's current credit balance at estimate time.
           title: Available Credits
           type: integer
+        credits_to_hold:
+          nullable: true
+          type: integer
         sufficient:
-          description: True when `available_credits >= estimated_cost`. False signals
+          description: True when `available_credits >= credits_to_hold`. False signals
             the org must top up at billing before the operation can run.
           title: Sufficient
           type: boolean
@@ -14613,6 +14798,9 @@ components:
         criteria_applied: "{}"
         company_criteria_applied: "{}"
         message: message
+        search_meter:
+        - "{}"
+        - "{}"
         presentation:
           entity_kind: person
           shown: 0
@@ -14902,10 +15090,16 @@ components:
           nullable: true
           type: string
         credits_charged:
-          description: "Credits this page cost: 0 unless the org has a per-row search\
-            \ price."
+          description: "Credits this page cost: the org's per-row search price if\
+            \ it has one, plus the credits a page past the records allowance costs."
           title: Credits Charged
           type: number
+        search_meter:
+          items:
+            additionalProperties: false
+            type: object
+          nullable: true
+          type: array
         truncation_warning:
           nullable: true
           type: string
@@ -15739,6 +15933,42 @@ components:
       required:
       - logs
       title: RequestLogsResponse
+    ReversePhoneRequest:
+      example:
+        phone: phone
+        lead_list_id: lead_list_id
+      properties:
+        phone:
+          description: The phone number. One without a country code reads as US.
+          title: Phone
+          type: string
+        lead_list_id:
+          description: The list the matched lead lands in.
+          title: Lead List Id
+          type: string
+      required:
+      - lead_list_id
+      - phone
+      title: ReversePhoneRequest
+    ReversePhoneResponse:
+      example:
+        linkedin_url: linkedin_url
+        lead_id: lead_id
+        status: status
+      properties:
+        status:
+          description: imported | no_match | already_in_list
+          title: Status
+          type: string
+        lead_id:
+          nullable: true
+          type: string
+        linkedin_url:
+          nullable: true
+          type: string
+      required:
+      - status
+      title: ReversePhoneResponse
     RunDetailDto:
       example:
         waiting:
@@ -17514,6 +17744,10 @@ components:
         results_next_offset:
           nullable: true
           type: integer
+        outcomes:
+          additionalProperties:
+            type: integer
+          nullable: true
         credits_charged:
           nullable: true
           type: number

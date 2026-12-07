@@ -21,6 +21,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -49,7 +50,7 @@ import java.util.Locale;
 import ai.cleanlist.client.JSON;
 
 /**
- * Minimal balance shape. The MCP &#x60;check_credits&#x60; description tells the agent to direct the user to billing for plan/renewal info, so we deliberately don&#39;t ship plan_slug / renew_at here even though callers might want them — keep the contract tight.
+ * The balance, and on an AppSumo deal when its monthly credits next refill and how many of the balance expire then, so an agent can plan spend around the refill.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.17.0")
 public class CreditsBalanceResponse {
@@ -87,6 +88,21 @@ public class CreditsBalanceResponse {
   @SerializedName(SERIALIZED_NAME_CREDITS)
   @javax.annotation.Nonnull
   private Integer credits;
+
+  public static final String SERIALIZED_NAME_MONTHLY_CREDITS = "monthly_credits";
+  @SerializedName(SERIALIZED_NAME_MONTHLY_CREDITS)
+  @javax.annotation.Nullable
+  private Integer monthlyCredits;
+
+  public static final String SERIALIZED_NAME_NEXT_REFILL_AT = "next_refill_at";
+  @SerializedName(SERIALIZED_NAME_NEXT_REFILL_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime nextRefillAt;
+
+  public static final String SERIALIZED_NAME_CREDITS_EXPIRING_AT_REFILL = "credits_expiring_at_refill";
+  @SerializedName(SERIALIZED_NAME_CREDITS_EXPIRING_AT_REFILL)
+  @javax.annotation.Nullable
+  private Integer creditsExpiringAtRefill;
 
   public CreditsBalanceResponse() {
   }
@@ -224,6 +240,63 @@ public class CreditsBalanceResponse {
   }
 
 
+  public CreditsBalanceResponse monthlyCredits(@javax.annotation.Nullable Integer monthlyCredits) {
+    this.monthlyCredits = monthlyCredits;
+    return this;
+  }
+
+  /**
+   * Get monthlyCredits
+   * @return monthlyCredits
+   */
+  @javax.annotation.Nullable
+  public Integer getMonthlyCredits() {
+    return monthlyCredits;
+  }
+
+  public void setMonthlyCredits(@javax.annotation.Nullable Integer monthlyCredits) {
+    this.monthlyCredits = monthlyCredits;
+  }
+
+
+  public CreditsBalanceResponse nextRefillAt(@javax.annotation.Nullable OffsetDateTime nextRefillAt) {
+    this.nextRefillAt = nextRefillAt;
+    return this;
+  }
+
+  /**
+   * Get nextRefillAt
+   * @return nextRefillAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getNextRefillAt() {
+    return nextRefillAt;
+  }
+
+  public void setNextRefillAt(@javax.annotation.Nullable OffsetDateTime nextRefillAt) {
+    this.nextRefillAt = nextRefillAt;
+  }
+
+
+  public CreditsBalanceResponse creditsExpiringAtRefill(@javax.annotation.Nullable Integer creditsExpiringAtRefill) {
+    this.creditsExpiringAtRefill = creditsExpiringAtRefill;
+    return this;
+  }
+
+  /**
+   * Get creditsExpiringAtRefill
+   * @return creditsExpiringAtRefill
+   */
+  @javax.annotation.Nullable
+  public Integer getCreditsExpiringAtRefill() {
+    return creditsExpiringAtRefill;
+  }
+
+  public void setCreditsExpiringAtRefill(@javax.annotation.Nullable Integer creditsExpiringAtRefill) {
+    this.creditsExpiringAtRefill = creditsExpiringAtRefill;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -240,7 +313,10 @@ public class CreditsBalanceResponse {
         Objects.equals(this.usage, creditsBalanceResponse.usage) &&
         Objects.equals(this.message, creditsBalanceResponse.message) &&
         Objects.equals(this.organizationId, creditsBalanceResponse.organizationId) &&
-        Objects.equals(this.credits, creditsBalanceResponse.credits);
+        Objects.equals(this.credits, creditsBalanceResponse.credits) &&
+        Objects.equals(this.monthlyCredits, creditsBalanceResponse.monthlyCredits) &&
+        Objects.equals(this.nextRefillAt, creditsBalanceResponse.nextRefillAt) &&
+        Objects.equals(this.creditsExpiringAtRefill, creditsBalanceResponse.creditsExpiringAtRefill);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -249,7 +325,7 @@ public class CreditsBalanceResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(taskId, timestampMs, agentInstructions, usage, message, organizationId, credits);
+    return Objects.hash(taskId, timestampMs, agentInstructions, usage, message, organizationId, credits, monthlyCredits, nextRefillAt, creditsExpiringAtRefill);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -270,6 +346,9 @@ public class CreditsBalanceResponse {
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    organizationId: ").append(toIndentedString(organizationId)).append("\n");
     sb.append("    credits: ").append(toIndentedString(credits)).append("\n");
+    sb.append("    monthlyCredits: ").append(toIndentedString(monthlyCredits)).append("\n");
+    sb.append("    nextRefillAt: ").append(toIndentedString(nextRefillAt)).append("\n");
+    sb.append("    creditsExpiringAtRefill: ").append(toIndentedString(creditsExpiringAtRefill)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -291,7 +370,7 @@ public class CreditsBalanceResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("task_id", "timestamp_ms", "agent_instructions", "usage", "message", "organization_id", "credits"));
+    openapiFields = new HashSet<String>(Arrays.asList("task_id", "timestamp_ms", "agent_instructions", "usage", "message", "organization_id", "credits", "monthly_credits", "next_refill_at", "credits_expiring_at_refill"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("organization_id", "credits"));

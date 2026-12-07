@@ -26,6 +26,8 @@ import ai.cleanlist.client.model.EnrichListResponse;
 import ai.cleanlist.client.model.EnrichPersonRequest;
 import ai.cleanlist.client.model.EnrichPersonResponse;
 import ai.cleanlist.client.model.PublicApiError;
+import ai.cleanlist.client.model.ReversePhoneRequest;
+import ai.cleanlist.client.model.ReversePhoneResponse;
 import ai.cleanlist.client.model.WorkflowStatusResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -141,6 +143,20 @@ public class PublicEnrichmentApiTest {
         Integer resultsOffset = null;
         Integer resultsLimit = null;
         WorkflowStatusResponse response = api.enrichmentStatus(workflowId, includeResults, resultsOffset, resultsLimit);
+        // TODO: test validations
+    }
+
+    /**
+     * Find the person behind a phone number
+     *
+     * Resolve one phone number to a person and import them into a list.  The same lookup as the portal&#39;s Reverse Phone Lookup: 2 credits, charged only on a match (a miss is free). &#x60;already_in_list&#x60; means the person was already on the list. A provider outage is a 503, never a &#x60;no_match&#x60;. The list must be editable by the caller. Requires &#x60;enrich:write&#x60;.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void reversePhoneLookupTest() throws ApiException {
+        ReversePhoneRequest reversePhoneRequest = null;
+        ReversePhoneResponse response = api.reversePhoneLookup(reversePhoneRequest);
         // TODO: test validations
     }
 

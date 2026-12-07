@@ -143,4 +143,12 @@ public class EnrichPersonRequestTest {
         // TODO: test phoneWaterfall
     }
 
+    /**
+     * Test the property 'recordsOnly'
+     */
+    @Test
+    public void recordsOnlyTest() {
+        // TODO: test recordsOnly
+    }
+
 }

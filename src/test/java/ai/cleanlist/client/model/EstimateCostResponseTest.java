@@ -105,6 +105,14 @@ public class EstimateCostResponseTest {
     }
 
     /**
+     * Test the property 'creditsToHold'
+     */
+    @Test
+    public void creditsToHoldTest() {
+        // TODO: test creditsToHold
+    }
+
+    /**
      * Test the property 'sufficient'
      */
     @Test

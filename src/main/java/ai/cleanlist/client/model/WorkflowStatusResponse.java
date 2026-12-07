@@ -26,7 +26,9 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -214,6 +216,11 @@ public class WorkflowStatusResponse {
   @SerializedName(SERIALIZED_NAME_RESULTS_NEXT_OFFSET)
   @javax.annotation.Nullable
   private Integer resultsNextOffset;
+
+  public static final String SERIALIZED_NAME_OUTCOMES = "outcomes";
+  @SerializedName(SERIALIZED_NAME_OUTCOMES)
+  @javax.annotation.Nullable
+  private Map<String, Integer> outcomes;
 
   public static final String SERIALIZED_NAME_CREDITS_CHARGED = "credits_charged";
   @SerializedName(SERIALIZED_NAME_CREDITS_CHARGED)
@@ -635,6 +642,33 @@ public class WorkflowStatusResponse {
   }
 
 
+  public WorkflowStatusResponse outcomes(@javax.annotation.Nullable Map<String, Integer> outcomes) {
+    this.outcomes = outcomes;
+    return this;
+  }
+
+  public WorkflowStatusResponse putOutcomesItem(String key, Integer outcomesItem) {
+    if (this.outcomes == null) {
+      this.outcomes = new HashMap<>();
+    }
+    this.outcomes.put(key, outcomesItem);
+    return this;
+  }
+
+  /**
+   * Get outcomes
+   * @return outcomes
+   */
+  @javax.annotation.Nullable
+  public Map<String, Integer> getOutcomes() {
+    return outcomes;
+  }
+
+  public void setOutcomes(@javax.annotation.Nullable Map<String, Integer> outcomes) {
+    this.outcomes = outcomes;
+  }
+
+
   public WorkflowStatusResponse creditsCharged(@javax.annotation.Nullable BigDecimal creditsCharged) {
     this.creditsCharged = creditsCharged;
     return this;
@@ -748,6 +782,7 @@ public class WorkflowStatusResponse {
         Objects.equals(this.result, workflowStatusResponse.result) &&
         Objects.equals(this.results, workflowStatusResponse.results) &&
         Objects.equals(this.resultsNextOffset, workflowStatusResponse.resultsNextOffset) &&
+        Objects.equals(this.outcomes, workflowStatusResponse.outcomes) &&
         Objects.equals(this.creditsCharged, workflowStatusResponse.creditsCharged) &&
         Objects.equals(this.creditsRefunded, workflowStatusResponse.creditsRefunded)&&
         Objects.equals(this.additionalProperties, workflowStatusResponse.additionalProperties);
@@ -759,7 +794,7 @@ public class WorkflowStatusResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(taskId, timestampMs, agentInstructions, usage, message, workflowId, status, progress, total, processed, completed, failed, optedOut, enrichmentType, leadListId, summary, refundStatus, refundMessage, result, results, resultsNextOffset, creditsCharged, creditsRefunded, additionalProperties);
+    return Objects.hash(taskId, timestampMs, agentInstructions, usage, message, workflowId, status, progress, total, processed, completed, failed, optedOut, enrichmentType, leadListId, summary, refundStatus, refundMessage, result, results, resultsNextOffset, outcomes, creditsCharged, creditsRefunded, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -794,6 +829,7 @@ public class WorkflowStatusResponse {
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    results: ").append(toIndentedString(results)).append("\n");
     sb.append("    resultsNextOffset: ").append(toIndentedString(resultsNextOffset)).append("\n");
+    sb.append("    outcomes: ").append(toIndentedString(outcomes)).append("\n");
     sb.append("    creditsCharged: ").append(toIndentedString(creditsCharged)).append("\n");
     sb.append("    creditsRefunded: ").append(toIndentedString(creditsRefunded)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -818,7 +854,7 @@ public class WorkflowStatusResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("task_id", "timestamp_ms", "agent_instructions", "usage", "message", "workflow_id", "status", "progress", "total", "processed", "completed", "failed", "opted_out", "enrichment_type", "lead_list_id", "summary", "refund_status", "refund_message", "result", "results", "results_next_offset", "credits_charged", "credits_refunded"));
+    openapiFields = new HashSet<String>(Arrays.asList("task_id", "timestamp_ms", "agent_instructions", "usage", "message", "workflow_id", "status", "progress", "total", "processed", "completed", "failed", "opted_out", "enrichment_type", "lead_list_id", "summary", "refund_status", "refund_message", "result", "results", "results_next_offset", "outcomes", "credits_charged", "credits_refunded"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("workflow_id", "status"));
