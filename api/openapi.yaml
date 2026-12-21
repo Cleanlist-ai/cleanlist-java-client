@@ -10301,6 +10301,7 @@ components:
           - neverHeldTitles
           - neverHeldTitles
           profileUpdatedAfter: ""
+          hideFakeProfiles: false
           industriesExclude:
           - industriesExclude
           - industriesExclude
@@ -13980,6 +13981,7 @@ components:
         - neverHeldTitles
         - neverHeldTitles
         profileUpdatedAfter: ""
+        hideFakeProfiles: false
         industriesExclude:
         - industriesExclude
         - industriesExclude
@@ -14219,6 +14221,12 @@ components:
           default: false
           description: Only people who changed jobs recently.
           title: Recentlychangedjobs
+          type: boolean
+        hideFakeProfiles:
+          default: false
+          description: Leave out profiles judged probably or clearly fabricated; profiles
+            with no verdict stay.
+          title: Hidefakeprofiles
           type: boolean
         currentCompanyLinkedInUrls:
           description: Current employer LinkedIn company URLs; ORed with domains and
@@ -14556,6 +14564,7 @@ components:
           - neverHeldTitles
           - neverHeldTitles
           profileUpdatedAfter: ""
+          hideFakeProfiles: false
           industriesExclude:
           - industriesExclude
           - industriesExclude
