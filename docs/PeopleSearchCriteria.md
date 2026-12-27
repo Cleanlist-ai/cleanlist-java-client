@@ -44,6 +44,7 @@
 |**pastTitles** | **List&lt;String&gt;** | Past job titles, substring matched. |  [optional] |
 |**yearsAtCompany** | **String** | Years in the current role bucket: 0-1, 1-2, 2-5, 5-10 or 10+. |  [optional] |
 |**recentlyChangedJobs** | **Boolean** | Only people who changed jobs recently. |  [optional] |
+|**hideFakeProfiles** | **Boolean** | Leave out profiles judged probably or clearly fabricated; profiles with no verdict stay. |  [optional] |
 |**currentCompanyLinkedInUrls** | **List&lt;String&gt;** | Current employer LinkedIn company URLs; ORed with domains and names. |  [optional] |
 |**currentCompanyDomains** | **List&lt;String&gt;** | Current employer website domains; ORed with URLs and names. |  [optional] |
 |**currentCompanyNames** | **List&lt;String&gt;** | Current employer names; ORed with URLs and domains. |  [optional] |

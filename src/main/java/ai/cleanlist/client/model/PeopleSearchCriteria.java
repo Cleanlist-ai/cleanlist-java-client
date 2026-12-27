@@ -345,6 +345,11 @@ public class PeopleSearchCriteria {
   @javax.annotation.Nullable
   private Boolean recentlyChangedJobs = false;
 
+  public static final String SERIALIZED_NAME_HIDE_FAKE_PROFILES = "hideFakeProfiles";
+  @SerializedName(SERIALIZED_NAME_HIDE_FAKE_PROFILES)
+  @javax.annotation.Nullable
+  private Boolean hideFakeProfiles = false;
+
   public static final String SERIALIZED_NAME_CURRENT_COMPANY_LINKED_IN_URLS = "currentCompanyLinkedInUrls";
   @SerializedName(SERIALIZED_NAME_CURRENT_COMPANY_LINKED_IN_URLS)
   @javax.annotation.Nullable
@@ -1479,6 +1484,25 @@ public class PeopleSearchCriteria {
   }
 
 
+  public PeopleSearchCriteria hideFakeProfiles(@javax.annotation.Nullable Boolean hideFakeProfiles) {
+    this.hideFakeProfiles = hideFakeProfiles;
+    return this;
+  }
+
+  /**
+   * Leave out profiles judged probably or clearly fabricated; profiles with no verdict stay.
+   * @return hideFakeProfiles
+   */
+  @javax.annotation.Nullable
+  public Boolean getHideFakeProfiles() {
+    return hideFakeProfiles;
+  }
+
+  public void setHideFakeProfiles(@javax.annotation.Nullable Boolean hideFakeProfiles) {
+    this.hideFakeProfiles = hideFakeProfiles;
+  }
+
+
   public PeopleSearchCriteria currentCompanyLinkedInUrls(@javax.annotation.Nullable List<String> currentCompanyLinkedInUrls) {
     this.currentCompanyLinkedInUrls = currentCompanyLinkedInUrls;
     return this;
@@ -2340,6 +2364,7 @@ public class PeopleSearchCriteria {
         Objects.equals(this.pastTitles, peopleSearchCriteria.pastTitles) &&
         Objects.equals(this.yearsAtCompany, peopleSearchCriteria.yearsAtCompany) &&
         Objects.equals(this.recentlyChangedJobs, peopleSearchCriteria.recentlyChangedJobs) &&
+        Objects.equals(this.hideFakeProfiles, peopleSearchCriteria.hideFakeProfiles) &&
         Objects.equals(this.currentCompanyLinkedInUrls, peopleSearchCriteria.currentCompanyLinkedInUrls) &&
         Objects.equals(this.currentCompanyDomains, peopleSearchCriteria.currentCompanyDomains) &&
         Objects.equals(this.currentCompanyNames, peopleSearchCriteria.currentCompanyNames) &&
@@ -2385,7 +2410,7 @@ public class PeopleSearchCriteria {
 
   @Override
   public int hashCode() {
-    return Objects.hash(industriesInclude, industriesExclude, companySizes, seniority, jobTitlesInclude, jobTitlesExclude, jobTitleMatchType, yearsOfExperience, contactCountries, contactCountriesExclude, contactRegions, contactRegionsExclude, contactCities, contactCitiesExclude, companyCountries, companyCountriesExclude, companyRegions, companyRegionsExclude, companyCities, companyCitiesExclude, skills, connectionsMin, connectionsMax, degreeTypes, schoolNames, fieldsOfStudy, certificationKeywords, companyNameFilter, companyNameMatchType, firstName, lastName, linkedinUrls, pastCompanies, pastTitles, yearsAtCompany, recentlyChangedJobs, currentCompanyLinkedInUrls, currentCompanyDomains, currentCompanyNames, pastCompanyLinkedInUrls, functionCategoriesInclude, pastFunctionCategoriesInclude, pastSeniority, pastCompaniesRequireAll, neverWorkedAtCompanies, neverHeldTitles, followersMin, followersMax, languages, openToCards, profileUpdatedAfter, headlineContains, summaryContains, twitterHandle, titleBooleanQuery, keywordsBooleanQuery, joinedCurrentAfter, pastLeftCompanyAfter, excludeProfileUrls, excludeCompanyDomains, excludeCrmCustomers, excludeCrmActiveOpportunities, excludeCrmOwnedByMe, excludeCrmOwnedByOthers, excludeCrmOwner, excludeCrmAccountStatus, crmFilterSections, excludeInCleanlist, excludeInCleanlistListIds, companyFilterCompositeMode, geoRadius, maxResults, limitPerCompany);
+    return Objects.hash(industriesInclude, industriesExclude, companySizes, seniority, jobTitlesInclude, jobTitlesExclude, jobTitleMatchType, yearsOfExperience, contactCountries, contactCountriesExclude, contactRegions, contactRegionsExclude, contactCities, contactCitiesExclude, companyCountries, companyCountriesExclude, companyRegions, companyRegionsExclude, companyCities, companyCitiesExclude, skills, connectionsMin, connectionsMax, degreeTypes, schoolNames, fieldsOfStudy, certificationKeywords, companyNameFilter, companyNameMatchType, firstName, lastName, linkedinUrls, pastCompanies, pastTitles, yearsAtCompany, recentlyChangedJobs, hideFakeProfiles, currentCompanyLinkedInUrls, currentCompanyDomains, currentCompanyNames, pastCompanyLinkedInUrls, functionCategoriesInclude, pastFunctionCategoriesInclude, pastSeniority, pastCompaniesRequireAll, neverWorkedAtCompanies, neverHeldTitles, followersMin, followersMax, languages, openToCards, profileUpdatedAfter, headlineContains, summaryContains, twitterHandle, titleBooleanQuery, keywordsBooleanQuery, joinedCurrentAfter, pastLeftCompanyAfter, excludeProfileUrls, excludeCompanyDomains, excludeCrmCustomers, excludeCrmActiveOpportunities, excludeCrmOwnedByMe, excludeCrmOwnedByOthers, excludeCrmOwner, excludeCrmAccountStatus, crmFilterSections, excludeInCleanlist, excludeInCleanlistListIds, companyFilterCompositeMode, geoRadius, maxResults, limitPerCompany);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -2435,6 +2460,7 @@ public class PeopleSearchCriteria {
     sb.append("    pastTitles: ").append(toIndentedString(pastTitles)).append("\n");
     sb.append("    yearsAtCompany: ").append(toIndentedString(yearsAtCompany)).append("\n");
     sb.append("    recentlyChangedJobs: ").append(toIndentedString(recentlyChangedJobs)).append("\n");
+    sb.append("    hideFakeProfiles: ").append(toIndentedString(hideFakeProfiles)).append("\n");
     sb.append("    currentCompanyLinkedInUrls: ").append(toIndentedString(currentCompanyLinkedInUrls)).append("\n");
     sb.append("    currentCompanyDomains: ").append(toIndentedString(currentCompanyDomains)).append("\n");
     sb.append("    currentCompanyNames: ").append(toIndentedString(currentCompanyNames)).append("\n");
@@ -2493,7 +2519,7 @@ public class PeopleSearchCriteria {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("industriesInclude", "industriesExclude", "companySizes", "seniority", "jobTitlesInclude", "jobTitlesExclude", "jobTitleMatchType", "yearsOfExperience", "contactCountries", "contactCountriesExclude", "contactRegions", "contactRegionsExclude", "contactCities", "contactCitiesExclude", "companyCountries", "companyCountriesExclude", "companyRegions", "companyRegionsExclude", "companyCities", "companyCitiesExclude", "skills", "connectionsMin", "connectionsMax", "degreeTypes", "schoolNames", "fieldsOfStudy", "certificationKeywords", "companyNameFilter", "companyNameMatchType", "firstName", "lastName", "linkedinUrls", "pastCompanies", "pastTitles", "yearsAtCompany", "recentlyChangedJobs", "currentCompanyLinkedInUrls", "currentCompanyDomains", "currentCompanyNames", "pastCompanyLinkedInUrls", "functionCategoriesInclude", "pastFunctionCategoriesInclude", "pastSeniority", "pastCompaniesRequireAll", "neverWorkedAtCompanies", "neverHeldTitles", "followersMin", "followersMax", "languages", "openToCards", "profileUpdatedAfter", "headlineContains", "summaryContains", "twitterHandle", "titleBooleanQuery", "keywordsBooleanQuery", "joinedCurrentAfter", "pastLeftCompanyAfter", "excludeProfileUrls", "excludeCompanyDomains", "excludeCrmCustomers", "excludeCrmActiveOpportunities", "excludeCrmOwnedByMe", "excludeCrmOwnedByOthers", "excludeCrmOwner", "excludeCrmAccountStatus", "crmFilterSections", "excludeInCleanlist", "excludeInCleanlistListIds", "companyFilterCompositeMode", "geoRadius", "maxResults", "limitPerCompany"));
+    openapiFields = new HashSet<String>(Arrays.asList("industriesInclude", "industriesExclude", "companySizes", "seniority", "jobTitlesInclude", "jobTitlesExclude", "jobTitleMatchType", "yearsOfExperience", "contactCountries", "contactCountriesExclude", "contactRegions", "contactRegionsExclude", "contactCities", "contactCitiesExclude", "companyCountries", "companyCountriesExclude", "companyRegions", "companyRegionsExclude", "companyCities", "companyCitiesExclude", "skills", "connectionsMin", "connectionsMax", "degreeTypes", "schoolNames", "fieldsOfStudy", "certificationKeywords", "companyNameFilter", "companyNameMatchType", "firstName", "lastName", "linkedinUrls", "pastCompanies", "pastTitles", "yearsAtCompany", "recentlyChangedJobs", "hideFakeProfiles", "currentCompanyLinkedInUrls", "currentCompanyDomains", "currentCompanyNames", "pastCompanyLinkedInUrls", "functionCategoriesInclude", "pastFunctionCategoriesInclude", "pastSeniority", "pastCompaniesRequireAll", "neverWorkedAtCompanies", "neverHeldTitles", "followersMin", "followersMax", "languages", "openToCards", "profileUpdatedAfter", "headlineContains", "summaryContains", "twitterHandle", "titleBooleanQuery", "keywordsBooleanQuery", "joinedCurrentAfter", "pastLeftCompanyAfter", "excludeProfileUrls", "excludeCompanyDomains", "excludeCrmCustomers", "excludeCrmActiveOpportunities", "excludeCrmOwnedByMe", "excludeCrmOwnedByOthers", "excludeCrmOwner", "excludeCrmAccountStatus", "crmFilterSections", "excludeInCleanlist", "excludeInCleanlistListIds", "companyFilterCompositeMode", "geoRadius", "maxResults", "limitPerCompany"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

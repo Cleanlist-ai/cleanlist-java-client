@@ -331,6 +331,14 @@ public class PeopleSearchCriteriaTest {
     }
 
     /**
+     * Test the property 'hideFakeProfiles'
+     */
+    @Test
+    public void hideFakeProfilesTest() {
+        // TODO: test hideFakeProfiles
+    }
+
+    /**
      * Test the property 'currentCompanyLinkedInUrls'
      */
     @Test
