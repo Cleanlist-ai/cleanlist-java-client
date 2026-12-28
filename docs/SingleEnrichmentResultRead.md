@@ -24,6 +24,7 @@ Inline enriched-lead payload for single-workflow polls.  Populated by `enrich_st
 |**provider** | **String** |  |  [optional] |
 |**failureKind** | **String** |  |  [optional] |
 |**error** | **String** |  |  [optional] |
+|**crm** | [**CrmSyncRead**](CrmSyncRead.md) |  |  [optional] |
 
 
 

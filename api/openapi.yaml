@@ -9037,7 +9037,11 @@ components:
       properties:
         items:
           description: "Up to 1,000 people, each `{email}`, `{linkedin_url}` or `{first_name,\
-            \ last_name, domain}` (extra known keys help the match)."
+            \ last_name, domain}` (extra known keys help the match). `crm_record_id`:\
+            \ This person's HubSpot contact id, or Salesforce contact or lead id,\
+            \ when you already have one. The CRM sync then updates that record instead\
+            \ of looking for the person or adding a new one. Ids from other CRMs aren't\
+            \ taken."
           items: {}
           maxItems: 1000
           minItems: 1
@@ -9181,6 +9185,8 @@ components:
           - not_identified
           nullable: true
           type: string
+        crm:
+          $ref: "#/components/schemas/CrmSyncRead"
       required:
       - index
       - status
@@ -10940,6 +10946,75 @@ components:
             $ref: "#/components/schemas/CrmFilterClause"
           type: array
       title: CrmFilterSections
+    CrmPossibleMatch:
+      description: A CRM record that may be this person.
+      properties:
+        record_id:
+          description: Id of the record in the CRM.
+          title: Record Id
+          type: string
+        object_type:
+          nullable: true
+          type: string
+        name:
+          nullable: true
+          type: string
+        title:
+          nullable: true
+          type: string
+        company:
+          nullable: true
+          type: string
+        record_url:
+          nullable: true
+          type: string
+        why:
+          nullable: true
+          type: string
+      required:
+      - record_id
+      title: CrmPossibleMatch
+    CrmSyncRead:
+      additionalProperties: false
+      description: What the latest CRM sync did with this person.
+      properties:
+        provider:
+          description: "`hubspot`, `salesforce`, ..."
+          title: Provider
+          type: string
+        outcome:
+          description: "`updated`: their record was found. `created`: a new record\
+            \ was added. `held`: nothing was written, they may be in the CRM already;\
+            \ answer with POST /migrate/crm/match. `skipped` / `failed`: see `reason`."
+          enum:
+          - updated
+          - created
+          - held
+          - skipped
+          - failed
+          title: Outcome
+          type: string
+        record_id:
+          nullable: true
+          type: string
+        reason:
+          nullable: true
+          type: string
+        possible_matches:
+          description: "On `held`: the records to choose from."
+          items:
+            $ref: "#/components/schemas/CrmPossibleMatch"
+          type: array
+        synced_at:
+          description: When this sync ran.
+          format: date-time
+          title: Synced At
+          type: string
+      required:
+      - outcome
+      - provider
+      - synced_at
+      title: CrmSyncRead
     CsvImportRequest:
       additionalProperties: {}
       example:
@@ -11748,6 +11823,10 @@ components:
           type: string
         person_id:
           format: uuid
+          nullable: true
+          type: string
+        crm_record_id:
+          maxLength: 64
           nullable: true
           type: string
         enrichment_type:
@@ -12758,6 +12837,7 @@ components:
       example:
         archived_at: archived_at
         subject: subject
+        channel: channel
         assignee_user_id: assignee_user_id
         label: label
         snoozed_until: snoozed_until
@@ -12792,6 +12872,10 @@ components:
         email:
           description: The lead's email.
           title: Email
+          type: string
+        channel:
+          description: "How it is answered: email or linkedin."
+          title: Channel
           type: string
         company:
           description: The lead's company.
@@ -12847,6 +12931,7 @@ components:
       required:
       - archived_at
       - assignee_user_id
+      - channel
       - company
       - email
       - enrollment_id
@@ -16985,6 +17070,8 @@ components:
         error:
           nullable: true
           type: string
+        crm:
+          $ref: "#/components/schemas/CrmSyncRead"
       required:
       - lead_id
       - status

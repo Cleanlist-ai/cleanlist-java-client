@@ -13,6 +13,7 @@
 
 package ai.cleanlist.client.model;
 
+import ai.cleanlist.client.model.CrmSyncRead;
 import ai.cleanlist.client.model.LeadRow;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -85,6 +86,14 @@ public class BulkContactResultTest {
     @Test
     public void outcomeTest() {
         // TODO: test outcome
+    }
+
+    /**
+     * Test the property 'crm'
+     */
+    @Test
+    public void crmTest() {
+        // TODO: test crm
     }
 
 }

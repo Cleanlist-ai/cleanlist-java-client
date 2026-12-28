@@ -75,6 +75,14 @@ public class Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPostTest
     }
 
     /**
+     * Test the property 'channel'
+     */
+    @Test
+    public void channelTest() {
+        // TODO: test channel
+    }
+
+    /**
      * Test the property 'company'
      */
     @Test

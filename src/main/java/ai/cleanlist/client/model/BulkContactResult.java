@@ -15,6 +15,7 @@ package ai.cleanlist.client.model;
 
 import java.util.Objects;
 import java.util.Locale;
+import ai.cleanlist.client.model.CrmSyncRead;
 import ai.cleanlist.client.model.LeadRow;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -138,6 +139,11 @@ public class BulkContactResult {
   @javax.annotation.Nullable
   private OutcomeEnum outcome;
 
+  public static final String SERIALIZED_NAME_CRM = "crm";
+  @SerializedName(SERIALIZED_NAME_CRM)
+  @javax.annotation.Nullable
+  private CrmSyncRead crm;
+
   public BulkContactResult() {
   }
 
@@ -254,6 +260,25 @@ public class BulkContactResult {
     this.outcome = outcome;
   }
 
+
+  public BulkContactResult crm(@javax.annotation.Nullable CrmSyncRead crm) {
+    this.crm = crm;
+    return this;
+  }
+
+  /**
+   * Get crm
+   * @return crm
+   */
+  @javax.annotation.Nullable
+  public CrmSyncRead getCrm() {
+    return crm;
+  }
+
+  public void setCrm(@javax.annotation.Nullable CrmSyncRead crm) {
+    this.crm = crm;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -314,7 +339,8 @@ public class BulkContactResult {
         Objects.equals(this.failureClass, bulkContactResult.failureClass) &&
         Objects.equals(this.lead, bulkContactResult.lead) &&
         Objects.equals(this.input, bulkContactResult.input) &&
-        Objects.equals(this.outcome, bulkContactResult.outcome)&&
+        Objects.equals(this.outcome, bulkContactResult.outcome) &&
+        Objects.equals(this.crm, bulkContactResult.crm)&&
         Objects.equals(this.additionalProperties, bulkContactResult.additionalProperties);
   }
 
@@ -324,7 +350,7 @@ public class BulkContactResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(index, status, failureClass, lead, input, outcome, additionalProperties);
+    return Objects.hash(index, status, failureClass, lead, input, outcome, crm, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -344,6 +370,7 @@ public class BulkContactResult {
     sb.append("    lead: ").append(toIndentedString(lead)).append("\n");
     sb.append("    input: ").append(toIndentedString(input)).append("\n");
     sb.append("    outcome: ").append(toIndentedString(outcome)).append("\n");
+    sb.append("    crm: ").append(toIndentedString(crm)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -366,7 +393,7 @@ public class BulkContactResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("index", "status", "failure_class", "lead", "input", "outcome"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "status", "failure_class", "lead", "input", "outcome", "crm"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index", "status"));
@@ -408,6 +435,10 @@ public class BulkContactResult {
       // validate the optional field `outcome`
       if (jsonObj.get("outcome") != null && !jsonObj.get("outcome").isJsonNull()) {
         OutcomeEnum.validateJsonElement(jsonObj.get("outcome"));
+      }
+      // validate the optional field `crm`
+      if (jsonObj.get("crm") != null && !jsonObj.get("crm").isJsonNull()) {
+        CrmSyncRead.validateJsonElement(jsonObj.get("crm"));
       }
   }
 

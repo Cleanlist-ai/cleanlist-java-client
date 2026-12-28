@@ -138,6 +138,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.CreditsBalanceResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.CrmFilterClause.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.CrmFilterSections.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.CrmPossibleMatch.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.CrmSyncRead.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.CsvImportRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.CsvImportResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new ai.cleanlist.client.model.CurrentRoleEvidence.CustomTypeAdapterFactory());

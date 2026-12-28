@@ -72,6 +72,14 @@ public class InboxThreadTest {
     }
 
     /**
+     * Test the property 'channel'
+     */
+    @Test
+    public void channelTest() {
+        // TODO: test channel
+    }
+
+    /**
      * Test the property 'company'
      */
     @Test

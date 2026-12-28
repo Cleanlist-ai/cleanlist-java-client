@@ -11,6 +11,7 @@
 |**sequenceId** | **String** | The sequence it came from. |  |
 |**name** | **String** | The lead&#39;s name. |  |
 |**email** | **String** | The lead&#39;s email. |  |
+|**channel** | **String** | How it is answered: email or linkedin. |  |
 |**company** | **String** | The lead&#39;s company. |  |
 |**subject** | **String** | The conversation&#39;s subject. |  |
 |**text** | **String** | The latest message&#39;s text. |  |
