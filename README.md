@@ -59,14 +59,14 @@ System.out.println("created list: " + list.getListId());
 <dependency>
   <groupId>ai.cleanlist</groupId>
   <artifactId>cleanlist-java</artifactId>
-  <version>5.1.1</version>
+  <version>5.1.2</version>
 </dependency>
 ```
 
 **Gradle**
 
 ```groovy
-implementation 'ai.cleanlist:cleanlist-java:5.1.1'
+implementation 'ai.cleanlist:cleanlist-java:5.1.2'
 ```
 
 Requires Java 8+.
