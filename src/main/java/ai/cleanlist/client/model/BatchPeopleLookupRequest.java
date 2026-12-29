@@ -151,7 +151,7 @@ public class BatchPeopleLookupRequest {
   }
 
   /**
-   * Up to 1,000 people, each &#x60;{email}&#x60;, &#x60;{linkedin_url}&#x60; or &#x60;{first_name, last_name, domain}&#x60; (extra known keys help the match).
+   * Up to 1,000 people, each &#x60;{email}&#x60;, &#x60;{linkedin_url}&#x60; or &#x60;{first_name, last_name, domain}&#x60; (extra known keys help the match). &#x60;crm_record_id&#x60;: This person&#39;s HubSpot contact id, or Salesforce contact or lead id, when you already have one. The CRM sync then updates that record instead of looking for the person or adding a new one. Ids from other CRMs aren&#39;t taken.
    * @return items
    */
   @javax.annotation.Nonnull

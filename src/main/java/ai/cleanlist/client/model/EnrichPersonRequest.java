@@ -99,6 +99,11 @@ public class EnrichPersonRequest {
   @javax.annotation.Nullable
   private UUID personId;
 
+  public static final String SERIALIZED_NAME_CRM_RECORD_ID = "crm_record_id";
+  @SerializedName(SERIALIZED_NAME_CRM_RECORD_ID)
+  @javax.annotation.Nullable
+  private String crmRecordId;
+
   /**
    * Gets or Sets enrichmentType
    */
@@ -404,6 +409,25 @@ public class EnrichPersonRequest {
   }
 
 
+  public EnrichPersonRequest crmRecordId(@javax.annotation.Nullable String crmRecordId) {
+    this.crmRecordId = crmRecordId;
+    return this;
+  }
+
+  /**
+   * Get crmRecordId
+   * @return crmRecordId
+   */
+  @javax.annotation.Nullable
+  public String getCrmRecordId() {
+    return crmRecordId;
+  }
+
+  public void setCrmRecordId(@javax.annotation.Nullable String crmRecordId) {
+    this.crmRecordId = crmRecordId;
+  }
+
+
   public EnrichPersonRequest enrichmentType(@javax.annotation.Nullable EnrichmentTypeEnum enrichmentType) {
     this.enrichmentType = enrichmentType;
     return this;
@@ -562,6 +586,7 @@ public class EnrichPersonRequest {
         Objects.equals(this.companyName, enrichPersonRequest.companyName) &&
         Objects.equals(this.domain, enrichPersonRequest.domain) &&
         Objects.equals(this.personId, enrichPersonRequest.personId) &&
+        Objects.equals(this.crmRecordId, enrichPersonRequest.crmRecordId) &&
         Objects.equals(this.enrichmentType, enrichPersonRequest.enrichmentType) &&
         Objects.equals(this.includePhone, enrichPersonRequest.includePhone) &&
         Objects.equals(this.quoteId, enrichPersonRequest.quoteId) &&
@@ -576,7 +601,7 @@ public class EnrichPersonRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(leadListId, email, linkedinUrl, phone, firstName, lastName, companyName, domain, personId, enrichmentType, includePhone, quoteId, phoneWaterfall, recordsOnly, additionalProperties);
+    return Objects.hash(leadListId, email, linkedinUrl, phone, firstName, lastName, companyName, domain, personId, crmRecordId, enrichmentType, includePhone, quoteId, phoneWaterfall, recordsOnly, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -599,6 +624,7 @@ public class EnrichPersonRequest {
     sb.append("    companyName: ").append(toIndentedString(companyName)).append("\n");
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
     sb.append("    personId: ").append(toIndentedString(personId)).append("\n");
+    sb.append("    crmRecordId: ").append(toIndentedString(crmRecordId)).append("\n");
     sb.append("    enrichmentType: ").append(toIndentedString(enrichmentType)).append("\n");
     sb.append("    includePhone: ").append(toIndentedString(includePhone)).append("\n");
     sb.append("    quoteId: ").append(toIndentedString(quoteId)).append("\n");
@@ -626,7 +652,7 @@ public class EnrichPersonRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only"));
+    openapiFields = new HashSet<String>(Arrays.asList("lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "crm_record_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("lead_list_id"));
@@ -678,6 +704,9 @@ public class EnrichPersonRequest {
       }
       if ((jsonObj.get("person_id") != null && !jsonObj.get("person_id").isJsonNull()) && !jsonObj.get("person_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `person_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("person_id").toString()));
+      }
+      if ((jsonObj.get("crm_record_id") != null && !jsonObj.get("crm_record_id").isJsonNull()) && !jsonObj.get("crm_record_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `crm_record_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("crm_record_id").toString()));
       }
       if ((jsonObj.get("enrichment_type") != null && !jsonObj.get("enrichment_type").isJsonNull()) && !jsonObj.get("enrichment_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `enrichment_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("enrichment_type").toString()));

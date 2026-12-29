@@ -14,6 +14,7 @@ One contact of a bulk run, returned when polling with `include_results=true`. `l
 |**lead** | [**LeadRow**](LeadRow.md) |  |  [optional] |
 |**input** | **Object** |  |  [optional] |
 |**outcome** | [**OutcomeEnum**](#OutcomeEnum) |  |  [optional] |
+|**crm** | [**CrmSyncRead**](CrmSyncRead.md) |  |  [optional] |
 
 
 

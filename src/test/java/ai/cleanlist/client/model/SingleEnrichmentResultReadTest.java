@@ -13,6 +13,7 @@
 
 package ai.cleanlist.client.model;
 
+import ai.cleanlist.client.model.CrmSyncRead;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -164,6 +165,14 @@ public class SingleEnrichmentResultReadTest {
     @Test
     public void errorTest() {
         // TODO: test error
+    }
+
+    /**
+     * Test the property 'crm'
+     */
+    @Test
+    public void crmTest() {
+        // TODO: test crm
     }
 
 }

@@ -112,6 +112,14 @@ public class EnrichPersonRequestTest {
     }
 
     /**
+     * Test the property 'crmRecordId'
+     */
+    @Test
+    public void crmRecordIdTest() {
+        // TODO: test crmRecordId
+    }
+
+    /**
      * Test the property 'enrichmentType'
      */
     @Test

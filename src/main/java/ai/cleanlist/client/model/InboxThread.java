@@ -74,6 +74,11 @@ public class InboxThread {
   @javax.annotation.Nonnull
   private String email;
 
+  public static final String SERIALIZED_NAME_CHANNEL = "channel";
+  @SerializedName(SERIALIZED_NAME_CHANNEL)
+  @javax.annotation.Nonnull
+  private String channel;
+
   public static final String SERIALIZED_NAME_COMPANY = "company";
   @SerializedName(SERIALIZED_NAME_COMPANY)
   @javax.annotation.Nonnull
@@ -220,6 +225,25 @@ public class InboxThread {
 
   public void setEmail(@javax.annotation.Nonnull String email) {
     this.email = email;
+  }
+
+
+  public InboxThread channel(@javax.annotation.Nonnull String channel) {
+    this.channel = channel;
+    return this;
+  }
+
+  /**
+   * How it is answered: email or linkedin.
+   * @return channel
+   */
+  @javax.annotation.Nonnull
+  public String getChannel() {
+    return channel;
+  }
+
+  public void setChannel(@javax.annotation.Nonnull String channel) {
+    this.channel = channel;
   }
 
 
@@ -555,6 +579,7 @@ public class InboxThread {
         Objects.equals(this.sequenceId, inboxThread.sequenceId) &&
         Objects.equals(this.name, inboxThread.name) &&
         Objects.equals(this.email, inboxThread.email) &&
+        Objects.equals(this.channel, inboxThread.channel) &&
         Objects.equals(this.company, inboxThread.company) &&
         Objects.equals(this.subject, inboxThread.subject) &&
         Objects.equals(this.text, inboxThread.text) &&
@@ -574,7 +599,7 @@ public class InboxThread {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, sequenceId, name, email, company, subject, text, lastMessageAt, needsReply, label, messages, enrollmentId, mailboxId, leadId, senderEmail, assigneeUserId, snoozedUntil, archivedAt, additionalProperties);
+    return Objects.hash(id, sequenceId, name, email, channel, company, subject, text, lastMessageAt, needsReply, label, messages, enrollmentId, mailboxId, leadId, senderEmail, assigneeUserId, snoozedUntil, archivedAt, additionalProperties);
   }
 
   @Override
@@ -585,6 +610,7 @@ public class InboxThread {
     sb.append("    sequenceId: ").append(toIndentedString(sequenceId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append("    channel: ").append(toIndentedString(channel)).append("\n");
     sb.append("    company: ").append(toIndentedString(company)).append("\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
@@ -621,10 +647,10 @@ public class InboxThread {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "sequence_id", "name", "email", "company", "subject", "text", "last_message_at", "needs_reply", "label", "messages", "enrollment_id", "mailbox_id", "lead_id", "sender_email", "assignee_user_id", "snoozed_until", "archived_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "sequence_id", "name", "email", "channel", "company", "subject", "text", "last_message_at", "needs_reply", "label", "messages", "enrollment_id", "mailbox_id", "lead_id", "sender_email", "assignee_user_id", "snoozed_until", "archived_at"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "sequence_id", "name", "email", "company", "subject", "text", "last_message_at", "needs_reply", "label", "messages", "enrollment_id", "mailbox_id", "lead_id", "sender_email", "assignee_user_id", "snoozed_until", "archived_at"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "sequence_id", "name", "email", "channel", "company", "subject", "text", "last_message_at", "needs_reply", "label", "messages", "enrollment_id", "mailbox_id", "lead_id", "sender_email", "assignee_user_id", "snoozed_until", "archived_at"));
   }
 
   /**
@@ -658,6 +684,9 @@ public class InboxThread {
       }
       if (!jsonObj.get("email").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("email").toString()));
+      }
+      if (!jsonObj.get("channel").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `channel` to be a primitive type in the JSON string but got `%s`", jsonObj.get("channel").toString()));
       }
       if (!jsonObj.get("company").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `company` to be a primitive type in the JSON string but got `%s`", jsonObj.get("company").toString()));

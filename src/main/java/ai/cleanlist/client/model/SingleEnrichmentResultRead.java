@@ -15,6 +15,7 @@ package ai.cleanlist.client.model;
 
 import java.util.Objects;
 import java.util.Locale;
+import ai.cleanlist.client.model.CrmSyncRead;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -186,6 +187,11 @@ public class SingleEnrichmentResultRead {
   @SerializedName(SERIALIZED_NAME_ERROR)
   @javax.annotation.Nullable
   private String error;
+
+  public static final String SERIALIZED_NAME_CRM = "crm";
+  @SerializedName(SERIALIZED_NAME_CRM)
+  @javax.annotation.Nullable
+  private CrmSyncRead crm;
 
   public SingleEnrichmentResultRead() {
   }
@@ -493,6 +499,25 @@ public class SingleEnrichmentResultRead {
     this.error = error;
   }
 
+
+  public SingleEnrichmentResultRead crm(@javax.annotation.Nullable CrmSyncRead crm) {
+    this.crm = crm;
+    return this;
+  }
+
+  /**
+   * Get crm
+   * @return crm
+   */
+  @javax.annotation.Nullable
+  public CrmSyncRead getCrm() {
+    return crm;
+  }
+
+  public void setCrm(@javax.annotation.Nullable CrmSyncRead crm) {
+    this.crm = crm;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -563,7 +588,8 @@ public class SingleEnrichmentResultRead {
         Objects.equals(this.enrichmentType, singleEnrichmentResultRead.enrichmentType) &&
         Objects.equals(this.provider, singleEnrichmentResultRead.provider) &&
         Objects.equals(this.failureKind, singleEnrichmentResultRead.failureKind) &&
-        Objects.equals(this.error, singleEnrichmentResultRead.error)&&
+        Objects.equals(this.error, singleEnrichmentResultRead.error) &&
+        Objects.equals(this.crm, singleEnrichmentResultRead.crm)&&
         Objects.equals(this.additionalProperties, singleEnrichmentResultRead.additionalProperties);
   }
 
@@ -573,7 +599,7 @@ public class SingleEnrichmentResultRead {
 
   @Override
   public int hashCode() {
-    return Objects.hash(leadId, status, fullName, firstName, lastName, email, emailStatus, phone, phoneType, linkedinUrl, title, company, enrichmentType, provider, failureKind, error, additionalProperties);
+    return Objects.hash(leadId, status, fullName, firstName, lastName, email, emailStatus, phone, phoneType, linkedinUrl, title, company, enrichmentType, provider, failureKind, error, crm, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -603,6 +629,7 @@ public class SingleEnrichmentResultRead {
     sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     sb.append("    failureKind: ").append(toIndentedString(failureKind)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append("    crm: ").append(toIndentedString(crm)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -625,7 +652,7 @@ public class SingleEnrichmentResultRead {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("lead_id", "status", "full_name", "first_name", "last_name", "email", "email_status", "phone", "phone_type", "linkedin_url", "title", "company", "enrichment_type", "provider", "failure_kind", "error"));
+    openapiFields = new HashSet<String>(Arrays.asList("lead_id", "status", "full_name", "first_name", "last_name", "email", "email_status", "phone", "phone_type", "linkedin_url", "title", "company", "enrichment_type", "provider", "failure_kind", "error", "crm"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("lead_id", "status"));
@@ -702,6 +729,10 @@ public class SingleEnrichmentResultRead {
       }
       if ((jsonObj.get("error") != null && !jsonObj.get("error").isJsonNull()) && !jsonObj.get("error").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `error` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error").toString()));
+      }
+      // validate the optional field `crm`
+      if (jsonObj.get("crm") != null && !jsonObj.get("crm").isJsonNull()) {
+        CrmSyncRead.validateJsonElement(jsonObj.get("crm"));
       }
   }
 
