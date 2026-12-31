@@ -6,7 +6,7 @@ info:
   version: 8.72.1
 servers:
 - description: Production
-  url: https://api.cleanlist.ai
+  url: https://api.clugtm.com
 - description: Local development
   url: http://localhost:8000
 tags:
@@ -11720,7 +11720,7 @@ components:
           status is 'completed'; final charge may be lower than credits_reserved (pay-for-results).
         credits_reserved: 1320
         estimated_cost: 1320
-        poll_url: https://api.cleanlist.ai/api/v1/public/enrichment/status/wf_enrich_7c2a
+        poll_url: https://api.clugtm.com/api/v1/public/enrichment/status/wf_enrich_7c2a
         status: pending
         task_id: task_9f2c1a
         timestamp_ms: 1751404800000
@@ -11871,7 +11871,7 @@ components:
           the enriched contact lands in lead_list_id.
         credits_reserved: 11
         lead_list_id: ll_7f3a2b9c
-        poll_url: https://api.cleanlist.ai/api/v1/public/enrichment/status/wf_enrich_7c2a
+        poll_url: https://api.clugtm.com/api/v1/public/enrichment/status/wf_enrich_7c2a
         status: pending
         task_id: task_9f2c1a
         timestamp_ms: 1751404800000
@@ -12160,7 +12160,7 @@ components:
     ExportCsvResponse:
       additionalProperties: false
       example:
-        download_url: https://api.cleanlist.ai/exports/list_7c2a91.csv?sig=Rk9PQkFSc2lnbmF0dXJlLWV4YW1wbGU&exp=1751404800
+        download_url: https://api.clugtm.com/exports/list_7c2a91.csv?sig=Rk9PQkFSc2lnbmF0dXJlLWV4YW1wbGU&exp=1751404800
         expires_at: 2025-07-01T21:20:00+00:00
         file_size_bytes: 402118
         list_id: list_7c2a91

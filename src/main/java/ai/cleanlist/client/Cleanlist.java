@@ -40,7 +40,7 @@ import ai.cleanlist.client.api.PublicWorkspaceApi;
 public class Cleanlist {
 
     /** Production API base URL. */
-    public static final String DEFAULT_BASE_PATH = "https://api.cleanlist.ai";
+    public static final String DEFAULT_BASE_PATH = "https://api.clugtm.com";
 
     /** Environment variable read when no access token is passed explicitly. */
     public static final String API_KEY_ENV_VAR = "CLEANLIST_API_KEY";

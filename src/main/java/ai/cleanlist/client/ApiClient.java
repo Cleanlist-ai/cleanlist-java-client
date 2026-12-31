@@ -61,10 +61,10 @@ import ai.cleanlist.client.auth.ApiKeyAuth;
  */
 public class ApiClient {
 
-    protected String basePath = "https://api.cleanlist.ai";
+    protected String basePath = "https://api.clugtm.com";
     protected List<ServerConfiguration> servers = new ArrayList<ServerConfiguration>(Arrays.asList(
     new ServerConfiguration(
-      "https://api.cleanlist.ai",
+      "https://api.clugtm.com",
       "Production",
       new HashMap<String, ServerVariable>()
     ),
@@ -163,7 +163,7 @@ public class ApiClient {
     /**
      * Set base path
      *
-     * @param basePath Base path of the URL (e.g https://api.cleanlist.ai)
+     * @param basePath Base path of the URL (e.g https://api.clugtm.com)
      * @return An instance of ApiClient
      */
     public ApiClient setBasePath(String basePath) {
