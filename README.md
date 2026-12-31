@@ -432,7 +432,7 @@ import ai.cleanlist.client.Configuration;
 import ai.cleanlist.client.api.PublicWorkspaceApi;
 
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.cleanlist.ai");
+client.setBasePath("https://api.clugtm.com");
 client.setBearerToken("clapi_live_...");
 
 PublicWorkspaceApi workspace = new PublicWorkspaceApi(client);
@@ -452,7 +452,7 @@ mvn -q -DskipTests package     # or ./gradlew build
 
 ## Support
 
-- Interactive API docs (OpenAPI): <https://api.cleanlist.ai/docs>
+- Interactive API docs (OpenAPI): <https://api.clugtm.com/docs>
 - Docs & guides: <https://docs.cleanlist.ai>
 - Dashboard: <https://app.cleanlist.ai>
 - Email: [sal@cleanlist.ai](mailto:sal@cleanlist.ai)

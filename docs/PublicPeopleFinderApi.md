@@ -1,6 +1,6 @@
 # PublicPeopleFinderApi
 
-All URIs are relative to *https://api.cleanlist.ai*
+All URIs are relative to *https://api.clugtm.com*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -32,7 +32,7 @@ import ai.cleanlist.client.api.PublicPeopleFinderApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.cleanlist.ai");
+    defaultClient.setBasePath("https://api.clugtm.com");
     
     // Configure HTTP bearer authorization: HTTPBearer
     HttpBearerAuth HTTPBearer = (HttpBearerAuth) defaultClient.getAuthentication("HTTPBearer");
@@ -108,7 +108,7 @@ import ai.cleanlist.client.api.PublicPeopleFinderApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.cleanlist.ai");
+    defaultClient.setBasePath("https://api.clugtm.com");
     
     // Configure HTTP bearer authorization: HTTPBearer
     HttpBearerAuth HTTPBearer = (HttpBearerAuth) defaultClient.getAuthentication("HTTPBearer");
@@ -184,7 +184,7 @@ import ai.cleanlist.client.api.PublicPeopleFinderApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.cleanlist.ai");
+    defaultClient.setBasePath("https://api.clugtm.com");
     
     // Configure HTTP bearer authorization: HTTPBearer
     HttpBearerAuth HTTPBearer = (HttpBearerAuth) defaultClient.getAuthentication("HTTPBearer");
@@ -260,7 +260,7 @@ import ai.cleanlist.client.api.PublicPeopleFinderApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.cleanlist.ai");
+    defaultClient.setBasePath("https://api.clugtm.com");
     
     // Configure HTTP bearer authorization: HTTPBearer
     HttpBearerAuth HTTPBearer = (HttpBearerAuth) defaultClient.getAuthentication("HTTPBearer");
@@ -338,7 +338,7 @@ import ai.cleanlist.client.api.PublicPeopleFinderApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.cleanlist.ai");
+    defaultClient.setBasePath("https://api.clugtm.com");
     
     // Configure HTTP bearer authorization: HTTPBearer
     HttpBearerAuth HTTPBearer = (HttpBearerAuth) defaultClient.getAuthentication("HTTPBearer");
