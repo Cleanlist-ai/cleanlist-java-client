@@ -235,6 +235,11 @@ public class EnrichPersonRequest {
   @javax.annotation.Nullable
   private Boolean recordsOnly = false;
 
+  public static final String SERIALIZED_NAME_MATCH_DOMAIN = "match_domain";
+  @SerializedName(SERIALIZED_NAME_MATCH_DOMAIN)
+  @javax.annotation.Nullable
+  private Boolean matchDomain = false;
+
   public EnrichPersonRequest() {
   }
 
@@ -522,6 +527,25 @@ public class EnrichPersonRequest {
     this.recordsOnly = recordsOnly;
   }
 
+
+  public EnrichPersonRequest matchDomain(@javax.annotation.Nullable Boolean matchDomain) {
+    this.matchDomain = matchDomain;
+    return this;
+  }
+
+  /**
+   * Only return a work email at the &#x60;domain&#x60; sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Needs &#x60;domain&#x60;.
+   * @return matchDomain
+   */
+  @javax.annotation.Nullable
+  public Boolean getMatchDomain() {
+    return matchDomain;
+  }
+
+  public void setMatchDomain(@javax.annotation.Nullable Boolean matchDomain) {
+    this.matchDomain = matchDomain;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -591,7 +615,8 @@ public class EnrichPersonRequest {
         Objects.equals(this.includePhone, enrichPersonRequest.includePhone) &&
         Objects.equals(this.quoteId, enrichPersonRequest.quoteId) &&
         Objects.equals(this.phoneWaterfall, enrichPersonRequest.phoneWaterfall) &&
-        Objects.equals(this.recordsOnly, enrichPersonRequest.recordsOnly)&&
+        Objects.equals(this.recordsOnly, enrichPersonRequest.recordsOnly) &&
+        Objects.equals(this.matchDomain, enrichPersonRequest.matchDomain)&&
         Objects.equals(this.additionalProperties, enrichPersonRequest.additionalProperties);
   }
 
@@ -601,7 +626,7 @@ public class EnrichPersonRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(leadListId, email, linkedinUrl, phone, firstName, lastName, companyName, domain, personId, crmRecordId, enrichmentType, includePhone, quoteId, phoneWaterfall, recordsOnly, additionalProperties);
+    return Objects.hash(leadListId, email, linkedinUrl, phone, firstName, lastName, companyName, domain, personId, crmRecordId, enrichmentType, includePhone, quoteId, phoneWaterfall, recordsOnly, matchDomain, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -630,6 +655,7 @@ public class EnrichPersonRequest {
     sb.append("    quoteId: ").append(toIndentedString(quoteId)).append("\n");
     sb.append("    phoneWaterfall: ").append(toIndentedString(phoneWaterfall)).append("\n");
     sb.append("    recordsOnly: ").append(toIndentedString(recordsOnly)).append("\n");
+    sb.append("    matchDomain: ").append(toIndentedString(matchDomain)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -652,7 +678,7 @@ public class EnrichPersonRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "crm_record_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only"));
+    openapiFields = new HashSet<String>(Arrays.asList("lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "crm_record_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only", "match_domain"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("lead_list_id"));

@@ -80,4 +80,12 @@ public class BatchPeopleLookupRequestTest {
         // TODO: test recordsOnly
     }
 
+    /**
+     * Test the property 'matchDomain'
+     */
+    @Test
+    public void matchDomainTest() {
+        // TODO: test matchDomain
+    }
+
 }

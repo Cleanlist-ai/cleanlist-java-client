@@ -529,4 +529,20 @@ public class CompanySearchCriteriaTest {
         // TODO: test crmFilterSections
     }
 
+    /**
+     * Test the property 'hiringFor'
+     */
+    @Test
+    public void hiringForTest() {
+        // TODO: test hiringFor
+    }
+
+    /**
+     * Test the property 'hiringForDays'
+     */
+    @Test
+    public void hiringForDaysTest() {
+        // TODO: test hiringForDays
+    }
+
 }

@@ -14,6 +14,8 @@ tags:
   name: Public Workspace
 - description: Lead list management
   name: Public Lead Lists
+- description: Folders that group lead lists
+  name: Public Folders
 - description: Enrichment operations
   name: Public Enrichment
 - description: Find people by filters or find employees by company
@@ -8271,6 +8273,183 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /api/v2/premium-sources:
+    get:
+      description: |-
+        Whether enrichment may ask paid providers for what CluGTM data doesn't
+        have, the month's cap and what's spent of it. Free.
+
+        **Required scope:** `credits:read`
+      operationId: get_premium_sources
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PremiumSourcesSetting"
+          description: Successful Response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Bad request.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Authentication required or invalid.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Permission denied or feature not enabled.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Resource not found.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Resource conflict.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Rate limited. Wait the seconds in the Retry-After header.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Internal error.
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Upstream provider error.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Request failed validation.
+      security:
+      - HTTPBearer:
+        - credits:read
+      summary: Get the premium sources setting
+      tags:
+      - Public Workspace
+      x-accepts:
+      - application/json
+    patch:
+      description: |-
+        Turn Premium sources on or off for the whole workspace, and set the
+        month's cap. Free, and it starts nothing: later enrichments, automatic
+        ones included, then spend credits on what CluGTM data doesn't have, up to
+        the cap. Ask the user first. Runs that already finished are not searched
+        again; start them again for the people still missing data.
+
+        **Required scope:** `enrich:write`
+      operationId: update_premium_sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePremiumSourcesRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PremiumSourcesSetting"
+          description: Successful Response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Bad request.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Authentication required or invalid.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Permission denied or feature not enabled.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Resource not found.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Resource conflict.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Rate limited. Wait the seconds in the Retry-After header.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Internal error.
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Upstream provider error.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicApiError"
+          description: Request failed validation.
+      security:
+      - HTTPBearer:
+        - enrich:write
+      summary: Turn premium sources on or off
+      tags:
+      - Public Workspace
+      x-content-type: application/json
+      x-accepts:
+      - application/json
 components:
   schemas:
     Action:
@@ -9074,6 +9253,16 @@ components:
             \ or `phone`."
           title: Records Only
           type: boolean
+        match_domain:
+          default: false
+          description: "Only return a work email at the `domain` sent. An email at\
+            \ any other company, a newer or a former employer included, is skipped\
+            \ and never charged or counted as a record, and the search goes on to\
+            \ the next source. A sister domain (acme.de for acme.com) is another domain.\
+            \ Lookups by name and domain alone always work this way. Every row needs\
+            \ `domain`."
+          title: Match Domain
+          type: boolean
       required:
       - fields
       - items
@@ -9677,6 +9866,7 @@ components:
         - investorsExclude
         - investorsExclude
         excludeInCleanlist: "off"
+        hiringForDays: ""
         lastFundingDateAfter: ""
         excludeCompanyDomains:
         - excludeCompanyDomains
@@ -9711,6 +9901,9 @@ components:
         - investorsInclude
         - investorsInclude
         revenueMin: ""
+        hiringFor:
+        - hiringFor
+        - hiringFor
         naicsCodes:
         - naicsCodes
         - naicsCodes
@@ -10099,6 +10292,17 @@ components:
           type: array
         crmFilterSections:
           $ref: "#/components/schemas/CrmFilterSections"
+        hiringFor:
+          description: "Job titles the company has an open job post for, any one of\
+            \ them. Each search reads at most 1,000 hiring companies."
+          items:
+            type: string
+          type: array
+        hiringForDays:
+          default: ""
+          description: Only job posts from the last this many days (default 90).
+          title: Hiringfordays
+          type: string
       title: CompanySearchCriteria
     CompanySignalsRequest:
       additionalProperties: false
@@ -10389,6 +10593,7 @@ components:
           - investorsExclude
           - investorsExclude
           excludeInCleanlist: "off"
+          hiringForDays: ""
           lastFundingDateAfter: ""
           excludeCompanyDomains:
           - excludeCompanyDomains
@@ -10423,6 +10628,9 @@ components:
           - investorsInclude
           - investorsInclude
           revenueMin: ""
+          hiringFor:
+          - hiringFor
+          - hiringFor
           naicsCodes:
           - naicsCodes
           - naicsCodes
@@ -11861,6 +12069,15 @@ components:
             \ quote must be estimated with the same value."
           title: Records Only
           type: boolean
+        match_domain:
+          default: false
+          description: "Only return a work email at the `domain` sent. An email at\
+            \ any other company, a newer or a former employer included, is skipped\
+            \ and never charged or counted as a record, and the search goes on to\
+            \ the next source. A sister domain (acme.de for acme.com) is another domain.\
+            \ Lookups by name and domain alone always work this way. Needs `domain`."
+          title: Match Domain
+          type: boolean
       required:
       - lead_list_id
       title: EnrichPersonRequest
@@ -12113,6 +12330,9 @@ components:
             type: string
           nullable: true
           type: array
+        message:
+          nullable: true
+          type: string
       required:
       - available_credits
       - estimated_cost
@@ -14731,6 +14951,7 @@ components:
           - investorsExclude
           - investorsExclude
           excludeInCleanlist: "off"
+          hiringForDays: ""
           lastFundingDateAfter: ""
           excludeCompanyDomains:
           - excludeCompanyDomains
@@ -14765,6 +14986,9 @@ components:
           - investorsInclude
           - investorsInclude
           revenueMin: ""
+          hiringFor:
+          - hiringFor
+          - hiringFor
           naicsCodes:
           - naicsCodes
           - naicsCodes
@@ -17850,6 +18074,8 @@ components:
         credits_refunded:
           nullable: true
           type: integer
+        premium_sources:
+          $ref: "#/components/schemas/PremiumSourcesOffer"
       required:
       - status
       - workflow_id
@@ -18024,6 +18250,123 @@ components:
       required:
       - error
       title: PublicApiError
+    PremiumSourcesOffer:
+      description: What opens the paid providers a finished run skipped.
+      properties:
+        reason:
+          description: "Why they won't run now: `turned_off` (the workspace has Premium\
+            \ sources off) or `monthly_cap` (what's left of the month's cap can't\
+            \ pay the lookup)."
+          enum:
+          - turned_off
+          - monthly_cap
+          title: Reason
+          type: string
+        credits_per_email:
+          description: Charged per email they find.
+          title: Credits Per Email
+          type: integer
+        credits_per_phone:
+          description: Charged per phone they find.
+          title: Credits Per Phone
+          type: integer
+        enable_with:
+          description: "The call that turns them on, or raises the cap."
+          title: Enable With
+          type: string
+        settings_url:
+          description: The same setting in the app.
+          title: Settings Url
+          type: string
+      required:
+      - credits_per_email
+      - credits_per_phone
+      - enable_with
+      - reason
+      - settings_url
+      title: PremiumSourcesOffer
+    PremiumSourcesSetting:
+      description: |-
+        Premium sources: the paid providers an enrichment asks for what CluGTM
+        data doesn't have.
+      example:
+        resets_at: 2000-01-23T04:56:07.000+00:00
+        monthly_cap: 6
+        usage: usage
+        available: true
+        agent_instructions: agent_instructions
+        task_id: task_id
+        timestamp_ms: 0
+        credits_per_email: 5
+        message: message
+        spent_this_month: 1
+        enabled: true
+        credits_per_phone: 5
+      properties:
+        task_id:
+          nullable: true
+          type: string
+        timestamp_ms:
+          nullable: true
+          type: integer
+        agent_instructions:
+          nullable: true
+          type: string
+        usage:
+          nullable: true
+          type: string
+        message:
+          nullable: true
+          type: string
+        available:
+          description: "Whether this workspace's plan has the setting. False: the\
+            \ paid providers run on credits already, and the rest is null."
+          title: Available
+          type: boolean
+        enabled:
+          nullable: true
+          type: boolean
+        monthly_cap:
+          nullable: true
+          type: integer
+        spent_this_month:
+          nullable: true
+          type: integer
+        resets_at:
+          format: date-time
+          nullable: true
+          type: string
+        credits_per_email:
+          description: Charged per email they find.
+          title: Credits Per Email
+          type: integer
+        credits_per_phone:
+          description: Charged per phone they find.
+          title: Credits Per Phone
+          type: integer
+      required:
+      - available
+      - credits_per_email
+      - credits_per_phone
+      title: PremiumSourcesSetting
+    UpdatePremiumSourcesRequest:
+      additionalProperties: {}
+      example:
+        monthly_cap: 800828
+        enabled: true
+      properties:
+        enabled:
+          description: True turns Premium sources on for the whole workspace.
+          title: Enabled
+          type: boolean
+        monthly_cap:
+          maximum: 10000000
+          minimum: 0.0
+          nullable: true
+          type: integer
+      required:
+      - enabled
+      title: UpdatePremiumSourcesRequest
     Body:
       oneOf:
       - $ref: "#/components/schemas/AddByLeadIds"

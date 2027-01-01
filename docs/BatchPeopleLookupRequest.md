@@ -12,6 +12,7 @@
 |**quoteId** | **String** |  |  [optional] |
 |**leadListId** | **String** |  |  [optional] |
 |**recordsOnly** | **Boolean** | Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn&#39;t have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. &#x60;fields&#x60; must include &#x60;email&#x60; or &#x60;phone&#x60;. |  [optional] |
+|**matchDomain** | **Boolean** | Only return a work email at the &#x60;domain&#x60; sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Every row needs &#x60;domain&#x60;. |  [optional] |
 
 
 

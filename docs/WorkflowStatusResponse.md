@@ -31,6 +31,7 @@
 |**outcomes** | **Map&lt;String, Integer&gt;** |  |  [optional] |
 |**creditsCharged** | **BigDecimal** |  |  [optional] |
 |**creditsRefunded** | **Integer** |  |  [optional] |
+|**premiumSources** | [**PremiumSourcesOffer**](PremiumSourcesOffer.md) |  |  [optional] |
 
 
 

@@ -69,6 +69,8 @@ The company-side filter blob, one field per ``CompanySearchFilters`` key.
 |**excludeInCleanlist** | [**ExcludeInCleanlistEnum**](#ExcludeInCleanlistEnum) | Skip companies already on the user&#39;s lists: off, any list they can open, or specific lists. |  [optional] |
 |**excludeInCleanlistListIds** | **List&lt;String&gt;** | Lead list ids the list scope resolves against. |  [optional] |
 |**crmFilterSections** | [**CrmFilterSections**](CrmFilterSections.md) | Per-CRM exclude clauses resolved by the exclusions step; conditions that exclude accounts only. |  [optional] |
+|**hiringFor** | **List&lt;String&gt;** | Job titles the company has an open job post for, any one of them. Each search reads at most 1,000 hiring companies. |  [optional] |
+|**hiringForDays** | **String** | Only job posts from the last this many days (default 90). |  [optional] |
 
 
 

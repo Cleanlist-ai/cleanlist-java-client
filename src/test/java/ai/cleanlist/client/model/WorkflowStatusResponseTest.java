@@ -14,6 +14,7 @@
 package ai.cleanlist.client.model;
 
 import ai.cleanlist.client.model.BulkContactResult;
+import ai.cleanlist.client.model.PremiumSourcesOffer;
 import ai.cleanlist.client.model.SingleEnrichmentResultRead;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -235,6 +236,14 @@ public class WorkflowStatusResponseTest {
     @Test
     public void creditsRefundedTest() {
         // TODO: test creditsRefunded
+    }
+
+    /**
+     * Test the property 'premiumSources'
+     */
+    @Test
+    public void premiumSourcesTest() {
+        // TODO: test premiumSources
     }
 
 }

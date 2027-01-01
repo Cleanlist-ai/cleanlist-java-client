@@ -469,6 +469,16 @@ public class CompanySearchCriteria {
   @javax.annotation.Nullable
   private CrmFilterSections crmFilterSections;
 
+  public static final String SERIALIZED_NAME_HIRING_FOR = "hiringFor";
+  @SerializedName(SERIALIZED_NAME_HIRING_FOR)
+  @javax.annotation.Nullable
+  private List<String> hiringFor = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_HIRING_FOR_DAYS = "hiringForDays";
+  @SerializedName(SERIALIZED_NAME_HIRING_FOR_DAYS)
+  @javax.annotation.Nullable
+  private String hiringForDays = "";
+
   public CompanySearchCriteria() {
   }
 
@@ -1871,6 +1881,52 @@ public class CompanySearchCriteria {
   }
 
 
+  public CompanySearchCriteria hiringFor(@javax.annotation.Nullable List<String> hiringFor) {
+    this.hiringFor = hiringFor;
+    return this;
+  }
+
+  public CompanySearchCriteria addHiringForItem(String hiringForItem) {
+    if (this.hiringFor == null) {
+      this.hiringFor = new ArrayList<>();
+    }
+    this.hiringFor.add(hiringForItem);
+    return this;
+  }
+
+  /**
+   * Job titles the company has an open job post for, any one of them. Each search reads at most 1,000 hiring companies.
+   * @return hiringFor
+   */
+  @javax.annotation.Nullable
+  public List<String> getHiringFor() {
+    return hiringFor;
+  }
+
+  public void setHiringFor(@javax.annotation.Nullable List<String> hiringFor) {
+    this.hiringFor = hiringFor;
+  }
+
+
+  public CompanySearchCriteria hiringForDays(@javax.annotation.Nullable String hiringForDays) {
+    this.hiringForDays = hiringForDays;
+    return this;
+  }
+
+  /**
+   * Only job posts from the last this many days (default 90).
+   * @return hiringForDays
+   */
+  @javax.annotation.Nullable
+  public String getHiringForDays() {
+    return hiringForDays;
+  }
+
+  public void setHiringForDays(@javax.annotation.Nullable String hiringForDays) {
+    this.hiringForDays = hiringForDays;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -1941,12 +1997,14 @@ public class CompanySearchCriteria {
         Objects.equals(this.excludeCompanyDomains, companySearchCriteria.excludeCompanyDomains) &&
         Objects.equals(this.excludeInCleanlist, companySearchCriteria.excludeInCleanlist) &&
         Objects.equals(this.excludeInCleanlistListIds, companySearchCriteria.excludeInCleanlistListIds) &&
-        Objects.equals(this.crmFilterSections, companySearchCriteria.crmFilterSections);
+        Objects.equals(this.crmFilterSections, companySearchCriteria.crmFilterSections) &&
+        Objects.equals(this.hiringFor, companySearchCriteria.hiringFor) &&
+        Objects.equals(this.hiringForDays, companySearchCriteria.hiringForDays);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(companyName, companyNameMatchType, domain, industriesInclude, naicsCodes, technologies, headcountRanges, revenueMin, revenueMax, yearFoundedMin, yearFoundedMax, companyType, fundingRoundTypes, fundingAmountMin, growthMin, growthMax, industriesExclude, headcountRangesExclude, companyTypeExclude, hqCountriesIso3, hqCountriesIso3Exclude, largestHeadcountCountriesIso3, hqStates, hqStatesExclude, hqCities, hqCitiesExclude, linkedinCategoriesInclude, crunchbaseCategoriesInclude, crunchbaseCategoriesExclude, stockListings, headcountLatestMin, headcountLatestMax, growth1mMin, growth3mMin, growth12mMin, followersMin, followersMax, followersGrowth6mMin, followersGrowth12mMin, lastFundingDateAfter, ipoDateAfter, lastFundingRoundAmountMin, lastFundingRoundAmountMax, bootstrappedOnly, acquiredOnly, fundingRoundTypesExclude, investorsInclude, investorsExclude, stockSymbols, domainsList, companyNamesList, linkedinUrls, twitterHandle, descriptionKeyword, updatedAfter, compositeMode, workforceRules, excludeCompanyDomains, excludeInCleanlist, excludeInCleanlistListIds, crmFilterSections);
+    return Objects.hash(companyName, companyNameMatchType, domain, industriesInclude, naicsCodes, technologies, headcountRanges, revenueMin, revenueMax, yearFoundedMin, yearFoundedMax, companyType, fundingRoundTypes, fundingAmountMin, growthMin, growthMax, industriesExclude, headcountRangesExclude, companyTypeExclude, hqCountriesIso3, hqCountriesIso3Exclude, largestHeadcountCountriesIso3, hqStates, hqStatesExclude, hqCities, hqCitiesExclude, linkedinCategoriesInclude, crunchbaseCategoriesInclude, crunchbaseCategoriesExclude, stockListings, headcountLatestMin, headcountLatestMax, growth1mMin, growth3mMin, growth12mMin, followersMin, followersMax, followersGrowth6mMin, followersGrowth12mMin, lastFundingDateAfter, ipoDateAfter, lastFundingRoundAmountMin, lastFundingRoundAmountMax, bootstrappedOnly, acquiredOnly, fundingRoundTypesExclude, investorsInclude, investorsExclude, stockSymbols, domainsList, companyNamesList, linkedinUrls, twitterHandle, descriptionKeyword, updatedAfter, compositeMode, workforceRules, excludeCompanyDomains, excludeInCleanlist, excludeInCleanlistListIds, crmFilterSections, hiringFor, hiringForDays);
   }
 
   @Override
@@ -2014,6 +2072,8 @@ public class CompanySearchCriteria {
     sb.append("    excludeInCleanlist: ").append(toIndentedString(excludeInCleanlist)).append("\n");
     sb.append("    excludeInCleanlistListIds: ").append(toIndentedString(excludeInCleanlistListIds)).append("\n");
     sb.append("    crmFilterSections: ").append(toIndentedString(crmFilterSections)).append("\n");
+    sb.append("    hiringFor: ").append(toIndentedString(hiringFor)).append("\n");
+    sb.append("    hiringForDays: ").append(toIndentedString(hiringForDays)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -2035,7 +2095,7 @@ public class CompanySearchCriteria {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("companyName", "companyNameMatchType", "domain", "industriesInclude", "naicsCodes", "technologies", "headcountRanges", "revenueMin", "revenueMax", "yearFoundedMin", "yearFoundedMax", "companyType", "fundingRoundTypes", "fundingAmountMin", "growthMin", "growthMax", "industriesExclude", "headcountRangesExclude", "companyTypeExclude", "hqCountriesIso3", "hqCountriesIso3Exclude", "largestHeadcountCountriesIso3", "hqStates", "hqStatesExclude", "hqCities", "hqCitiesExclude", "linkedinCategoriesInclude", "crunchbaseCategoriesInclude", "crunchbaseCategoriesExclude", "stockListings", "headcountLatestMin", "headcountLatestMax", "growth1mMin", "growth3mMin", "growth12mMin", "followersMin", "followersMax", "followersGrowth6mMin", "followersGrowth12mMin", "lastFundingDateAfter", "ipoDateAfter", "lastFundingRoundAmountMin", "lastFundingRoundAmountMax", "bootstrappedOnly", "acquiredOnly", "fundingRoundTypesExclude", "investorsInclude", "investorsExclude", "stockSymbols", "domainsList", "companyNamesList", "linkedinUrls", "twitterHandle", "descriptionKeyword", "updatedAfter", "compositeMode", "workforceRules", "excludeCompanyDomains", "excludeInCleanlist", "excludeInCleanlistListIds", "crmFilterSections"));
+    openapiFields = new HashSet<String>(Arrays.asList("companyName", "companyNameMatchType", "domain", "industriesInclude", "naicsCodes", "technologies", "headcountRanges", "revenueMin", "revenueMax", "yearFoundedMin", "yearFoundedMax", "companyType", "fundingRoundTypes", "fundingAmountMin", "growthMin", "growthMax", "industriesExclude", "headcountRangesExclude", "companyTypeExclude", "hqCountriesIso3", "hqCountriesIso3Exclude", "largestHeadcountCountriesIso3", "hqStates", "hqStatesExclude", "hqCities", "hqCitiesExclude", "linkedinCategoriesInclude", "crunchbaseCategoriesInclude", "crunchbaseCategoriesExclude", "stockListings", "headcountLatestMin", "headcountLatestMax", "growth1mMin", "growth3mMin", "growth12mMin", "followersMin", "followersMax", "followersGrowth6mMin", "followersGrowth12mMin", "lastFundingDateAfter", "ipoDateAfter", "lastFundingRoundAmountMin", "lastFundingRoundAmountMax", "bootstrappedOnly", "acquiredOnly", "fundingRoundTypesExclude", "investorsInclude", "investorsExclude", "stockSymbols", "domainsList", "companyNamesList", "linkedinUrls", "twitterHandle", "descriptionKeyword", "updatedAfter", "compositeMode", "workforceRules", "excludeCompanyDomains", "excludeInCleanlist", "excludeInCleanlistListIds", "crmFilterSections", "hiringFor", "hiringForDays"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -2284,6 +2344,13 @@ public class CompanySearchCriteria {
       // validate the optional field `crmFilterSections`
       if (jsonObj.get("crmFilterSections") != null && !jsonObj.get("crmFilterSections").isJsonNull()) {
         CrmFilterSections.validateJsonElement(jsonObj.get("crmFilterSections"));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("hiringFor") != null && !jsonObj.get("hiringFor").isJsonNull() && !jsonObj.get("hiringFor").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `hiringFor` to be an array in the JSON string but got `%s`", jsonObj.get("hiringFor").toString()));
+      }
+      if ((jsonObj.get("hiringForDays") != null && !jsonObj.get("hiringForDays").isJsonNull()) && !jsonObj.get("hiringForDays").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `hiringForDays` to be a primitive type in the JSON string but got `%s`", jsonObj.get("hiringForDays").toString()));
       }
   }
 
