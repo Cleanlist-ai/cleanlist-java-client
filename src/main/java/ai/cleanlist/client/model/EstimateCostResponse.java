@@ -115,6 +115,11 @@ public class EstimateCostResponse {
   @javax.annotation.Nullable
   private List<String> requiredScopes;
 
+  public static final String SERIALIZED_NAME_MESSAGE = "message";
+  @SerializedName(SERIALIZED_NAME_MESSAGE)
+  @javax.annotation.Nullable
+  private String message;
+
   public EstimateCostResponse() {
   }
 
@@ -361,6 +366,25 @@ public class EstimateCostResponse {
     this.requiredScopes = requiredScopes;
   }
 
+
+  public EstimateCostResponse message(@javax.annotation.Nullable String message) {
+    this.message = message;
+    return this;
+  }
+
+  /**
+   * Get message
+   * @return message
+   */
+  @javax.annotation.Nullable
+  public String getMessage() {
+    return message;
+  }
+
+  public void setMessage(@javax.annotation.Nullable String message) {
+    this.message = message;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -427,7 +451,8 @@ public class EstimateCostResponse {
         Objects.equals(this.creditsToHold, estimateCostResponse.creditsToHold) &&
         Objects.equals(this.sufficient, estimateCostResponse.sufficient) &&
         Objects.equals(this.effects, estimateCostResponse.effects) &&
-        Objects.equals(this.requiredScopes, estimateCostResponse.requiredScopes)&&
+        Objects.equals(this.requiredScopes, estimateCostResponse.requiredScopes) &&
+        Objects.equals(this.message, estimateCostResponse.message)&&
         Objects.equals(this.additionalProperties, estimateCostResponse.additionalProperties);
   }
 
@@ -437,7 +462,7 @@ public class EstimateCostResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(crmNote, quoteId, expiresAt, estimatedCost, tool, rowCount, filterHash, availableCredits, creditsToHold, sufficient, effects, requiredScopes, additionalProperties);
+    return Objects.hash(crmNote, quoteId, expiresAt, estimatedCost, tool, rowCount, filterHash, availableCredits, creditsToHold, sufficient, effects, requiredScopes, message, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -463,6 +488,7 @@ public class EstimateCostResponse {
     sb.append("    sufficient: ").append(toIndentedString(sufficient)).append("\n");
     sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    requiredScopes: ").append(toIndentedString(requiredScopes)).append("\n");
+    sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -485,7 +511,7 @@ public class EstimateCostResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("crm_note", "quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "credits_to_hold", "sufficient", "effects", "required_scopes"));
+    openapiFields = new HashSet<String>(Arrays.asList("crm_note", "quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "credits_to_hold", "sufficient", "effects", "required_scopes", "message"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "sufficient"));
@@ -530,6 +556,9 @@ public class EstimateCostResponse {
       // ensure the optional json data is an array if present
       if (jsonObj.get("required_scopes") != null && !jsonObj.get("required_scopes").isJsonNull() && !jsonObj.get("required_scopes").isJsonArray()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `required_scopes` to be an array in the JSON string but got `%s`", jsonObj.get("required_scopes").toString()));
+      }
+      if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
       }
   }
 

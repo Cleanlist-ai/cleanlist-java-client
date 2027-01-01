@@ -16,6 +16,7 @@ package ai.cleanlist.client.model;
 import java.util.Objects;
 import java.util.Locale;
 import ai.cleanlist.client.model.BulkContactResult;
+import ai.cleanlist.client.model.PremiumSourcesOffer;
 import ai.cleanlist.client.model.SingleEnrichmentResultRead;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -231,6 +232,11 @@ public class WorkflowStatusResponse {
   @SerializedName(SERIALIZED_NAME_CREDITS_REFUNDED)
   @javax.annotation.Nullable
   private Integer creditsRefunded;
+
+  public static final String SERIALIZED_NAME_PREMIUM_SOURCES = "premium_sources";
+  @SerializedName(SERIALIZED_NAME_PREMIUM_SOURCES)
+  @javax.annotation.Nullable
+  private PremiumSourcesOffer premiumSources;
 
   public WorkflowStatusResponse() {
   }
@@ -706,6 +712,25 @@ public class WorkflowStatusResponse {
     this.creditsRefunded = creditsRefunded;
   }
 
+
+  public WorkflowStatusResponse premiumSources(@javax.annotation.Nullable PremiumSourcesOffer premiumSources) {
+    this.premiumSources = premiumSources;
+    return this;
+  }
+
+  /**
+   * Get premiumSources
+   * @return premiumSources
+   */
+  @javax.annotation.Nullable
+  public PremiumSourcesOffer getPremiumSources() {
+    return premiumSources;
+  }
+
+  public void setPremiumSources(@javax.annotation.Nullable PremiumSourcesOffer premiumSources) {
+    this.premiumSources = premiumSources;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -784,7 +809,8 @@ public class WorkflowStatusResponse {
         Objects.equals(this.resultsNextOffset, workflowStatusResponse.resultsNextOffset) &&
         Objects.equals(this.outcomes, workflowStatusResponse.outcomes) &&
         Objects.equals(this.creditsCharged, workflowStatusResponse.creditsCharged) &&
-        Objects.equals(this.creditsRefunded, workflowStatusResponse.creditsRefunded)&&
+        Objects.equals(this.creditsRefunded, workflowStatusResponse.creditsRefunded) &&
+        Objects.equals(this.premiumSources, workflowStatusResponse.premiumSources)&&
         Objects.equals(this.additionalProperties, workflowStatusResponse.additionalProperties);
   }
 
@@ -794,7 +820,7 @@ public class WorkflowStatusResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(taskId, timestampMs, agentInstructions, usage, message, workflowId, status, progress, total, processed, completed, failed, optedOut, enrichmentType, leadListId, summary, refundStatus, refundMessage, result, results, resultsNextOffset, outcomes, creditsCharged, creditsRefunded, additionalProperties);
+    return Objects.hash(taskId, timestampMs, agentInstructions, usage, message, workflowId, status, progress, total, processed, completed, failed, optedOut, enrichmentType, leadListId, summary, refundStatus, refundMessage, result, results, resultsNextOffset, outcomes, creditsCharged, creditsRefunded, premiumSources, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -832,6 +858,7 @@ public class WorkflowStatusResponse {
     sb.append("    outcomes: ").append(toIndentedString(outcomes)).append("\n");
     sb.append("    creditsCharged: ").append(toIndentedString(creditsCharged)).append("\n");
     sb.append("    creditsRefunded: ").append(toIndentedString(creditsRefunded)).append("\n");
+    sb.append("    premiumSources: ").append(toIndentedString(premiumSources)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -854,7 +881,7 @@ public class WorkflowStatusResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("task_id", "timestamp_ms", "agent_instructions", "usage", "message", "workflow_id", "status", "progress", "total", "processed", "completed", "failed", "opted_out", "enrichment_type", "lead_list_id", "summary", "refund_status", "refund_message", "result", "results", "results_next_offset", "outcomes", "credits_charged", "credits_refunded"));
+    openapiFields = new HashSet<String>(Arrays.asList("task_id", "timestamp_ms", "agent_instructions", "usage", "message", "workflow_id", "status", "progress", "total", "processed", "completed", "failed", "opted_out", "enrichment_type", "lead_list_id", "summary", "refund_status", "refund_message", "result", "results", "results_next_offset", "outcomes", "credits_charged", "credits_refunded", "premium_sources"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("workflow_id", "status"));
@@ -931,6 +958,10 @@ public class WorkflowStatusResponse {
             BulkContactResult.validateJsonElement(jsonArrayresults.get(i));
           };
         }
+      }
+      // validate the optional field `premium_sources`
+      if (jsonObj.get("premium_sources") != null && !jsonObj.get("premium_sources").isJsonNull()) {
+        PremiumSourcesOffer.validateJsonElement(jsonObj.get("premium_sources"));
       }
   }
 

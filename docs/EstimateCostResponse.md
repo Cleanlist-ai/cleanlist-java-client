@@ -19,6 +19,7 @@
 |**sufficient** | **Boolean** | True when &#x60;available_credits &gt;&#x3D; credits_to_hold&#x60;. False signals the org must top up at billing before the operation can run. |  |
 |**effects** | **List&lt;String&gt;** |  |  [optional] |
 |**requiredScopes** | **List&lt;String&gt;** |  |  [optional] |
+|**message** | **String** |  |  [optional] |
 
 
 

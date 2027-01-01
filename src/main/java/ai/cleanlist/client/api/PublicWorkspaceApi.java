@@ -32,8 +32,10 @@ import ai.cleanlist.client.model.CreditsBalanceResponse;
 import ai.cleanlist.client.model.EstimateCostRequest;
 import ai.cleanlist.client.model.EstimateCostResponse;
 import java.time.OffsetDateTime;
+import ai.cleanlist.client.model.PremiumSourcesSetting;
 import ai.cleanlist.client.model.PublicApiError;
 import ai.cleanlist.client.model.RequestLogsResponse;
+import ai.cleanlist.client.model.UpdatePremiumSourcesRequest;
 import ai.cleanlist.client.model.UsageReportResponse;
 import ai.cleanlist.client.model.WhoamiResponse;
 
@@ -397,6 +399,159 @@ public class PublicWorkspaceApi {
         return localVarCall;
     }
     /**
+     * Build call for getPremiumSources
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getPremiumSourcesCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v2/premium-sources";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "HTTPBearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getPremiumSourcesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return getPremiumSourcesCall(_callback);
+
+    }
+
+    /**
+     * Get the premium sources setting
+     * Whether enrichment may ask paid providers for what CluGTM data doesn&#39;t have, the month&#39;s cap and what&#39;s spent of it. Free.  **Required scope:** &#x60;credits:read&#x60;
+     * @return PremiumSourcesSetting
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public PremiumSourcesSetting getPremiumSources() throws ApiException {
+        ApiResponse<PremiumSourcesSetting> localVarResp = getPremiumSourcesWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Get the premium sources setting
+     * Whether enrichment may ask paid providers for what CluGTM data doesn&#39;t have, the month&#39;s cap and what&#39;s spent of it. Free.  **Required scope:** &#x60;credits:read&#x60;
+     * @return ApiResponse&lt;PremiumSourcesSetting&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PremiumSourcesSetting> getPremiumSourcesWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getPremiumSourcesValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<PremiumSourcesSetting>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Get the premium sources setting (asynchronously)
+     * Whether enrichment may ask paid providers for what CluGTM data doesn&#39;t have, the month&#39;s cap and what&#39;s spent of it. Free.  **Required scope:** &#x60;credits:read&#x60;
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getPremiumSourcesAsync(final ApiCallback<PremiumSourcesSetting> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getPremiumSourcesValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<PremiumSourcesSetting>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for listApiKeys
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -739,6 +894,169 @@ public class PublicWorkspaceApi {
 
         okhttp3.Call localVarCall = listRequestLogsValidateBeforeCall(since, status, path, limit, cursor, _callback);
         Type localVarReturnType = new TypeToken<RequestLogsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for updatePremiumSources
+     * @param updatePremiumSourcesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updatePremiumSourcesCall(@javax.annotation.Nonnull UpdatePremiumSourcesRequest updatePremiumSourcesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updatePremiumSourcesRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/v2/premium-sources";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "HTTPBearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updatePremiumSourcesValidateBeforeCall(@javax.annotation.Nonnull UpdatePremiumSourcesRequest updatePremiumSourcesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'updatePremiumSourcesRequest' is set
+        if (updatePremiumSourcesRequest == null) {
+            throw new ApiException("Missing the required parameter 'updatePremiumSourcesRequest' when calling updatePremiumSources(Async)");
+        }
+
+        return updatePremiumSourcesCall(updatePremiumSourcesRequest, _callback);
+
+    }
+
+    /**
+     * Turn premium sources on or off
+     * Turn Premium sources on or off for the whole workspace, and set the month&#39;s cap. Free, and it starts nothing: later enrichments, automatic ones included, then spend credits on what CluGTM data doesn&#39;t have, up to the cap. Ask the user first. Runs that already finished are not searched again; start them again for the people still missing data.  **Required scope:** &#x60;enrich:write&#x60;
+     * @param updatePremiumSourcesRequest  (required)
+     * @return PremiumSourcesSetting
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public PremiumSourcesSetting updatePremiumSources(@javax.annotation.Nonnull UpdatePremiumSourcesRequest updatePremiumSourcesRequest) throws ApiException {
+        ApiResponse<PremiumSourcesSetting> localVarResp = updatePremiumSourcesWithHttpInfo(updatePremiumSourcesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Turn premium sources on or off
+     * Turn Premium sources on or off for the whole workspace, and set the month&#39;s cap. Free, and it starts nothing: later enrichments, automatic ones included, then spend credits on what CluGTM data doesn&#39;t have, up to the cap. Ask the user first. Runs that already finished are not searched again; start them again for the people still missing data.  **Required scope:** &#x60;enrich:write&#x60;
+     * @param updatePremiumSourcesRequest  (required)
+     * @return ApiResponse&lt;PremiumSourcesSetting&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PremiumSourcesSetting> updatePremiumSourcesWithHttpInfo(@javax.annotation.Nonnull UpdatePremiumSourcesRequest updatePremiumSourcesRequest) throws ApiException {
+        okhttp3.Call localVarCall = updatePremiumSourcesValidateBeforeCall(updatePremiumSourcesRequest, null);
+        Type localVarReturnType = new TypeToken<PremiumSourcesSetting>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Turn premium sources on or off (asynchronously)
+     * Turn Premium sources on or off for the whole workspace, and set the month&#39;s cap. Free, and it starts nothing: later enrichments, automatic ones included, then spend credits on what CluGTM data doesn&#39;t have, up to the cap. Ask the user first. Runs that already finished are not searched again; start them again for the people still missing data.  **Required scope:** &#x60;enrich:write&#x60;
+     * @param updatePremiumSourcesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Permission denied or feature not enabled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Resource conflict. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited. Wait the seconds in the Retry-After header. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
+        <tr><td> 500 </td><td> Internal error. </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Upstream provider error. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Request failed validation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updatePremiumSourcesAsync(@javax.annotation.Nonnull UpdatePremiumSourcesRequest updatePremiumSourcesRequest, final ApiCallback<PremiumSourcesSetting> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updatePremiumSourcesValidateBeforeCall(updatePremiumSourcesRequest, _callback);
+        Type localVarReturnType = new TypeToken<PremiumSourcesSetting>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

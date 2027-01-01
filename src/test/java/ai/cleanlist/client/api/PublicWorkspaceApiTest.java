@@ -19,8 +19,10 @@ import ai.cleanlist.client.model.CreditsBalanceResponse;
 import ai.cleanlist.client.model.EstimateCostRequest;
 import ai.cleanlist.client.model.EstimateCostResponse;
 import java.time.OffsetDateTime;
+import ai.cleanlist.client.model.PremiumSourcesSetting;
 import ai.cleanlist.client.model.PublicApiError;
 import ai.cleanlist.client.model.RequestLogsResponse;
+import ai.cleanlist.client.model.UpdatePremiumSourcesRequest;
 import ai.cleanlist.client.model.UsageReportResponse;
 import ai.cleanlist.client.model.WhoamiResponse;
 import org.junit.jupiter.api.Disabled;
@@ -67,6 +69,19 @@ public class PublicWorkspaceApiTest {
     }
 
     /**
+     * Get the premium sources setting
+     *
+     * Whether enrichment may ask paid providers for what CluGTM data doesn&#39;t have, the month&#39;s cap and what&#39;s spent of it. Free.  **Required scope:** &#x60;credits:read&#x60;
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getPremiumSourcesTest() throws ApiException {
+        PremiumSourcesSetting response = api.getPremiumSources();
+        // TODO: test validations
+    }
+
+    /**
      * List API keys
      *
      * List the caller&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** &#x60;admin:api_keys&#x60;
@@ -94,6 +109,20 @@ public class PublicWorkspaceApiTest {
         Integer limit = null;
         String cursor = null;
         RequestLogsResponse response = api.listRequestLogs(since, status, path, limit, cursor);
+        // TODO: test validations
+    }
+
+    /**
+     * Turn premium sources on or off
+     *
+     * Turn Premium sources on or off for the whole workspace, and set the month&#39;s cap. Free, and it starts nothing: later enrichments, automatic ones included, then spend credits on what CluGTM data doesn&#39;t have, up to the cap. Ask the user first. Runs that already finished are not searched again; start them again for the people still missing data.  **Required scope:** &#x60;enrich:write&#x60;
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updatePremiumSourcesTest() throws ApiException {
+        UpdatePremiumSourcesRequest updatePremiumSourcesRequest = null;
+        PremiumSourcesSetting response = api.updatePremiumSources(updatePremiumSourcesRequest);
         // TODO: test validations
     }
 

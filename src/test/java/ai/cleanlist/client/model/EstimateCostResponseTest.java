@@ -136,4 +136,12 @@ public class EstimateCostResponseTest {
         // TODO: test requiredScopes
     }
 
+    /**
+     * Test the property 'message'
+     */
+    @Test
+    public void messageTest() {
+        // TODO: test message
+    }
+
 }

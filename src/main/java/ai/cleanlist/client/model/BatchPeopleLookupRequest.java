@@ -134,6 +134,11 @@ public class BatchPeopleLookupRequest {
   @javax.annotation.Nullable
   private Boolean recordsOnly = false;
 
+  public static final String SERIALIZED_NAME_MATCH_DOMAIN = "match_domain";
+  @SerializedName(SERIALIZED_NAME_MATCH_DOMAIN)
+  @javax.annotation.Nullable
+  private Boolean matchDomain = false;
+
   public BatchPeopleLookupRequest() {
   }
 
@@ -247,6 +252,25 @@ public class BatchPeopleLookupRequest {
     this.recordsOnly = recordsOnly;
   }
 
+
+  public BatchPeopleLookupRequest matchDomain(@javax.annotation.Nullable Boolean matchDomain) {
+    this.matchDomain = matchDomain;
+    return this;
+  }
+
+  /**
+   * Only return a work email at the &#x60;domain&#x60; sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Every row needs &#x60;domain&#x60;.
+   * @return matchDomain
+   */
+  @javax.annotation.Nullable
+  public Boolean getMatchDomain() {
+    return matchDomain;
+  }
+
+  public void setMatchDomain(@javax.annotation.Nullable Boolean matchDomain) {
+    this.matchDomain = matchDomain;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -306,7 +330,8 @@ public class BatchPeopleLookupRequest {
         Objects.equals(this.fields, batchPeopleLookupRequest.fields) &&
         Objects.equals(this.quoteId, batchPeopleLookupRequest.quoteId) &&
         Objects.equals(this.leadListId, batchPeopleLookupRequest.leadListId) &&
-        Objects.equals(this.recordsOnly, batchPeopleLookupRequest.recordsOnly)&&
+        Objects.equals(this.recordsOnly, batchPeopleLookupRequest.recordsOnly) &&
+        Objects.equals(this.matchDomain, batchPeopleLookupRequest.matchDomain)&&
         Objects.equals(this.additionalProperties, batchPeopleLookupRequest.additionalProperties);
   }
 
@@ -316,7 +341,7 @@ public class BatchPeopleLookupRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(items, fields, quoteId, leadListId, recordsOnly, additionalProperties);
+    return Objects.hash(items, fields, quoteId, leadListId, recordsOnly, matchDomain, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -335,6 +360,7 @@ public class BatchPeopleLookupRequest {
     sb.append("    quoteId: ").append(toIndentedString(quoteId)).append("\n");
     sb.append("    leadListId: ").append(toIndentedString(leadListId)).append("\n");
     sb.append("    recordsOnly: ").append(toIndentedString(recordsOnly)).append("\n");
+    sb.append("    matchDomain: ").append(toIndentedString(matchDomain)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -357,7 +383,7 @@ public class BatchPeopleLookupRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("items", "fields", "quote_id", "lead_list_id", "records_only"));
+    openapiFields = new HashSet<String>(Arrays.asList("items", "fields", "quote_id", "lead_list_id", "records_only", "match_domain"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("items", "fields"));
